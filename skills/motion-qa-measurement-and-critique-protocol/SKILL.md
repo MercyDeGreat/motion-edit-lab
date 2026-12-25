@@ -205,6 +205,29 @@ Contact-sheet inspection catches creative and typographic issues, but human and 
 ### 4. Automated WCAG 2.2 AA Rendered-Pixel Contrast Gate
 - Sample actual rendered foreground glyph pixels against their local backdrop region: require contrast ratio **>= 4.5:1** for body/caption text (`< 36 px` at 1080p) and **>= 3.0:1** for large display headlines (`>= 36 px` bold). Never trust CSS color tokens alone when gradients, glows, or video plates sit behind text.
 
+### 5. One-Command Automated QA (`scripts/qa_audit.py`)
+
+The repository ships a runnable implementation of the checks above. Run it from the repository root on every final render before delivery:
+
+```bash
+pip install -r scripts/requirements.txt   # numpy, scipy, Pillow (ffmpeg and ffprobe must be on PATH)
+python3 scripts/qa_audit.py final.mp4
+python3 scripts/qa_audit.py final.mp4 --json qa_report.json --contact-sheet qa_contact.jpg --grid 4x3
+python3 scripts/qa_audit.py final.mp4 --sample-fps 5 --strict-contrast
+```
+
+What it measures:
+
+- **Probe:** resolution, aspect, fps, duration, codec, profile, pixel format, and audio stream presence and duration.
+- **Edge-margin sweep (`--sample-fps`, default 2):** isolates foreground elements by strong edges, reports the minimum margin to each border as a percentage of frame width or height, and lists spans under 3% (warning) and under 1% (hard flag) with timestamps and the closest side. Full-bleed illustration is tagged `likely full-bleed art` so it can be judged separately.
+- **Frozen-frame and empty-canvas streaks:** consecutive near-identical frames (mean abs diff below `--frozen-diff`, default 0.15) lasting over 1.5 s, and flat frames (std dev below `--empty-std`) lasting over 0.25 s. A static hold that runs to the end is reported as an end-card hold warning.
+- **SSIM and luminance flicker:** 1-frame luminance jumps over 8% and isolated SSIM dips outside scene cuts.
+- **WCAG 2.2 AA rendered-pixel contrast:** text-like regions measured against their local backdrop, requiring 4.5:1 for normal text and 3.0:1 for large display text. Results are heuristic, so confirm borderline regions by eye.
+- **EBU R128 loudness (`ffmpeg loudnorm`):** integrated loudness within -14.0 +/- 1.5 LUFS and true peak at or below -1.0 dBTP.
+- **Contact sheet (`--contact-sheet`):** labeled, timestamped grid for visual inspection.
+
+Exit code 0 means no hard failures, 1 means at least one hard failure, and 2 means a usage or dependency error. Use `--strict` to treat warnings as failures.
+
 ## 9. Pre-Ship Master QA Checklist
 
 - [ ] 1 fps contact sheet, 0.25 s hero filmstrip, and 5+ full-resolution stills visually inspected.
@@ -220,7 +243,7 @@ Contact-sheet inspection catches creative and typographic issues, but human and 
 - [ ] **1.5–2.5 s Settled Hold Check passed:** Every hero frame and end-card lockup holds cleanly for 1.5–2.5 s with music running underneath.
 - [ ] **Frame-0 Hook & Zero-Ghost-Dissolve Check passed:** Frame 0 (`0.0–0.2 s`) has an immediate visual anchor (zero blank opening/transition frames) and zero ghosted double-exposure character/object cross-dissolves.
 - [ ] **Mobile Micro-Label Floor passed:** All subtitles, lockup sub-lines, and chart annotations are ≥ 24–28 px (1080p) / ≥ 32 px (9:16) and crisp at 50% scale.
-- [ ] **Audio Rotation Write-Back passed:** Every music bed and SFX file used in the render is logged in `/workspace/motion-lab/audio-library/usage_log.json` with **0 overlap** across sibling videos.
+- [ ] **Audio Rotation Write-Back passed:** Every music bed and SFX file used in the render is logged in `audio/usage_log.json` (check with `python3 scripts/audio_picker.py --verify`) with **0 overlap** across sibling videos.
 - [ ] Per-frame bounding-box edge-margin sweep passed across all animated frames (zero accidental edge touches during pans/explodes).
 - [ ] Automated pixel-metrics check passed: zero unintended frozen-frame streaks (>1.5 s), zero empty-canvas streaks (>0.25 s), and zero 1-frame luminance flicker spikes (>8% YAVG).
 - [ ] WCAG 2.2 AA rendered-pixel contrast verified (>= 4.5:1 body/captions, >= 3.0:1 large display headlines).

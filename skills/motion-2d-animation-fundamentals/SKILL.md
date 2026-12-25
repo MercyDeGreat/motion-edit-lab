@@ -5,7 +5,7 @@ description: Use when animating 2D shapes, UI elements, icons, illustrations, or
 
 # Motion 2D Animation Fundamentals
 
-Great 2D motion feels inevitable, physical, and rhythmic—never robotic or floaty. This skill adapts the 12 classic animation principles for modern digital motion design, giving you exact curves, spring physics, frame budgets, and code patterns you can apply immediately.
+Great 2D motion feels inevitable, physical, and rhythmic, never robotic or floaty. This skill adapts the 12 classic animation principles for modern digital motion design, giving you exact curves, spring physics, frame budgets, and code patterns you can apply immediately.
 
 ## 1. Frame Rate & Timing Foundations
 
@@ -71,7 +71,7 @@ Standard zero-velocity springs feel polite; adding an **initial velocity (`v0`)*
 3. **Staging:** One primary focal point moves at a time. Dim, blur, or freeze supporting elements so the viewer's eye never splits between two simultaneous entrances.
 4. **Follow-Through & Overlapping Action:** Nothing stops all at once. When a card lands at frame `t`, its inner icon settles at `t + 2f`, title at `t + 3f`, and subtitle/badge at `t + 5f`.
 5. **Slow In & Slow Out:** Spend 70% of frames near the start/end poses and only 30% crossing the middle. High contrast between peak speed and rest speed creates polish.
-6. **Arcs:** Organic objects (cursors, icons, mascots, tossed cards) move on curved Bézier paths—never sterile diagonal straight lines. Add a slight rotation (`±3° to ±8°`) aligned to path tangent.
+6. **Arcs:** Organic objects (cursors, icons, mascots, tossed cards) move on curved Bézier paths, never sterile diagonal straight lines. Add a slight rotation (`±3° to ±8°`) aligned to path tangent.
 7. **Secondary Action:** Add micro-reactions that reinforce the primary action: a subtle radial ring pulse (200 ms, opacity `0.4 → 0`), a 2 px button depression on click, or a soft shadow tightening as an object lands.
 8. **Timing & Weight:** Lighter = faster (150–250 ms, higher stiffness). Heavier = slower acceleration, firmer stop (350–550 ms, higher mass).
 9. **Exaggeration:** Push keyframes 15% past "realistic" so the motion reads clearly on a 6-inch phone screen at arm's length.
@@ -98,20 +98,20 @@ Items appearing simultaneously look broken. Stagger them with tight, capped offs
 
 ## 5A. 2D Narrative & Hand-Drawn Ink / Illustration Storytelling Craft
 
-Great 2D motion design (GitHub Unwrapped, Duskbot, Vox/Kurzgesagt explainers) tells a **visual story inside a cohesive illustrated world** — never a stack of floating dark UI cards.
+Great 2D motion design (GitHub Unwrapped, Duskbot, Vox/Kurzgesagt explainers) tells a **visual story inside a cohesive illustrated world**, never a stack of floating dark UI cards.
 
 ### 1. The 3-Act Visual Storytelling Arc (12–45 s)
-- **Act I — Cold Open & World Hook (0–25%):** Establish one recognizable character, ink-drawn protagonist, or visual metaphor on a tactile canvas (textured off-white paper, monochrome ink wash, or custom illustrated sky). Open with sparse, physical Foley (pencil stroke, paper turn, soft pop) before the main rhythm enters.
-- **Act II — Escalation & Transformation (25–75%):** Carry the character or hero prop continuously through 2–3 evolving environments using overlapping scene hand-offs, stroke draw-ons, and scale-through camera moves. Maintain **character & world continuity** (consistent line weight, palette, lighting direction, and paper/grain texture across every scene).
-- **Act III — Resolution & Withheld Ident (75–100%):** Resolve chaotic threads or narrative tension into one iconic composition, then reveal the brand mark / portrait cleanly with a **1.5–2.5 s settled hold** while music resolves underneath.
+- **Act I: Cold Open & World Hook (0–25%):** Establish one recognizable character, ink-drawn protagonist, or visual metaphor on a tactile canvas (textured off-white paper, monochrome ink wash, or custom illustrated sky). Open with sparse, physical Foley (pencil stroke, paper turn, soft pop) before the main rhythm enters.
+- **Act II: Escalation & Transformation (25–75%):** Carry the character or hero prop continuously through 2–3 evolving environments using overlapping scene hand-offs, stroke draw-ons, and scale-through camera moves. Maintain **character & world continuity** (consistent line weight, palette, lighting direction, and paper/grain texture across every scene).
+- **Act III: Resolution & Withheld Ident (75–100%):** Resolve chaotic threads or narrative tension into one iconic composition, then reveal the brand mark / portrait cleanly with a **1.5–2.5 s settled hold** while music resolves underneath.
 
 ### 2. Hand-Drawn Ink & Illustrated World Texture Stack
 - **Variable-weight SVG ink strokes:** Animate linework using `stroke-dasharray` / `stroke-dashoffset` draw-on synchronized with real pencil/nib Foley (`foley_pencil_stroke`, `foley_ink_nib`).
-- **Tactile paper & grain layer:** Composite a subtle textured paper backdrop (off-white `#F4F1EA` or warm charcoal) with **pre-baked 2× gradient PNGs**, pre-rendered glow overlays, and **seeded `noise2D` speck textures** (GitHub Unwrapped pattern) — never raw flat digital fills.
+- **Tactile paper & grain layer:** Composite a subtle textured paper backdrop (off-white `#F4F1EA` or warm charcoal) with **pre-baked 2× gradient PNGs**, pre-rendered glow overlays, and **seeded `noise2D` speck textures** (GitHub Unwrapped pattern), never raw flat digital fills.
 - **Subtle boil / hand-crafted life:** For hand-drawn ink sequences, optionally cycle 2–3 subtly displaced SVG filter seeds at **8–12 fps** ("on twos/threes") while camera moves stay smooth at 30/60 fps.
 
 ### 3. GSAP Morph, DrawSVG, Flip & SplitText Principles (Deterministic Frame Sampling)
-When building complex 2D vector choreography, apply GSAP's core structural patterns — and in Remotion, **sample easing/morph progress deterministically as a function of `frame`** rather than running wall-clock timers:
+When building complex 2D vector choreography, apply GSAP's core structural patterns, and in Remotion, **sample easing/morph progress deterministically as a function of `frame`** rather than running wall-clock timers:
 - **`MorphSVG` (`shapeIndex` point mapping):** Match anchor-point winding and `shapeIndex` when morphing one silhouette into another so paths glide cleanly without inside-out twisting.
 - **`DrawSVG`:** Animate stroke start/end percentages independently (e.g., `0%→100%` lead with `0%→80%` chase) for lively ink accents and underline sweeps.
 - **`Flip` (First-Last-Invert-Play):** Measure start and end bounding boxes of a shared element across two layouts and interpolate `translate` + `scale` so one element seamlessly becomes the next scene's hero.
@@ -119,7 +119,7 @@ When building complex 2D vector choreography, apply GSAP's core structural patte
 
 ## 6. Tool-Specific Implementation Notes
 
-- **Remotion / React:** Always drive motion from `useCurrentFrame()`—never CSS `@keyframes` or `transition`, which break deterministic headless rendering.
+- **Remotion / React:** Always drive motion from `useCurrentFrame()`, never CSS `@keyframes` or `transition`, which break deterministic headless rendering.
 - **After Effects:** Separate Position dimensions (`Right-click → Separate Dimensions`) before editing Value Graphs; enable Motion Blur (`180° shutter angle`, `16+ samples`) only on fast travel layers, never on static text.
 - **CSS / Web / Framer Motion:** Animate GPU-composited properties only (`transform`, `opacity`, `clip-path`). Never animate `width`, `height`, `top`, or `left`.
 - **Lottie:** Avoid unsupported expressions and heavy Gaussian blurs; bake complex curves to keyframes at 30fps and keep vector path nodes minimal.
@@ -233,7 +233,7 @@ export const TrimPathStroke: React.FC<{ d: string; length: number; start?: numbe
 
 - **Dark UI-Card Slideshows in Place of 2D Storytelling:** Replacing illustrated characters, ink linework, and 3-act visual continuity with generic dark rounded boxes and buzzword text.
 
-- **Linear Motion on UI/Objects:** Linear easing is reserved strictly for continuous progress bars, constant camera pans, and infinite marquees—never for entrances or stops.
+- **Linear Motion on UI/Objects:** Linear easing is reserved strictly for continuous progress bars, constant camera pans, and infinite marquees, never for entrances or stops.
 - **Bouncy Springs Everywhere:** Putting `damping: 10` on enterprise cards or text makes the product feel like a toy. Match damping to brand authority.
 - **Simultaneous Flat Entrances:** Fading in 6 cards on the exact same frame with identical curves looks amateur and kills visual hierarchy.
 - **Slow Exits:** Making an element exit as slowly as it entered wastes screen time. Cut exit duration by 25%–35% and use an accelerating curve.
@@ -242,7 +242,7 @@ export const TrimPathStroke: React.FC<{ d: string; length: number; start?: numbe
 
 ## Pre-Ship QA Checklist
 
-- [ ] Every entrance uses an intentional easing curve or spring preset—zero accidental `linear` or default `ease`.
+- [ ] Every entrance uses an intentional easing curve or spring preset, with zero accidental `linear` or default `ease`.
 - [ ] Exits are 20%–35% faster than entrances and accelerate out.
 - [ ] Child elements overlap by 2–4 frames (follow-through); list cascades stay under 400 ms total.
 - [ ] Any squash & stretch preserves approximate volume (`scaleX * scaleY ≈ 1`) and stays ≤ 12% for UI.

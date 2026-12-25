@@ -96,13 +96,24 @@ Before placing a single audio clip, classify the video's visual world and lock i
 
 ## 4B. Mandatory Zero-Repetition Rotation Rule
 
-- Always inspect `/workspace/motion-lab/audio-library/usage_log.json` before selecting tracks for any new video.
+- Always inspect `audio/usage_log.json` before selecting tracks for any new video, or let the picker do it: `python3 scripts/audio_picker.py --category 05 --exclude-used --count 2`.
 - **Never reuse a music bed** from the previous 5 videos, and **never share the same SFX set** across parallel showcase pieces.
 - Log every file used for a finished render into `usage_log.json` with the project slug and date.
 
 ## 4C. Verified Local Royalty-Free Audio Library (108 Real Files Across 14 Categories)
 
-All files live under `/workspace/motion-lab/audio-library/` and are indexed in `manifest.json` (each verified by `ffprobe` codec/duration, `ffmpeg volumedetect` non-silence, and unique SHA256).
+All bundled files live under `audio/stems/<category>/` and are indexed in `audio/manifest.json` with repo-relative paths (each verified by `ffprobe` codec/duration, `ffmpeg volumedetect` non-silence, and unique SHA256). The repository ships a starter pack of 87 stems covering all 14 categories; `audio/catalog.json` lists all 108 verified stems with their Mixkit source URLs so the pack can be expanded (see `audio/README.md`).
+
+Pick stems with the bundled CLI, which resolves paths relative to the repository root:
+
+```bash
+python3 scripts/audio_picker.py --verify
+python3 scripts/audio_picker.py --list-categories
+python3 scripts/audio_picker.py --category 02 --type music_bed --exclude-used
+python3 scripts/audio_picker.py --mood 2d_sumi_ink --query paper --count 3 --exclude-used --log-project my_new_film
+```
+
+`--exclude-used` skips every stem already recorded in `audio/usage_log.json`, and `--log-project <name>` writes the selection back so no stem is reused by a later project.
 
 ### 1. Paper, Ink, Brush & Liquid Foley (`01_paper_ink_brush_foley/`)
 | Filename | Type | Dur | Sonic Character | Best For |
@@ -371,7 +382,7 @@ ffmpeg -hide_banner -y \
 
 ## 8. Complete 120-Cue Motion Design Sound Effects Taxonomy
 
-> **Live Local Library Alignment:** For production renders, always pull real audio files from the **108 verified royalty-free files across 14 categories** indexed in `/workspace/motion-lab/audio-library/manifest.json` (and log every stem in `usage_log.json` for zero-repetition rotation). Use the 120-cue taxonomy below as the acoustic reference for frequency bands, target dBFS ranges, and visual sync offsets.
+> **Live Local Library Alignment:** For production renders, always pull real audio files from the **108 verified royalty-free files across 14 categories** indexed in `audio/manifest.json` (starter pack under `audio/stems/`, full 108-stem catalog in `audio/catalog.json`), selected with `python3 scripts/audio_picker.py --exclude-used --log-project <name>` and logged in `audio/usage_log.json` for zero-repetition rotation. Use the 120-cue taxonomy below as the acoustic reference for frequency bands, target dBFS ranges, and visual sync offsets.
 
 ### Verified Royalty-Free & CC0 Source Libraries
 

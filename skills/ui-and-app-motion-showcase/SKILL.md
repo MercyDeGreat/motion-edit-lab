@@ -5,7 +5,7 @@ description: Use when turning real software, mobile apps, or web dashboards into
 
 # UI and App Motion Showcase
 
-Turn real interfaces into tactile, cinema-grade motion without sacrificing legibility or authenticity. The best software showcases (Linear, Stripe, Figma, Raycast, Notion, Apple) make the interface itself feel like a physical, finely engineered object—never a flat, raw screen recording dumped on a blank canvas.
+Turn real interfaces into tactile, cinema-grade motion without sacrificing legibility or authenticity. The best software showcases (Linear, Stripe, Figma, Raycast, Notion, Apple) make the interface itself feel like a physical, finely engineered object, never a flat, raw screen recording dumped on a blank canvas.
 
 ## 1. The Golden Rule: Real UI, Simplified Focus
 
@@ -22,7 +22,7 @@ Viewers immediately detect fake wireframes, blurry upscaled captures, or invente
 
 ## 2. Device Framing & 3D Perspective Rigs
 
-Choose the framing geometry that best serves the shot's job—never tilt a screen into 3D just because you can.
+Choose the framing geometry that best serves the shot's job; never tilt a screen into 3D just because you can.
 
 | Rig Type | Pitch / Yaw / Roll | Best Use Case | Legibility Rating |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Choose the framing geometry that best serves the shot's job—never tilt a scree
 ### Lighting, Shadows & Physicality
 - **Ambient Occlusion & Contact Shadows:** Anchor floating UI cards and devices with a two-layer shadow: a tight, darker contact shadow (`blur: 8–16 px, opacity: 0.35`) plus a wide, soft ambient drop shadow (`blur: 60–120 px, opacity: 0.22`).
 - **Bezel & Rim Specular:** Add a subtle 1 px inner top-edge highlight (`rgba(255,255,255,0.12–0.22)` on dark UI) and a slow-moving diagonal glass sheen across device screens during camera orbits.
-- **Depth of Field (DoF):** When showing angled 3D UI, apply subtle shallow DoF focused strictly on the active button or card—never blur the headline or the metric the viewer needs to read.
+- **Depth of Field (DoF):** When showing angled 3D UI, apply subtle shallow DoF focused strictly on the active button or card, but never blur the headline or the metric the viewer needs to read.
 
 ---
 
@@ -76,7 +76,7 @@ For iOS/Android showcases, replace the pointer with a **translucent frosted touc
 
 When showcasing cross-platform sync (mobile + desktop + web) or multi-step workflows:
 
-1. **Shared-Element Continuity:** Carry one unmistakable anchor—the same avatar, order number, accent badge, or message—from phone screen to desktop screen so the viewer understands the sync instantaneously.
+1. **Shared-Element Continuity:** Carry one unmistakable anchor (the same avatar, order number, accent badge, or message) from phone screen to desktop screen so the viewer understands the sync instantaneously.
 2. **Directional Match-Cutting:** If a user swipes a card *right* on mobile, slide the corresponding desktop dashboard in from the *left* on the exact same motion vector.
 3. **Asymmetric Staging:** Place the larger desktop frame slightly recessed in Z-space (85% scale, 4° yaw) and anchor the mobile device in the foreground third (left or right), avoiding symmetrical side-by-side "PowerPoint" layouts.
 4. **Sequential Focus, Never Simultaneous Chaos:** Animate **one** device at a time. When the phone completes an action (e.g., taps "Approve"), hold the phone still while the desktop reacts 120–180 ms later with a toast/state update.
@@ -88,7 +88,7 @@ When showcasing cross-platform sync (mobile + desktop + web) or multi-step workf
 Empty white or dark voids inside software dashboards kill cinematic energy. Fix them systematically:
 - **Crop to Density:** Frame tightly around active charts, message threads, or toolbars; leave outer browser chrome (OS menu bar, bookmarks, personal tabs) completely out of frame.
 - **Layer Extraction (2.5D UI Explosion):** Break a single flat screenshot into 3–4 real UI layers (background shell, sidebar, active card, floating modal/toast) separated by **40–90 px in Z-depth** so subtle camera parallax creates instant depth.
-- **Ambient Stage Backdrops:** Sit crisp UI frames over a refined studio backdrop—subtle radial brand glow, ultra-fine dot grid, or soft noise gradient—rather than harsh flat `#000000` or `#FFFFFF`.
+- **Ambient Stage Backdrops:** Sit crisp UI frames over a refined studio backdrop (subtle radial brand glow, ultra-fine dot grid, or soft noise gradient) rather than harsh flat `#000000` or `#FFFFFF`.
 
 ---
 
@@ -117,7 +117,7 @@ Empty white or dark voids inside software dashboards kill cinematic energy. Fix 
 ## 9. Pre-Ship QA Checklist
 
 - [ ] **2x/3x Sharpness:** Is every zoomed-in UI frame razor-sharp with zero aliasing or JPEG artifacts?
-- [ ] **One-second focus test:** Pause on any shot—can you tell within 0.5 seconds where the eye is supposed to look?
+- [ ] **One-second focus test:** Pause on any shot: can you tell within 0.5 seconds where the eye is supposed to look?
 - [ ] **Real asset audit:** Are all UI labels, avatars, numbers, and states 100% authentic to the real product?
 - [ ] **Cursor & touch polish:** Does every cursor move follow a curved ease-out path with hover state + click depression + subtle Foley?
 - [ ] **Dead-space check:** Have unnecessary browser chrome, empty margins, and irrelevant sidebars been cropped or dimmed?
@@ -144,10 +144,10 @@ Use these exact baseline values to reproduce flagship SaaS polish in code or key
 ```ts
 // Studio UI Card Perspective & Shadow Stack (1920x1080)
 const uiStage = {
-  perspective: 1200,          // px — avoids extreme fisheye distortion
-  heroRotateX: 8,             // deg — subtle natural tilt
-  heroRotateY: -12,           // deg — angled toward viewer
-  borderRadius: 16,           // px — crisp modern macOS/iOS corner radius
+  perspective: 1200,          // px, avoids extreme fisheye distortion
+  heroRotateX: 8,             // deg, subtle natural tilt
+  heroRotateY: -12,           // deg, angled toward viewer
+  borderRadius: 16,           // px, crisp modern macOS/iOS corner radius
   rimHighlight: "inset 0 1px 0 rgba(255, 255, 255, 0.16)",
   shadowStack: "0 10px 24px rgba(0,0,0,0.35), 0 40px 90px rgba(0,0,0,0.28)",
 };

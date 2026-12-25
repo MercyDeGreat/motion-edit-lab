@@ -1,0 +1,3046 @@
+{
+  "version": 3,
+  "description": "Complete catalog of all 108 verified Motion Edit Lab stems across 14 categories. Entries with bundled=false are not shipped in this repo to keep it light; download them from source_url (Mixkit) and place them at path, then set bundled=true and add them to audio/manifest.json.",
+  "total_files": 108,
+  "bundled_files": 87,
+  "categories": {
+    "01_paper_ink_brush_foley": 8,
+    "02_zen_acoustic_piano_koto_beds": 6,
+    "03_cinematic_orchestral_epic_beds": 6,
+    "04_modern_editorial_tech_beds": 6,
+    "05_air_silk_wind_whooshes": 8,
+    "06_glass_crystal_ceramic_shimmers": 10,
+    "07_tactile_ui_hardware_clicks": 12,
+    "08_2d_playful_pop_cartoon_foley": 6,
+    "09_nature_room_ambience": 11,
+    "10_cinematic_impacts_risers_resolves": 11,
+    "11_vintage_vinyl_projector_analog": 6,
+    "12_wood_cloth_leather_organic_foley": 6,
+    "13_acoustic_guitar_flute_warm_beds": 6,
+    "14_upbeat_motion_synth_groove_beds": 6
+  },
+  "files": [
+    {
+      "id": "01_ink_water_drop_cave",
+      "filename": "ink_water_drop_cave.mp3",
+      "path": "audio/stems/01_paper_ink_brush_foley/ink_water_drop_cave.mp3",
+      "category": "01_paper_ink_brush_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/3179/3179-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 2.04,
+      "mean_volume_db": -39.6,
+      "max_volume_db": -7.9,
+      "sha256": "5ba33c57f26ca1210133f2fd01c9666fa67b43175020ce2d115130c712e91d59",
+      "sonic_character": "Pure resonant liquid drop blooming into stillness",
+      "best_for": [
+        "2d_sumi_ink",
+        "watercolor",
+        "zen_nature",
+        "minimalist_intro"
+      ],
+      "never_use_for": [
+        "playful_cartoon",
+        "fast_social_ad"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 62144
+    },
+    {
+      "id": "01_page_turn_single",
+      "filename": "page_turn_single.mp3",
+      "path": "audio/stems/01_paper_ink_brush_foley/page_turn_single.mp3",
+      "category": "01_paper_ink_brush_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1104/1104-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 0.5,
+      "mean_volume_db": -35.7,
+      "max_volume_db": -3.1,
+      "sha256": "3b2b05dd402127a6ee15f33c5c6690568f389848b1a8d11d6d70cab7d0268bd4",
+      "sonic_character": "Crisp single page turn on heavy matte stock",
+      "best_for": [
+        "2d_sumi_ink",
+        "editorial_print",
+        "documentary",
+        "storytelling"
+      ],
+      "never_use_for": [
+        "sci_fi_3d",
+        "club_promo",
+        "cyberpunk"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 18060
+    },
+    {
+      "id": "01_paper_quick_movement",
+      "filename": "paper_quick_movement.mp3",
+      "path": "audio/stems/01_paper_ink_brush_foley/paper_quick_movement.mp3",
+      "category": "01_paper_ink_brush_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2380/2380-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 0.94,
+      "mean_volume_db": -28.6,
+      "max_volume_db": -1.8,
+      "sha256": "22558bf3e8ee65ffd6f31f420caf4952334316f4d818bd6f6291b5ae7621a744",
+      "sonic_character": "Light crisp paper flutter like origami wings catching air",
+      "best_for": [
+        "2d_sumi_ink",
+        "origami",
+        "watercolor",
+        "hand_drawn"
+      ],
+      "never_use_for": [
+        "hardware_metal",
+        "heavy_trailer"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 31682
+    },
+    {
+      "id": "01_paper_slide",
+      "filename": "paper_slide.mp3",
+      "path": "audio/stems/01_paper_ink_brush_foley/paper_slide.mp3",
+      "category": "01_paper_ink_brush_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1530/1530-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.12,
+      "mean_volume_db": -32.5,
+      "max_volume_db": -0.5,
+      "sha256": "630ac68a95829c9b04cd981b8e8249efb2a03947a95f05ff4296b2e5169e1c82",
+      "sonic_character": "Tactile archival paper sliding smoothly across a wooden desk",
+      "best_for": [
+        "2d_sumi_ink",
+        "watercolor",
+        "editorial_print",
+        "origami"
+      ],
+      "never_use_for": [
+        "sci_fi_3d",
+        "edm_hype",
+        "heavy_trailer"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 37161
+    },
+    {
+      "id": "01_writing_pencil_stroke",
+      "filename": "writing_pencil_stroke.mp3",
+      "path": "audio/stems/01_paper_ink_brush_foley/writing_pencil_stroke.mp3",
+      "category": "01_paper_ink_brush_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/3194/3194-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.91,
+      "mean_volume_db": -17.9,
+      "max_volume_db": -0.5,
+      "sha256": "e5182826c40a93c5bf86f9bd81b311e04207cc5d5f07b9bee8dabd87eee1a8ce",
+      "sonic_character": "Organic dry graphite/brush stroke texture across textured paper",
+      "best_for": [
+        "2d_sumi_ink",
+        "sketch_animation",
+        "explainer_handdrawn"
+      ],
+      "never_use_for": [
+        "3d_glass_hardware",
+        "edm_hype"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 49001
+    },
+    {
+      "id": "01_writing_scribble_paper",
+      "filename": "writing_scribble_paper.mp3",
+      "path": "audio/stems/01_paper_ink_brush_foley/writing_scribble_paper.mp3",
+      "category": "01_paper_ink_brush_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2369/2369-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.23,
+      "mean_volume_db": -27.7,
+      "max_volume_db": -7.0,
+      "sha256": "71157e7d44d9a624fc3449ef36b229065367e216e333817e6013c2a87333ad56",
+      "sonic_character": "Expressive calligraphy/sketch stroke movement on paper",
+      "best_for": [
+        "2d_sumi_ink",
+        "sketch_animation",
+        "editorial_print"
+      ],
+      "never_use_for": [
+        "3d_glass_hardware",
+        "sci_fi_3d"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 37585
+    },
+    {
+      "id": "02_forest_mist_whispers",
+      "filename": "forest_mist_whispers.mp3",
+      "path": "audio/stems/02_zen_acoustic_piano_koto_beds/forest_mist_whispers.mp3",
+      "category": "02_zen_acoustic_piano_koto_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/148/148.mp3",
+      "codec": "mp3",
+      "duration_sec": 150.94,
+      "mean_volume_db": -17.5,
+      "max_volume_db": -0.1,
+      "sha256": "30232da0b9521ed35e009162bfe7c63d06c9c8e4ca81ea5137ab63a9dc66cd98",
+      "sonic_character": "Meditative zen ambient acoustic soundscape with airy calm",
+      "best_for": [
+        "2d_sumi_ink",
+        "quiet_anime",
+        "zen_nature",
+        "mindfulness"
+      ],
+      "never_use_for": [
+        "fast_social_ad",
+        "saas_dashboard",
+        "playful_cartoon"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 4830022
+    },
+    {
+      "id": "02_piano_reflections",
+      "filename": "piano_reflections.mp3",
+      "path": "audio/stems/02_zen_acoustic_piano_koto_beds/piano_reflections.mp3",
+      "category": "02_zen_acoustic_piano_koto_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/22/22.mp3",
+      "codec": "mp3",
+      "duration_sec": 198.9,
+      "mean_volume_db": -15.3,
+      "max_volume_db": 0.0,
+      "sha256": "7d58c4255d91f58e29e61520b6011cabd5a54b3e89b54646cebac9d37295bbec",
+      "sonic_character": "Serene solo acoustic piano with warm natural room decay",
+      "best_for": [
+        "2d_sumi_ink",
+        "watercolor",
+        "quiet_anime",
+        "emotional_editorial"
+      ],
+      "never_use_for": [
+        "fast_social_ad",
+        "cyberpunk",
+        "heavy_trailer",
+        "playful_cartoon"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 6365591
+    },
+    {
+      "id": "02_relaxing_in_nature",
+      "filename": "relaxing_in_nature.mp3",
+      "path": "audio/stems/02_zen_acoustic_piano_koto_beds/relaxing_in_nature.mp3",
+      "category": "02_zen_acoustic_piano_koto_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/522/522.mp3",
+      "codec": "mp3",
+      "duration_sec": 97.07,
+      "mean_volume_db": -8.4,
+      "max_volume_db": 0.0,
+      "sha256": "69499048b1727e7a8ab116c83f12828ab2e00839d4c2ab5bd1b3209a979687ce",
+      "sonic_character": "Soft acoustic guitar and warm pastoral harmonic bed",
+      "best_for": [
+        "lifestyle_editorial",
+        "documentary",
+        "watercolor",
+        "calm_explainer"
+      ],
+      "never_use_for": [
+        "sci_fi_3d",
+        "heavy_trailer",
+        "cyberpunk"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 3107152
+    },
+    {
+      "id": "02_secret_garden",
+      "filename": "secret_garden.mp3",
+      "path": "audio/stems/02_zen_acoustic_piano_koto_beds/secret_garden.mp3",
+      "category": "02_zen_acoustic_piano_koto_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/595/595.mp3",
+      "codec": "mp3",
+      "duration_sec": 153.05,
+      "mean_volume_db": -13.5,
+      "max_volume_db": -0.0,
+      "sha256": "fda04cb4597c1ffd80d14ce82a74f6938c657952647dc50889138cd3e4903034",
+      "sonic_character": "Delicate acoustic strings and harp with gentle organic phrasing",
+      "best_for": [
+        "watercolor",
+        "2d_sumi_ink",
+        "illustrated_story",
+        "luxury_craft"
+      ],
+      "never_use_for": [
+        "cyberpunk",
+        "fast_social_ad",
+        "tech_hype"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 4898780
+    },
+    {
+      "id": "02_serene_view",
+      "filename": "serene_view.mp3",
+      "path": "audio/stems/02_zen_acoustic_piano_koto_beds/serene_view.mp3",
+      "category": "02_zen_acoustic_piano_koto_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/443/443.mp3",
+      "codec": "mp3",
+      "duration_sec": 113.97,
+      "mean_volume_db": -17.6,
+      "max_volume_db": -2.1,
+      "sha256": "556ae7a19c783bd666593e60fbba776bac7f9ff6c2173bebded0bc200cc82ec3",
+      "sonic_character": "Warm tranquil acoustic melody with unhurried breathing room",
+      "best_for": [
+        "2d_sumi_ink",
+        "watercolor",
+        "lifestyle_editorial",
+        "storytelling"
+      ],
+      "never_use_for": [
+        "cyberpunk",
+        "heavy_trailer",
+        "tech_hype"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 3647991
+    },
+    {
+      "id": "02_spirit_in_the_woods",
+      "filename": "spirit_in_the_woods.mp3",
+      "path": "audio/stems/02_zen_acoustic_piano_koto_beds/spirit_in_the_woods.mp3",
+      "category": "02_zen_acoustic_piano_koto_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/139/139.mp3",
+      "codec": "mp3",
+      "duration_sec": 113.21,
+      "mean_volume_db": -18.4,
+      "max_volume_db": -1.5,
+      "sha256": "6dd23952c6c989929ddc5e96edd2e67b20e91bfe4e382b17ce1b9c2807a97a94",
+      "sonic_character": "Peaceful contemplative eastern-tinged nature ambient bed",
+      "best_for": [
+        "2d_sumi_ink",
+        "quiet_anime",
+        "folklore_2d",
+        "zen_nature"
+      ],
+      "never_use_for": [
+        "saas_dashboard",
+        "hardware_reveal",
+        "playful_cartoon"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 3622988
+    },
+    {
+      "id": "03_discover_orchestra",
+      "filename": "discover_orchestra.mp3",
+      "path": "audio/stems/03_cinematic_orchestral_epic_beds/discover_orchestra.mp3",
+      "category": "03_cinematic_orchestral_epic_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/587/587.mp3",
+      "codec": "mp3",
+      "duration_sec": 144.04,
+      "mean_volume_db": -17.4,
+      "max_volume_db": -0.9,
+      "sha256": "cc92050b8e2e3a1c8a13d4ee85bc74cd95799c2088096e680167a73b2b390560",
+      "sonic_character": "Warm uplifting orchestral strings building from quiet wonder to golden light",
+      "best_for": [
+        "3d_narrative",
+        "architectural_worldbuilding",
+        "flagship_launch",
+        "luxury_3d"
+      ],
+      "never_use_for": [
+        "playful_cartoon",
+        "2d_sumi_ink",
+        "lofi_explainer"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 4610388
+    },
+    {
+      "id": "03_drawing_the_sky",
+      "filename": "drawing_the_sky.mp3",
+      "path": "audio/stems/03_cinematic_orchestral_epic_beds/drawing_the_sky.mp3",
+      "category": "03_cinematic_orchestral_epic_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/606/606.mp3",
+      "codec": "mp3",
+      "duration_sec": 206.58,
+      "mean_volume_db": -16.3,
+      "max_volume_db": -0.0,
+      "sha256": "2057e6513605a3da566dfb72fb3335e7e704e346e882ecfafce42b4a53e6ad8e",
+      "sonic_character": "Expansive golden cinematic orchestra with soaring strings and noble warmth",
+      "best_for": [
+        "3d_narrative",
+        "fantasy_worldbuilding",
+        "brand_anthem",
+        "architectural_3d"
+      ],
+      "never_use_for": [
+        "playful_cartoon",
+        "saas_ui_demo",
+        "lofi_explainer"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 6611577
+    },
+    {
+      "id": "03_possible_dreams",
+      "filename": "possible_dreams.mp3",
+      "path": "audio/stems/03_cinematic_orchestral_epic_beds/possible_dreams.mp3",
+      "category": "03_cinematic_orchestral_epic_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/599/599.mp3",
+      "codec": "mp3",
+      "duration_sec": 159.35,
+      "mean_volume_db": -14.6,
+      "max_volume_db": -0.1,
+      "sha256": "ee6d055c20cccda716b6b63a154ef0dc825195b7061dc439abb8a623973f4798",
+      "sonic_character": "Noble emotional strings with hopeful cinematic swell",
+      "best_for": [
+        "3d_narrative",
+        "brand_story",
+        "flagship_launch"
+      ],
+      "never_use_for": [
+        "playful_cartoon",
+        "minimal_ui_click_demo"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 5100237
+    },
+    {
+      "id": "03_silent_descent",
+      "filename": "silent_descent.mp3",
+      "path": "audio/stems/03_cinematic_orchestral_epic_beds/silent_descent.mp3",
+      "category": "03_cinematic_orchestral_epic_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/614/614.mp3",
+      "codec": "mp3",
+      "duration_sec": 160.42,
+      "mean_volume_db": -18.0,
+      "max_volume_db": -0.1,
+      "sha256": "601955cacab6c38417687b144754c914f392f6508c35c241372695ad3987ec2b",
+      "sonic_character": "Atmospheric dark piano and brooding strings for obsidian-to-light arcs",
+      "best_for": [
+        "3d_narrative",
+        "dark_luxury_reveal",
+        "dramatic_doc",
+        "architectural_3d"
+      ],
+      "never_use_for": [
+        "playful_cartoon",
+        "upbeat_social_ad",
+        "2d_sumi_ink"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 5134509
+    },
+    {
+      "id": "03_skyline_orchestral",
+      "filename": "skyline_orchestral.mp3",
+      "path": "audio/stems/03_cinematic_orchestral_epic_beds/skyline_orchestral.mp3",
+      "category": "03_cinematic_orchestral_epic_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/601/601.mp3",
+      "codec": "mp3",
+      "duration_sec": 205.9,
+      "mean_volume_db": -12.5,
+      "max_volume_db": -0.1,
+      "sha256": "2fcb36e7e58c4b6bc1505b7980237fdad86696589572a958bb6ee2084c592cc5",
+      "sonic_character": "Lush classical orchestral strings with refined architectural grandeur",
+      "best_for": [
+        "luxury_3d",
+        "architectural_worldbuilding",
+        "keynote_opener"
+      ],
+      "never_use_for": [
+        "playful_cartoon",
+        "fast_tiktok_ad",
+        "2d_sumi_ink"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 6589843
+    },
+    {
+      "id": "03_vastness_cinema",
+      "filename": "vastness_cinema.mp3",
+      "path": "audio/stems/03_cinematic_orchestral_epic_beds/vastness_cinema.mp3",
+      "category": "03_cinematic_orchestral_epic_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/184/184.mp3",
+      "codec": "mp3",
+      "duration_sec": 229.85,
+      "mean_volume_db": -13.5,
+      "max_volume_db": -0.3,
+      "sha256": "3ffae7ccd5ea6f612f75efdf9a8318ccce79a5e4f355b26e233631330a57660f",
+      "sonic_character": "Deep minimalist atmospheric cinema score with wide spatial resonance",
+      "best_for": [
+        "3d_narrative",
+        "dark_luxury_reveal",
+        "space_architectural",
+        "sci_fi_cinema"
+      ],
+      "never_use_for": [
+        "playful_cartoon",
+        "2d_sumi_ink",
+        "upbeat_explainer"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 7356125
+    },
+    {
+      "id": "04_cat_walk_groove",
+      "filename": "cat_walk_groove.mp3",
+      "path": "audio/stems/04_modern_editorial_tech_beds/cat_walk_groove.mp3",
+      "category": "04_modern_editorial_tech_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/371/371.mp3",
+      "codec": "mp3",
+      "duration_sec": 124.03,
+      "mean_volume_db": -13.8,
+      "max_volume_db": 0.0,
+      "sha256": "e241cba000ce12e52cadd4c9956274e391ef1f66d1e48a5dd40bfc21645aa489",
+      "sonic_character": "Upbeat crisp percussive groove for playful 2D explainers and social ads",
+      "best_for": [
+        "2d_playful_explainer",
+        "social_ad",
+        "duolingo_style"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "3d_narrative",
+        "dark_luxury_reveal"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 3969820
+    },
+    {
+      "id": "04_close_up_tech",
+      "filename": "close_up_tech.mp3",
+      "path": "audio/stems/04_modern_editorial_tech_beds/close_up_tech.mp3",
+      "category": "04_modern_editorial_tech_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/1167/1167.mp3",
+      "codec": "mp3",
+      "duration_sec": 95.14,
+      "mean_volume_db": -17.7,
+      "max_volume_db": 0.0,
+      "sha256": "a7f05a29d07a84d38072ccd2b35204bca812db86e75b2a837e71cc144d3e739b",
+      "sonic_character": "Refined modern product-launch rhythmic pulse with clean transients",
+      "best_for": [
+        "apple_hardware_reveal",
+        "saas_ui_demo",
+        "keynote_demo"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "quiet_anime"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 3045294
+    },
+    {
+      "id": "04_deep_urban",
+      "filename": "deep_urban.mp3",
+      "path": "audio/stems/04_modern_editorial_tech_beds/deep_urban.mp3",
+      "category": "04_modern_editorial_tech_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/623/623.mp3",
+      "codec": "mp3",
+      "duration_sec": 288.73,
+      "mean_volume_db": -11.6,
+      "max_volume_db": 0.0,
+      "sha256": "ac7e28f0cdd6c607df199c759f34ca66cfebd881ea61c26473fb4cecebe64fa8",
+      "sonic_character": "Crisp modern rhythmic editorial groove with clean low-end focus",
+      "best_for": [
+        "saas_ui_demo",
+        "social_ad",
+        "brand_sizzle",
+        "hardware_reveal"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "quiet_anime",
+        "fantasy_worldbuilding"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 9240540
+    },
+    {
+      "id": "04_hazy_after_hours",
+      "filename": "hazy_after_hours.mp3",
+      "path": "audio/stems/04_modern_editorial_tech_beds/hazy_after_hours.mp3",
+      "category": "04_modern_editorial_tech_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/132/132.mp3",
+      "codec": "mp3",
+      "duration_sec": 127.22,
+      "mean_volume_db": -9.4,
+      "max_volume_db": 0.0,
+      "sha256": "5a30d042dc51f517dc64b5d409e1ac0b9dba2a80241f8955f41257585e77890f",
+      "sonic_character": "Clean lo-fi editorial beat with warm Rhodes/keys texture",
+      "best_for": [
+        "youtube_explainer",
+        "saas_ui_demo",
+        "creator_editorial"
+      ],
+      "never_use_for": [
+        "heavy_trailer",
+        "dark_luxury_reveal",
+        "2d_sumi_ink"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 4071238
+    },
+    {
+      "id": "04_minimal_emotion",
+      "filename": "minimal_emotion.mp3",
+      "path": "audio/stems/04_modern_editorial_tech_beds/minimal_emotion.mp3",
+      "category": "04_modern_editorial_tech_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/160/160.mp3",
+      "codec": "mp3",
+      "duration_sec": 120.08,
+      "mean_volume_db": -12.0,
+      "max_volume_db": 0.0,
+      "sha256": "30a50d271d0ed8727fa3c637f1ca7abdb07f900d76cf6bdf5e0a3bb9b87a7020",
+      "sonic_character": "Sleek minimalist modern pulse suited for Apple/Linear UI & hardware showcases",
+      "best_for": [
+        "saas_ui_demo",
+        "apple_hardware_reveal",
+        "linear_product_demo",
+        "tech_editorial"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "fantasy_worldbuilding"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 3842786
+    },
+    {
+      "id": "04_sleepy_cat_lofi",
+      "filename": "sleepy_cat_lofi.mp3",
+      "path": "audio/stems/04_modern_editorial_tech_beds/sleepy_cat_lofi.mp3",
+      "category": "04_modern_editorial_tech_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/135/135.mp3",
+      "codec": "mp3",
+      "duration_sec": 119.16,
+      "mean_volume_db": -11.8,
+      "max_volume_db": 0.0,
+      "sha256": "fc15a57f37b711f746e523bc89ee7311e2081cd4b25a6a89db0da33c3c42f64c",
+      "sonic_character": "Warm chill lo-fi beat for approachable explainers and tutorials",
+      "best_for": [
+        "youtube_explainer",
+        "2d_playful_explainer",
+        "creator_vlog"
+      ],
+      "never_use_for": [
+        "dark_luxury_reveal",
+        "3d_narrative",
+        "2d_sumi_ink"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 3813190
+    },
+    {
+      "id": "05_air_woosh_soft",
+      "filename": "air_woosh_soft.mp3",
+      "path": "audio/stems/05_air_silk_wind_whooshes/air_woosh_soft.mp3",
+      "category": "05_air_silk_wind_whooshes",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1489/1489-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 2.35,
+      "mean_volume_db": -23.0,
+      "max_volume_db": -1.5,
+      "sha256": "8af9843a636d3b4961f0c8b3545a21e674bd43d59f97d5c38d3f9a3f04674fd2",
+      "sonic_character": "Soft natural air swish with smooth high-frequency taper",
+      "best_for": [
+        "2d_sumi_ink",
+        "saas_ui_demo",
+        "editorial_transition",
+        "apple_hardware_reveal"
+      ],
+      "never_use_for": [
+        "heavy_metal_trailer"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 71724
+    },
+    {
+      "id": "05_cinematic_tunnel_reverb_woosh",
+      "filename": "cinematic_tunnel_reverb_woosh.mp3",
+      "path": "audio/stems/05_air_silk_wind_whooshes/cinematic_tunnel_reverb_woosh.mp3",
+      "category": "05_air_silk_wind_whooshes",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1486/1486-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 6.79,
+      "mean_volume_db": -16.6,
+      "max_volume_db": -1.0,
+      "sha256": "b08198fe3a699296aca18c5911fd140dded026639be294036151dbc47a317f02",
+      "sonic_character": "Deep resonant spatial sweep for dark-to-light 3D reveals",
+      "best_for": [
+        "3d_narrative",
+        "dark_luxury_reveal",
+        "architectural_3d"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "playful_cartoon"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 201481
+    },
+    {
+      "id": "05_cinematic_wind_swoosh",
+      "filename": "cinematic_wind_swoosh.mp3",
+      "path": "audio/stems/05_air_silk_wind_whooshes/cinematic_wind_swoosh.mp3",
+      "category": "05_air_silk_wind_whooshes",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1471/1471-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.49,
+      "mean_volume_db": -22.3,
+      "max_volume_db": -2.6,
+      "sha256": "8e954ccb6838372018193460d8e9e8178f379546dbf4f09941d1c8152986693c",
+      "sonic_character": "Deep atmospheric wind pass-by for large-scale 3D camera moves",
+      "best_for": [
+        "3d_narrative",
+        "architectural_worldbuilding",
+        "flagship_launch"
+      ],
+      "never_use_for": [
+        "playful_cartoon",
+        "micro_ui_click"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 41968
+    },
+    {
+      "id": "05_fast_whoosh_transition",
+      "filename": "fast_whoosh_transition.mp3",
+      "path": "audio/stems/05_air_silk_wind_whooshes/fast_whoosh_transition.mp3",
+      "category": "05_air_silk_wind_whooshes",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1490/1490-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.8,
+      "mean_volume_db": -25.9,
+      "max_volume_db": -1.3,
+      "sha256": "b88fd5d484251930efd6eca78c4340339908ea29d1e69bd24fb5191a10da4f78",
+      "sonic_character": "Crisp fast editorial whip-pan whoosh for snappy cuts",
+      "best_for": [
+        "social_ad",
+        "saas_ui_demo",
+        "youtube_explainer",
+        "apple_hardware_reveal"
+      ],
+      "never_use_for": [
+        "quiet_anime",
+        "2d_sumi_ink"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 57624
+    },
+    {
+      "id": "05_short_wind_swoosh",
+      "filename": "short_wind_swoosh.mp3",
+      "path": "audio/stems/05_air_silk_wind_whooshes/short_wind_swoosh.mp3",
+      "category": "05_air_silk_wind_whooshes",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1461/1461-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.44,
+      "mean_volume_db": -23.1,
+      "max_volume_db": -1.0,
+      "sha256": "e702dc99aac9ba1b9a12416068606e6c4c3fc4c7896555bed490745373df0d76",
+      "sonic_character": "Delicate silk/ink ribbon breeze sweep for graceful 2D transitions",
+      "best_for": [
+        "2d_sumi_ink",
+        "watercolor",
+        "origami",
+        "quiet_anime"
+      ],
+      "never_use_for": [
+        "heavy_trailer",
+        "cyberpunk"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 44058
+    },
+    {
+      "id": "05_transition_windy_swoosh",
+      "filename": "transition_windy_swoosh.mp3",
+      "path": "audio/stems/05_air_silk_wind_whooshes/transition_windy_swoosh.mp3",
+      "category": "05_air_silk_wind_whooshes",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1474/1474-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 3.24,
+      "mean_volume_db": -16.8,
+      "max_volume_db": 0.0,
+      "sha256": "d66b0d3786d9fc7de9a218c73fbc9d7126998c23dbc345e0862e08ee56794fef",
+      "sonic_character": "Organic wind gust sweep carrying motion across overlapping scene cuts",
+      "best_for": [
+        "2d_sumi_ink",
+        "nature_doc",
+        "3d_narrative",
+        "editorial_transition"
+      ],
+      "never_use_for": [
+        "micro_ui_click"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 98070
+    },
+    {
+      "id": "06_ceramic_bowl_placed",
+      "filename": "ceramic_bowl_placed.mp3",
+      "path": "audio/stems/06_glass_crystal_ceramic_shimmers/ceramic_bowl_placed.mp3",
+      "category": "06_glass_crystal_ceramic_shimmers",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1799/1799-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.15,
+      "mean_volume_db": -22.7,
+      "max_volume_db": -0.3,
+      "sha256": "c01d0af828ebeebe30bd5208d59f82cf0fe99cf3a3edd7955031b675f2bab230",
+      "sonic_character": "Grounded tactile ceramic/stone contact sound",
+      "best_for": [
+        "2d_sumi_ink",
+        "architectural_3d",
+        "luxury_craft",
+        "zen_nature"
+      ],
+      "never_use_for": [
+        "cyberpunk",
+        "fast_social_ad"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 37371
+    },
+    {
+      "id": "06_crystal_chime",
+      "filename": "crystal_chime.mp3",
+      "path": "audio/stems/06_glass_crystal_ceramic_shimmers/crystal_chime.mp3",
+      "category": "06_glass_crystal_ceramic_shimmers",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/3108/3108-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 2.04,
+      "mean_volume_db": -22.5,
+      "max_volume_db": -2.6,
+      "sha256": "f390dae75048c3962f6741cece2ae50dc578c7e38ca3c04853b4783ec062d06e",
+      "sonic_character": "Delicate pure crystal shimmer for light glints on glasses or gold",
+      "best_for": [
+        "2d_sumi_ink",
+        "quiet_anime",
+        "luxury_3d",
+        "apple_hardware_reveal"
+      ],
+      "never_use_for": [
+        "heavy_trailer",
+        "playful_cartoon"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 52451
+    },
+    {
+      "id": "06_glass_hitting_metal",
+      "filename": "glass_hitting_metal.mp3",
+      "path": "audio/stems/06_glass_crystal_ceramic_shimmers/glass_hitting_metal.mp3",
+      "category": "06_glass_crystal_ceramic_shimmers",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2183/2183-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 0.6,
+      "mean_volume_db": -27.6,
+      "max_volume_db": -4.4,
+      "sha256": "227bd75601b13848096041e53e529273567b4734513324bdaf68b8a0ca78a98b",
+      "sonic_character": "Crisp metallic-glass micro-clink for floating obsidian/metallic shards",
+      "best_for": [
+        "3d_narrative",
+        "apple_hardware_reveal",
+        "dark_luxury_reveal"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "playful_cartoon"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 15551
+    },
+    {
+      "id": "06_relaxing_bell_chime",
+      "filename": "relaxing_bell_chime.mp3",
+      "path": "audio/stems/06_glass_crystal_ceramic_shimmers/relaxing_bell_chime.mp3",
+      "category": "06_glass_crystal_ceramic_shimmers",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/3109/3109-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.72,
+      "mean_volume_db": -28.3,
+      "max_volume_db": -6.8,
+      "sha256": "8b294a697c2e3396849d2aa1c0d5e40910a876be704791c4a1bcbeefae8ff252",
+      "sonic_character": "Warm serene harmonic bell chime with gentle decay",
+      "best_for": [
+        "2d_sumi_ink",
+        "zen_nature",
+        "3d_narrative",
+        "luxury_craft"
+      ],
+      "never_use_for": [
+        "fast_social_ad",
+        "cyberpunk"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 42891
+    },
+    {
+      "id": "06_wind_chimes_delicate",
+      "filename": "wind_chimes_delicate.mp3",
+      "path": "audio/stems/06_glass_crystal_ceramic_shimmers/wind_chimes_delicate.mp3",
+      "category": "06_glass_crystal_ceramic_shimmers",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2014/2014-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 2.48,
+      "mean_volume_db": -22.0,
+      "max_volume_db": -1.0,
+      "sha256": "fe445764c56ab580a11fee8e6f9743c6d6e6b220af7d461293826b1a8a5d52a6",
+      "sonic_character": "Airy shimmering wind chimes for golden light and serene studio reveals",
+      "best_for": [
+        "3d_narrative",
+        "zen_nature",
+        "watercolor",
+        "luxury_3d"
+      ],
+      "never_use_for": [
+        "saas_ui_demo",
+        "tech_hype"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 77984
+    },
+    {
+      "id": "06_wine_glass_clink",
+      "filename": "wine_glass_clink.mp3",
+      "path": "audio/stems/06_glass_crystal_ceramic_shimmers/wine_glass_clink.mp3",
+      "category": "06_glass_crystal_ceramic_shimmers",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2936/2936-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.23,
+      "mean_volume_db": -27.3,
+      "max_volume_db": -1.0,
+      "sha256": "708070029ee78e2d1d52389ceff5532f8f71c3dfdc3596d3ccf37d9d703973ed",
+      "sonic_character": "Pure resonant glass harmonic clink for crystal/optics highlights",
+      "best_for": [
+        "apple_hardware_reveal",
+        "luxury_3d",
+        "3d_narrative"
+      ],
+      "never_use_for": [
+        "playful_cartoon",
+        "2d_sumi_ink"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 18987
+    },
+    {
+      "id": "07_camera_shutter_click",
+      "filename": "camera_shutter_click.mp3",
+      "path": "audio/stems/07_tactile_ui_hardware_clicks/camera_shutter_click.mp3",
+      "category": "07_tactile_ui_hardware_clicks",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1133/1133-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 0.39,
+      "mean_volume_db": -30.7,
+      "max_volume_db": -5.7,
+      "sha256": "042d01db7a4a0c492c580c0d3d64460c0ceb8638f0c6419d0e4b7a9ba2ac8eed",
+      "sonic_character": "Precision mechanical camera shutter snap for hardware & frame locks",
+      "best_for": [
+        "apple_hardware_reveal",
+        "editorial_print",
+        "saas_ui_demo"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "fantasy_worldbuilding"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 14406
+    },
+    {
+      "id": "07_cool_interface_click",
+      "filename": "cool_interface_click.mp3",
+      "path": "audio/stems/07_tactile_ui_hardware_clicks/cool_interface_click.mp3",
+      "category": "07_tactile_ui_hardware_clicks",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 0.24,
+      "mean_volume_db": -27.2,
+      "max_volume_db": -6.1,
+      "sha256": "1b41ec99c2791eb1d292e0f1b09355a3cf0c184db42458d34cd041e249951e4b",
+      "sonic_character": "Subtle damped interface click tone for modern web apps",
+      "best_for": [
+        "saas_ui_demo",
+        "social_ad",
+        "youtube_explainer"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "3d_narrative"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 8455
+    },
+    {
+      "id": "07_laptop_keyboard_typing",
+      "filename": "laptop_keyboard_typing.mp3",
+      "path": "audio/stems/07_tactile_ui_hardware_clicks/laptop_keyboard_typing.mp3",
+      "category": "07_tactile_ui_hardware_clicks",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2531/2531-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 19.67,
+      "mean_volume_db": -25.8,
+      "max_volume_db": -1.6,
+      "sha256": "152f78c3bff50cf018654a66e5de0260bdbad45d87af6051725fa479c517bdf9",
+      "sonic_character": "Authentic laptop keystrokes for live coding & prompt-bar UI demos",
+      "best_for": [
+        "saas_ui_demo",
+        "youtube_explainer",
+        "linear_product_demo"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "3d_narrative"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 513831
+    },
+    {
+      "id": "07_modern_tech_select",
+      "filename": "modern_tech_select.mp3",
+      "path": "audio/stems/07_tactile_ui_hardware_clicks/modern_tech_select.mp3",
+      "category": "07_tactile_ui_hardware_clicks",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/3124/3124-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 0.55,
+      "mean_volume_db": -28.4,
+      "max_volume_db": -4.8,
+      "sha256": "1cd63275367d5434ae0ee384c6390d12f00b141ba7810522ef0ab4375178178f",
+      "sonic_character": "Sleek modern hardware/UI switch confirmation",
+      "best_for": [
+        "saas_ui_demo",
+        "apple_hardware_reveal",
+        "linear_product_demo"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "quiet_anime"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 4742
+    },
+    {
+      "id": "07_select_click_clean",
+      "filename": "select_click_clean.mp3",
+      "path": "audio/stems/07_tactile_ui_hardware_clicks/select_click_clean.mp3",
+      "category": "07_tactile_ui_hardware_clicks",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1109/1109-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.15,
+      "mean_volume_db": -23.2,
+      "max_volume_db": -4.0,
+      "sha256": "4473ef3397b4a35bb75520e637b827e9984ae1d09bbf27c7f7c72cacc17885f7",
+      "sonic_character": "Clean minimalist tactile UI tap for buttons and cursor selections",
+      "best_for": [
+        "saas_ui_demo",
+        "linear_product_demo",
+        "youtube_explainer"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "3d_narrative"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 35602
+    },
+    {
+      "id": "07_vintage_camera_shutter",
+      "filename": "vintage_camera_shutter.mp3",
+      "path": "audio/stems/07_tactile_ui_hardware_clicks/vintage_camera_shutter.mp3",
+      "category": "07_tactile_ui_hardware_clicks",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1438/1438-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.2,
+      "mean_volume_db": -32.7,
+      "max_volume_db": -2.4,
+      "sha256": "b8736115a13bd0f930d73854ba7f51ca6e4e3703a3843e6a899e70faf4a007e7",
+      "sonic_character": "Rich tactile mechanical shutter with metallic spring detent",
+      "best_for": [
+        "apple_hardware_reveal",
+        "documentary",
+        "editorial_print"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "playful_cartoon"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 30533
+    },
+    {
+      "id": "08_boing_hit_playful",
+      "filename": "boing_hit_playful.mp3",
+      "path": "audio/stems/08_2d_playful_pop_cartoon_foley/boing_hit_playful.mp3",
+      "category": "08_2d_playful_pop_cartoon_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2894/2894-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.28,
+      "mean_volume_db": -14.0,
+      "max_volume_db": -0.2,
+      "sha256": "8da11d2051cccaaaf2b86aaa6ac4c4bd893d474755016ca6d7630f4ba4b25d57",
+      "sonic_character": "Elastic cartoon bounce for exaggerated squash-and-stretch 2D gags",
+      "best_for": [
+        "2d_playful_explainer",
+        "duolingo_style",
+        "cartoon_comedy"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "3d_narrative",
+        "apple_hardware_reveal",
+        "saas_ui_demo"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 41858
+    },
+    {
+      "id": "08_bubble_pop_alert",
+      "filename": "bubble_pop_alert.mp3",
+      "path": "audio/stems/08_2d_playful_pop_cartoon_foley/bubble_pop_alert.mp3",
+      "category": "08_2d_playful_pop_cartoon_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2357/2357-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 0.42,
+      "mean_volume_db": -19.8,
+      "max_volume_db": -4.9,
+      "sha256": "d87b208f391d35df3c51e36d988f1c24a8017c7a24afeed44849a3aeeacdf91b",
+      "sonic_character": "Crisp playful bubble bloop for chat/notification explainers",
+      "best_for": [
+        "2d_playful_explainer",
+        "duolingo_style",
+        "saas_ui_demo"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "3d_narrative",
+        "dark_luxury_reveal"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 12316
+    },
+    {
+      "id": "08_explainer_pop_whoosh",
+      "filename": "explainer_pop_whoosh.mp3",
+      "path": "audio/stems/08_2d_playful_pop_cartoon_foley/explainer_pop_whoosh.mp3",
+      "category": "08_2d_playful_pop_cartoon_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/3005/3005-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 0.21,
+      "mean_volume_db": -15.9,
+      "max_volume_db": -2.0,
+      "sha256": "966bc3f7f2d8c19570f8826562b987f4d701854c1b63b98aba2f2c86178022b0",
+      "sonic_character": "Snappy light comic swish + pop for 2D motion graphics",
+      "best_for": [
+        "2d_playful_explainer",
+        "youtube_explainer",
+        "social_ad"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "3d_narrative",
+        "luxury_3d"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 7829
+    },
+    {
+      "id": "08_long_cork_pop",
+      "filename": "long_cork_pop.mp3",
+      "path": "audio/stems/08_2d_playful_pop_cartoon_foley/long_cork_pop.mp3",
+      "category": "08_2d_playful_pop_cartoon_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 0.52,
+      "mean_volume_db": -24.2,
+      "max_volume_db": -2.0,
+      "sha256": "14aad47518786ea2556b45f050fed2a301d521ff9dedd46b73701b3cc3d54a2e",
+      "sonic_character": "Playful organic pop for 2D badge/icon/character entrances",
+      "best_for": [
+        "2d_playful_explainer",
+        "duolingo_style",
+        "social_ad"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "3d_narrative",
+        "dark_luxury_reveal"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 15239
+    },
+    {
+      "id": "08_magic_marimba_ding",
+      "filename": "magic_marimba_ding.mp3",
+      "path": "audio/stems/08_2d_playful_pop_cartoon_foley/magic_marimba_ding.mp3",
+      "category": "08_2d_playful_pop_cartoon_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2820/2820-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 3.37,
+      "mean_volume_db": -22.1,
+      "max_volume_db": -4.0,
+      "sha256": "0746a43b936cde0a5cd2cfe1383b89cf073d4064586e085347f400900c800c9c",
+      "sonic_character": "Bright real wooden marimba flourish for rewarding explainer beats",
+      "best_for": [
+        "2d_playful_explainer",
+        "duolingo_style",
+        "youtube_explainer"
+      ],
+      "never_use_for": [
+        "3d_narrative",
+        "dark_luxury_reveal"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 106269
+    },
+    {
+      "id": "08_soap_bubble_bloop",
+      "filename": "soap_bubble_bloop.mp3",
+      "path": "audio/stems/08_2d_playful_pop_cartoon_foley/soap_bubble_bloop.mp3",
+      "category": "08_2d_playful_pop_cartoon_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2925/2925-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.18,
+      "mean_volume_db": -23.9,
+      "max_volume_db": -0.3,
+      "sha256": "92a0c7684c96d8609787545f37fc0e26961780558762be368113f0d709da4fae",
+      "sonic_character": "Soft organic bubble bloop for playful 2D shape morphs",
+      "best_for": [
+        "2d_playful_explainer",
+        "duolingo_style",
+        "kids_animation"
+      ],
+      "never_use_for": [
+        "3d_narrative",
+        "dark_luxury_reveal",
+        "apple_hardware_reveal"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 38311
+    },
+    {
+      "id": "09_breeze_through_trees",
+      "filename": "breeze_through_trees.mp3",
+      "path": "audio/stems/09_nature_room_ambience/breeze_through_trees.mp3",
+      "category": "09_nature_room_ambience",
+      "type": "ambience",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2427/2427-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 14.37,
+      "mean_volume_db": -20.3,
+      "max_volume_db": -1.4,
+      "sha256": "7c4b74bc217c29734041b34ec77f317172b0f1aa9237f12bcbd075e9b9172347",
+      "sonic_character": "Soft organic outdoor breeze rustling leaves for peaceful stillness",
+      "best_for": [
+        "2d_sumi_ink",
+        "zen_nature",
+        "lifestyle_editorial",
+        "3d_temple_studio"
+      ],
+      "never_use_for": [
+        "cyberpunk",
+        "heavy_trailer"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 448389
+    },
+    {
+      "id": "09_deep_space_soundscape",
+      "filename": "deep_space_soundscape.mp3",
+      "path": "audio/stems/09_nature_room_ambience/deep_space_soundscape.mp3",
+      "category": "09_nature_room_ambience",
+      "type": "ambience",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/653/653-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 66.09,
+      "mean_volume_db": -16.1,
+      "max_volume_db": -0.9,
+      "sha256": "17019212eb20e2f816e37c675b0d299bbf0af1b05ec9e5da36ef94151ec21597",
+      "sonic_character": "Deep cavernous obsidian room/space atmosphere for dark 3D worldbuilding",
+      "best_for": [
+        "3d_narrative",
+        "dark_luxury_reveal",
+        "architectural_3d",
+        "sci_fi_cinema"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "playful_cartoon",
+        "duolingo_style"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 2063845
+    },
+    {
+      "id": "09_light_rain_loop",
+      "filename": "light_rain_loop.mp3",
+      "path": "audio/stems/09_nature_room_ambience/light_rain_loop.mp3",
+      "category": "09_nature_room_ambience",
+      "type": "ambience",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2393/2393-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 15.05,
+      "mean_volume_db": -30.2,
+      "max_volume_db": 0.0,
+      "sha256": "0469dad0b770d5e6e0d958de29bbebb6bb43c380b5677c3ba3d444d41a848a29",
+      "sonic_character": "Quiet steady light rainfall for contemplative mood beds",
+      "best_for": [
+        "quiet_anime",
+        "lofi_explainer",
+        "watercolor",
+        "moody_editorial"
+      ],
+      "never_use_for": [
+        "fast_social_ad",
+        "playful_cartoon"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 506302
+    },
+    {
+      "id": "09_morning_birds_air",
+      "filename": "morning_birds_air.mp3",
+      "path": "audio/stems/09_nature_room_ambience/morning_birds_air.mp3",
+      "category": "09_nature_room_ambience",
+      "type": "ambience",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2472/2472-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 209.76,
+      "mean_volume_db": -28.0,
+      "max_volume_db": -3.3,
+      "sha256": "dcb0121d56bbdc69d7900aa77e8e274892f4089b967fc2a90ff9daaf5f2cb4f7",
+      "sonic_character": "Gentle dawn stillness with distant birds for warm studio/temple scenes",
+      "best_for": [
+        "zen_nature",
+        "lifestyle_editorial",
+        "watercolor",
+        "warm_studio_3d"
+      ],
+      "never_use_for": [
+        "dark_obsidian_3d",
+        "cyberpunk"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 6547966
+    },
+    {
+      "id": "09_mountain_wind_top",
+      "filename": "mountain_wind_top.mp3",
+      "path": "audio/stems/09_nature_room_ambience/mountain_wind_top.mp3",
+      "category": "09_nature_room_ambience",
+      "type": "ambience",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1267/1267-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 31.84,
+      "mean_volume_db": -20.5,
+      "max_volume_db": -6.6,
+      "sha256": "ec45b068b72ae386641d1c32bcf0443379159fcce0561ac48be8d80020a304a3",
+      "sonic_character": "Gentle high-altitude mountain air for serene ink & landscape worlds",
+      "best_for": [
+        "2d_sumi_ink",
+        "watercolor",
+        "quiet_anime",
+        "nature_doc"
+      ],
+      "never_use_for": [
+        "saas_ui_demo",
+        "playful_cartoon"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 995006
+    },
+    {
+      "id": "09_water_flowing_ambience",
+      "filename": "water_flowing_ambience.mp3",
+      "path": "audio/stems/09_nature_room_ambience/water_flowing_ambience.mp3",
+      "category": "09_nature_room_ambience",
+      "type": "ambience",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/3126/3126-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 51.04,
+      "mean_volume_db": -30.2,
+      "max_volume_db": -5.4,
+      "sha256": "f66d790fde40c2bad3f36039dd570b819509519d0fb8a3a458b3571a0928a2a0",
+      "sonic_character": "Calm continuous stream trickle for zen garden and nature storytelling",
+      "best_for": [
+        "2d_sumi_ink",
+        "zen_nature",
+        "watercolor",
+        "documentary"
+      ],
+      "never_use_for": [
+        "saas_ui_demo",
+        "cyberpunk"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 1693046
+    },
+    {
+      "id": "10_cinematic_trailer_riser",
+      "filename": "cinematic_trailer_riser.mp3",
+      "path": "audio/stems/10_cinematic_impacts_risers_resolves/cinematic_trailer_riser.mp3",
+      "category": "10_cinematic_impacts_risers_resolves",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/790/790-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 2.61,
+      "mean_volume_db": -24.7,
+      "max_volume_db": -6.3,
+      "sha256": "22158444a8bab90fdf014c305d37e21f74882e7e6b1df186bc5c9886b48d0ca3",
+      "sonic_character": "Building cinematic tension riser leading into a major visual reveal",
+      "best_for": [
+        "3d_narrative",
+        "flagship_launch",
+        "dark_luxury_reveal"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "quiet_anime",
+        "playful_cartoon"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 82884
+    },
+    {
+      "id": "10_cinematic_whoosh_deep_impact",
+      "filename": "cinematic_whoosh_deep_impact.mp3",
+      "path": "audio/stems/10_cinematic_impacts_risers_resolves/cinematic_whoosh_deep_impact.mp3",
+      "category": "10_cinematic_impacts_risers_resolves",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1143/1143-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 4.1,
+      "mean_volume_db": -19.9,
+      "max_volume_db": -0.4,
+      "sha256": "9854bff8a78fcebef95350ff0ec72a41ba449ab372bbd601b55d84de13bd626d",
+      "sonic_character": "Deep sub-bass boom impact with controlled air sweep",
+      "best_for": [
+        "3d_narrative",
+        "flagship_launch",
+        "hardware_reveal"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "quiet_anime",
+        "playful_cartoon"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 115904
+    },
+    {
+      "id": "10_epic_orchestra_transition",
+      "filename": "epic_orchestra_transition.mp3",
+      "path": "audio/stems/10_cinematic_impacts_risers_resolves/epic_orchestra_transition.mp3",
+      "category": "10_cinematic_impacts_risers_resolves",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2290/2290-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 7.16,
+      "mean_volume_db": -18.9,
+      "max_volume_db": -1.0,
+      "sha256": "33b434e68d6867014cb3e53e7579e50863ed6897ceef0777b7641bede7020044",
+      "sonic_character": "Warm sweeping orchestral swell for golden-light 3D act transitions",
+      "best_for": [
+        "3d_narrative",
+        "flagship_launch",
+        "architectural_worldbuilding"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "playful_cartoon",
+        "saas_ui_demo"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 217771
+    },
+    {
+      "id": "10_long_clock_gong_resolve",
+      "filename": "long_clock_gong_resolve.mp3",
+      "path": "audio/stems/10_cinematic_impacts_risers_resolves/long_clock_gong_resolve.mp3",
+      "category": "10_cinematic_impacts_risers_resolves",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1067/1067-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 9.69,
+      "mean_volume_db": -28.9,
+      "max_volume_db": -3.6,
+      "sha256": "ebdfd9bb568ffc996e9b490e3769915adbfd5e6ff92d79de28ad8f67e97e8989",
+      "sonic_character": "Deep dignified resonant gong tail for dark obsidian finale lockups",
+      "best_for": [
+        "3d_narrative",
+        "architectural_3d",
+        "dark_luxury_reveal",
+        "temple_cinema"
+      ],
+      "never_use_for": [
+        "playful_cartoon",
+        "saas_ui_demo"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 298569
+    },
+    {
+      "id": "10_metal_bowl_resonant_hit",
+      "filename": "metal_bowl_resonant_hit.mp3",
+      "path": "audio/stems/10_cinematic_impacts_risers_resolves/metal_bowl_resonant_hit.mp3",
+      "category": "10_cinematic_impacts_risers_resolves",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1842/1842-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.07,
+      "mean_volume_db": -30.0,
+      "max_volume_db": -1.5,
+      "sha256": "726a6f4c34845fb7fc2296ab316ff627be6ce4fdaacc6bac2b94d5128ace6d42",
+      "sonic_character": "Organic singing-bowl / resonant metal strike for contemplative punctuation",
+      "best_for": [
+        "2d_sumi_ink",
+        "3d_narrative",
+        "zen_nature",
+        "luxury_craft"
+      ],
+      "never_use_for": [
+        "playful_cartoon",
+        "fast_social_ad"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 30691
+    },
+    {
+      "id": "10_relaxing_harp_sweep_resolve",
+      "filename": "relaxing_harp_sweep_resolve.mp3",
+      "path": "audio/stems/10_cinematic_impacts_risers_resolves/relaxing_harp_sweep_resolve.mp3",
+      "category": "10_cinematic_impacts_risers_resolves",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2628/2628-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 6.37,
+      "mean_volume_db": -16.7,
+      "max_volume_db": -0.3,
+      "sha256": "1a842b49e90e2c3b964c28a614612bb60098b67950082d00ede8f32e2e319b85",
+      "sonic_character": "Delicate warm acoustic harp harmonic sweep for serene 2D/ink resolves",
+      "best_for": [
+        "2d_sumi_ink",
+        "watercolor",
+        "quiet_anime",
+        "zen_nature"
+      ],
+      "never_use_for": [
+        "cyberpunk",
+        "heavy_trailer"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 200084
+    },
+    {
+      "id": "01_papers_wind_flutter",
+      "filename": "papers_wind_flutter.mp3",
+      "path": "audio/stems/01_paper_ink_brush_foley/papers_wind_flutter.mp3",
+      "category": "01_paper_ink_brush_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2653/2653-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 5.25,
+      "mean_volume_db": -20.9,
+      "max_volume_db": -4.9,
+      "sha256": "2b91c800a37bb8281a35827eca40e7210ed4f4b10199283621549bf76f2a4788",
+      "sonic_character": "Layered flurry of paper sheets lifting in wind for multi-page collage or origami swarm",
+      "best_for": [
+        "2d_sumi_ink",
+        "origami",
+        "editorial_collage",
+        "vox_explainer"
+      ],
+      "never_use_for": [
+        "hardware_metal",
+        "cyberpunk"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 163483
+    },
+    {
+      "id": "01_water_bubble_organic",
+      "filename": "water_bubble_organic.mp3",
+      "path": "audio/stems/01_paper_ink_brush_foley/water_bubble_organic.mp3",
+      "category": "01_paper_ink_brush_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1317/1317-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 0.47,
+      "mean_volume_db": -26.8,
+      "max_volume_db": -8.8,
+      "sha256": "351deb28cf45bd6670da31d845b9d0166a4edb2503454d74f302eaacf8e651e0",
+      "sonic_character": "Soft organic liquid bubble pop for ink bloom, science explainer, or gentle 2D accent",
+      "best_for": [
+        "science_explainer",
+        "2d_character",
+        "watercolor",
+        "quantum_explainer"
+      ],
+      "never_use_for": [
+        "heavy_trailer",
+        "hardware_metal"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 12941
+    },
+    {
+      "id": "05_fire_swoosh_burst",
+      "filename": "fire_swoosh_burst.mp3",
+      "path": "audio/stems/05_air_silk_wind_whooshes/fire_swoosh_burst.mp3",
+      "category": "05_air_silk_wind_whooshes",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1328/1328-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 3.68,
+      "mean_volume_db": -18.7,
+      "max_volume_db": -0.0,
+      "sha256": "6ff4a584043904a34ffed867986736267975849bd56961ff0cbbd224f440ac42",
+      "sonic_character": "Rich organic thermal swoosh for glowing light-bloom transitions",
+      "best_for": [
+        "3d_storytelling",
+        "2d_character",
+        "clean_energy",
+        "brand_film"
+      ],
+      "never_use_for": [
+        "minimalist_saas_ui"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 104959
+    },
+    {
+      "id": "05_short_fire_whoosh",
+      "filename": "short_fire_whoosh.mp3",
+      "path": "audio/stems/05_air_silk_wind_whooshes/short_fire_whoosh.mp3",
+      "category": "05_air_silk_wind_whooshes",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1345/1345-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 3.21,
+      "mean_volume_db": -21.9,
+      "max_volume_db": -1.7,
+      "sha256": "368dff9f89705ed4e17a6906a987c2164717b6568ee10b072fa8e89439d4101c",
+      "sonic_character": "Crisp warm flame-air whoosh for lantern ignition, solar energy burst, or bold wipe",
+      "best_for": [
+        "clean_energy",
+        "lantern_story",
+        "2d_character",
+        "product_launch"
+      ],
+      "never_use_for": [
+        "minimalist_saas_ui"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 95215
+    },
+    {
+      "id": "06_clean_confirmation_chime",
+      "filename": "clean_confirmation_chime.mp3",
+      "path": "audio/stems/06_glass_crystal_ceramic_shimmers/clean_confirmation_chime.mp3",
+      "category": "06_glass_crystal_ceramic_shimmers",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2870/2870-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 2.01,
+      "mean_volume_db": -22.8,
+      "max_volume_db": -2.0,
+      "sha256": "354bd203b56867522e8138fc9664fc766f7f933af3452a2faadfcebb812f1f83",
+      "sonic_character": "Pure musical two-note confirmation tone for KPI milestone or UI task completion",
+      "best_for": [
+        "ui_showcase",
+        "data_infographic",
+        "saas_launch",
+        "explainer"
+      ],
+      "never_use_for": [
+        "heavy_trailer",
+        "dark_horror"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 63471
+    },
+    {
+      "id": "06_positive_chime_resolve",
+      "filename": "positive_chime_resolve.mp3",
+      "path": "audio/stems/06_glass_crystal_ceramic_shimmers/positive_chime_resolve.mp3",
+      "category": "06_glass_crystal_ceramic_shimmers",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/951/951-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 2.85,
+      "mean_volume_db": -23.0,
+      "max_volume_db": -3.6,
+      "sha256": "f8ceb17da71129457582aaf169de637f84a63491678d9abaff629f3dc2981608",
+      "sonic_character": "Bright harmonic positive chime for clean logo lockup or feature unlock",
+      "best_for": [
+        "consumer_app",
+        "saas_launch",
+        "explainer",
+        "social_ad"
+      ],
+      "never_use_for": [
+        "dark_3d_hardware",
+        "2d_sumi_ink"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 87485
+    },
+    {
+      "id": "06_soft_bell_notification",
+      "filename": "soft_bell_notification.mp3",
+      "path": "audio/stems/06_glass_crystal_ceramic_shimmers/soft_bell_notification.mp3",
+      "category": "06_glass_crystal_ceramic_shimmers",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/933/933-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 3.4,
+      "mean_volume_db": -21.2,
+      "max_volume_db": -3.0,
+      "sha256": "7300912e0a685b9fefefa275ac2669c92bf1e0db0ea9ef75c98bc73a2fecb4f6",
+      "sonic_character": "Warm resonant bell ping for subtle callout badge or message reveal",
+      "best_for": [
+        "ui_showcase",
+        "explainer",
+        "consumer_app",
+        "2d_motion"
+      ],
+      "never_use_for": [
+        "heavy_trailer",
+        "cyberpunk"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 105280
+    },
+    {
+      "id": "06_software_interface_chime",
+      "filename": "software_interface_chime.mp3",
+      "path": "audio/stems/06_glass_crystal_ceramic_shimmers/software_interface_chime.mp3",
+      "category": "06_glass_crystal_ceramic_shimmers",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2574/2574-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 2.38,
+      "mean_volume_db": -23.5,
+      "max_volume_db": -1.0,
+      "sha256": "6b2990b8598d3b5994c95d9d8104a310cf2b459624bdf351b5cf722f36abae19",
+      "sonic_character": "Modern crystalline OS boot harmonic for app launch and dashboard power-up",
+      "best_for": [
+        "saas_launch",
+        "ui_showcase",
+        "ai_product",
+        "apple_style"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "folklore_2d"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 71725
+    },
+    {
+      "id": "07_camera_lens_autofocus_servo",
+      "filename": "camera_lens_autofocus_servo.mp3",
+      "path": "audio/stems/07_tactile_ui_hardware_clicks/camera_lens_autofocus_servo.mp3",
+      "category": "07_tactile_ui_hardware_clicks",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1437/1437-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 9.64,
+      "mean_volume_db": -33.0,
+      "max_volume_db": -0.1,
+      "sha256": "ede8929f4e1d67d4803a86aa8215105c88d91285934dc00bc4d99a4e3d0817ab",
+      "sonic_character": "Subtle precision optical lens servo whir for macro rack-focus and 3D camera lock-in",
+      "best_for": [
+        "3d_hardware",
+        "macro_focus",
+        "product_launch",
+        "camera_zoom"
+      ],
+      "never_use_for": [
+        "playful_cartoon",
+        "2d_sumi_ink"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 313998
+    },
+    {
+      "id": "07_camera_shutter_hard_click",
+      "filename": "camera_shutter_hard_click.mp3",
+      "path": "audio/stems/07_tactile_ui_hardware_clicks/camera_shutter_hard_click.mp3",
+      "category": "07_tactile_ui_hardware_clicks",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1430/1430-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 0.68,
+      "mean_volume_db": -26.8,
+      "max_volume_db": -0.5,
+      "sha256": "b33152521d12edd3d6d0bdcf7e29a0b1c6fc4c4c52d613486cd2fe2bdd200692",
+      "sonic_character": "Authoritative SLR mechanical mirror snap for freeze-frame proof or hero still lock",
+      "best_for": [
+        "editorial_cut",
+        "product_launch",
+        "receipts_montage",
+        "hardware_reveal"
+      ],
+      "never_use_for": [
+        "zen_nature",
+        "watercolor"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 18370
+    },
+    {
+      "id": "07_classic_camera_click",
+      "filename": "classic_camera_click.mp3",
+      "path": "audio/stems/07_tactile_ui_hardware_clicks/classic_camera_click.mp3",
+      "category": "07_tactile_ui_hardware_clicks",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1440/1440-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.04,
+      "mean_volume_db": -25.2,
+      "max_volume_db": -0.0,
+      "sha256": "f5e8fe365b1186040a178bdb3c753d5d3ed4d64938b798ebc3ca9ff817b5ad80",
+      "sonic_character": "Clean rangefinder shutter click for crisp photo-frame beat accents",
+      "best_for": [
+        "editorial_motion",
+        "ui_showcase",
+        "portfolio_reel",
+        "documentary"
+      ],
+      "never_use_for": [
+        "heavy_trailer",
+        "cyberpunk"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 29907
+    },
+    {
+      "id": "07_mechanical_light_switch_tap",
+      "filename": "mechanical_light_switch_tap.mp3",
+      "path": "audio/stems/07_tactile_ui_hardware_clicks/mechanical_light_switch_tap.mp3",
+      "category": "07_tactile_ui_hardware_clicks",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2585/2585-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.15,
+      "mean_volume_db": -32.1,
+      "max_volume_db": -0.8,
+      "sha256": "dda541a92e6e4be23637d4ee483a6fa67f037ff50427c410730ff4b998346559",
+      "sonic_character": "Crisp tactile mechanical toggle switch snap for dark/light mode or hardware power-on",
+      "best_for": [
+        "hardware_reveal",
+        "ui_toggle",
+        "3d_product",
+        "apple_style"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "zen_nature"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 35811
+    },
+    {
+      "id": "07_quick_switch_click",
+      "filename": "quick_switch_click.mp3",
+      "path": "audio/stems/07_tactile_ui_hardware_clicks/quick_switch_click.mp3",
+      "category": "07_tactile_ui_hardware_clicks",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2582/2582-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.07,
+      "mean_volume_db": -23.0,
+      "max_volume_db": -0.0,
+      "sha256": "a3a7579e0a6c04acb6e8da3f87136a1f4addb8b0b3bf55099b9b0bb6fdcf57ca",
+      "sonic_character": "Tight precision micro-switch detent click for rotary dial, bezel, or UI tab snap",
+      "best_for": [
+        "3d_hardware",
+        "watch_macro",
+        "ui_showcase",
+        "linear_style"
+      ],
+      "never_use_for": [
+        "watercolor",
+        "zen_nature"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 35439
+    },
+    {
+      "id": "07_tape_deck_switch",
+      "filename": "tape_deck_switch.mp3",
+      "path": "audio/stems/07_tactile_ui_hardware_clicks/tape_deck_switch.mp3",
+      "category": "07_tactile_ui_hardware_clicks",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/3096/3096-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 2.04,
+      "mean_volume_db": -30.5,
+      "max_volume_db": -4.2,
+      "sha256": "5c7c2fad6aa4c6bd0da580a56c680aeb338ea3224e195656a7c3e151c862006c",
+      "sonic_character": "Chunky analog hardware button latch with satisfying mechanical weight",
+      "best_for": [
+        "hardware_reveal",
+        "retro_editorial",
+        "tactile_ui",
+        "industrial_3d"
+      ],
+      "never_use_for": [
+        "zen_nature",
+        "playful_cartoon"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 23934
+    },
+    {
+      "id": "09_campfire_burning_bed",
+      "filename": "campfire_burning_bed.mp3",
+      "path": "audio/stems/09_nature_room_ambience/campfire_burning_bed.mp3",
+      "category": "09_nature_room_ambience",
+      "type": "ambience",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1329/1329-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 14.11,
+      "mean_volume_db": -60.1,
+      "max_volume_db": -20.5,
+      "sha256": "73d22bdfe741fd1bb879ec53b9b080a910a9202f0873bb1afced15c0ca7fd15e",
+      "sonic_character": "Rich steady woodfire ember ambience with subtle organic pops",
+      "best_for": [
+        "2d_storytelling",
+        "documentary",
+        "warm_editorial",
+        "craft_brand"
+      ],
+      "never_use_for": [
+        "saas_dashboard",
+        "fast_social_ad"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 542767
+    },
+    {
+      "id": "09_campfire_crackles_warm",
+      "filename": "campfire_crackles_warm.mp3",
+      "path": "audio/stems/09_nature_room_ambience/campfire_crackles_warm.mp3",
+      "category": "09_nature_room_ambience",
+      "type": "ambience",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1330/1330-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 24.08,
+      "mean_volume_db": -55.3,
+      "max_volume_db": -9.3,
+      "sha256": "47dee6aa6ee5ec0d3136aee0255789833dcaaff27c1334e82ffaa016efb1d7c4",
+      "sonic_character": "Cozy intimate hearth fire crackle for lantern, evening, or warm storybook scenes",
+      "best_for": [
+        "2d_character",
+        "lantern_story",
+        "cozy_brand",
+        "folklore_2d"
+      ],
+      "never_use_for": [
+        "saas_dashboard",
+        "cyberpunk"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 926321
+    },
+    {
+      "id": "09_campfire_night_wind",
+      "filename": "campfire_night_wind.mp3",
+      "path": "audio/stems/09_nature_room_ambience/campfire_night_wind.mp3",
+      "category": "09_nature_room_ambience",
+      "type": "ambience",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1736/1736-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 30.8,
+      "mean_volume_db": -23.2,
+      "max_volume_db": -0.6,
+      "sha256": "f4ba18fc9fa32be7fd3e483dd83b7811d06f5d00c9cc83dcefc84cbb981afdc7",
+      "sonic_character": "Atmospheric outdoor night breeze over distant embers for nocturnal storytelling",
+      "best_for": [
+        "2d_storytelling",
+        "quiet_anime",
+        "cinematic_intro",
+        "folklore_2d"
+      ],
+      "never_use_for": [
+        "playful_cartoon",
+        "saas_dashboard"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 961767
+    },
+    {
+      "id": "09_river_birds_morning",
+      "filename": "river_birds_morning.mp3",
+      "path": "audio/stems/09_nature_room_ambience/river_birds_morning.mp3",
+      "category": "09_nature_room_ambience",
+      "type": "ambience",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2473/2473-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 90.17,
+      "mean_volume_db": -42.6,
+      "max_volume_db": -20.7,
+      "sha256": "4394da383fb90298b7334a5b501a3c42f81d4e035705773013eaad7b45c0f761",
+      "sonic_character": "Gentle babbling river stream with bright morning birdsong",
+      "best_for": [
+        "2d_character",
+        "nature_explainer",
+        "wellness_brand",
+        "watercolor"
+      ],
+      "never_use_for": [
+        "cyberpunk",
+        "heavy_trailer"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 2801302
+    },
+    {
+      "id": "09_sea_waves_birds_loop",
+      "filename": "sea_waves_birds_loop.mp3",
+      "path": "audio/stems/09_nature_room_ambience/sea_waves_birds_loop.mp3",
+      "category": "09_nature_room_ambience",
+      "type": "ambience",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1185/1185-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 38.09,
+      "mean_volume_db": -21.5,
+      "max_volume_db": -0.0,
+      "sha256": "4cc8256feb332eb83a889d304d4044380ac7736b6f09d71a3f8a0bdf1178744f",
+      "sonic_character": "Expansive coastal ocean surf and distant seabirds for climate, travel, or zen opens",
+      "best_for": [
+        "clean_energy",
+        "nature_explainer",
+        "travel_brand",
+        "zen_nature"
+      ],
+      "never_use_for": [
+        "cyberpunk",
+        "hardware_metal"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 1179599
+    },
+    {
+      "id": "10_drum_deep_impact",
+      "filename": "drum_deep_impact.mp3",
+      "path": "audio/stems/10_cinematic_impacts_risers_resolves/drum_deep_impact.mp3",
+      "category": "10_cinematic_impacts_risers_resolves",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/563/563-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 5.54,
+      "mean_volume_db": -25.4,
+      "max_volume_db": -0.1,
+      "sha256": "a8497fc2f1afd4b09bf7c9d91e0017bb91483e54c6a0ddf683b77a216269a1f8",
+      "sonic_character": "Resonant taiko/orchestral drum hit for act transitions and flagship reveals",
+      "best_for": [
+        "3d_hardware",
+        "brand_anthem",
+        "keynote_launch",
+        "3d_storytelling"
+      ],
+      "never_use_for": [
+        "playful_cartoon",
+        "lofi_editorial"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 139372
+    },
+    {
+      "id": "10_editorial_trailer_impact",
+      "filename": "editorial_trailer_impact.mp3",
+      "path": "audio/stems/10_cinematic_impacts_risers_resolves/editorial_trailer_impact.mp3",
+      "category": "10_cinematic_impacts_risers_resolves",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2909/2909-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 6.03,
+      "mean_volume_db": -15.3,
+      "max_volume_db": -0.4,
+      "sha256": "72ea41df2b14a2c029992118d9f653c0336cba1ff3a6dd876e6169a2e318c171",
+      "sonic_character": "Tight punchy cinematic hit with controlled low-end decay for hero title lock-in",
+      "best_for": [
+        "product_launch",
+        "3d_hardware",
+        "kinetic_typography",
+        "keynote"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "playful_cartoon"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 179619
+    },
+    {
+      "id": "10_heartbeat_swoosh_transition",
+      "filename": "heartbeat_swoosh_transition.mp3",
+      "path": "audio/stems/10_cinematic_impacts_risers_resolves/heartbeat_swoosh_transition.mp3",
+      "category": "10_cinematic_impacts_risers_resolves",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/488/488-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 8.15,
+      "mean_volume_db": -14.5,
+      "max_volume_db": 0.0,
+      "sha256": "111404d2b2284798d02d3a70cc1328fd1a0206f27e4b5c1b2e7adf9688df42ad",
+      "sonic_character": "Dramatic pulse-and-swoosh bridge for tension release into a hero product shot",
+      "best_for": [
+        "product_launch",
+        "keynote_launch",
+        "3d_storytelling",
+        "brand_film"
+      ],
+      "never_use_for": [
+        "playful_cartoon",
+        "2d_sumi_ink"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 237176
+    },
+    {
+      "id": "10_mystery_heartbeat_pulse",
+      "filename": "mystery_heartbeat_pulse.mp3",
+      "path": "audio/stems/10_cinematic_impacts_risers_resolves/mystery_heartbeat_pulse.mp3",
+      "category": "10_cinematic_impacts_risers_resolves",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/492/492-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 67.32,
+      "mean_volume_db": -16.9,
+      "max_volume_db": -0.9,
+      "sha256": "7c8aaf1de5d80b399534e26af77580c70fd215e5965d15373332120c3fa581ad",
+      "sonic_character": "Controlled low-end rhythmic heartbeat swell for dramatic pause before reveal",
+      "best_for": [
+        "documentary",
+        "explainer_hook",
+        "3d_storytelling",
+        "keynote_launch"
+      ],
+      "never_use_for": [
+        "playful_cartoon",
+        "fast_social_ad"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 2088277
+    },
+    {
+      "id": "10_short_bass_thump",
+      "filename": "short_bass_thump.mp3",
+      "path": "audio/stems/10_cinematic_impacts_risers_resolves/short_bass_thump.mp3",
+      "category": "10_cinematic_impacts_risers_resolves",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2299/2299-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.15,
+      "mean_volume_db": -13.0,
+      "max_volume_db": -0.3,
+      "sha256": "8bd0c7fd63fbb8a4442ffe1176aa41b260d1fafbcf728e3c63648eb5bcd4e16b",
+      "sonic_character": "Clean sub-bass editorial thump that anchors stat cards and bold word slams without mud",
+      "best_for": [
+        "kinetic_typography",
+        "data_infographic",
+        "vertical_social_ad",
+        "product_launch"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "zen_nature"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 36222
+    },
+    {
+      "id": "11_antique_movie_projector_spin",
+      "filename": "antique_movie_projector_spin.mp3",
+      "path": "audio/stems/11_vintage_vinyl_projector_analog/antique_movie_projector_spin.mp3",
+      "category": "11_vintage_vinyl_projector_analog",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1444/1444-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 21.76,
+      "mean_volume_db": -29.6,
+      "max_volume_db": 0.0,
+      "sha256": "a5fa5e0e29d735632fc019553cf6fe14b4b53cb35e8e370fda272d9d4cce0005",
+      "sonic_character": "Warm mechanical 16mm/35mm film projector reel spinning with tactile shutter flutter",
+      "best_for": [
+        "retro_editorial",
+        "documentary",
+        "analog_collage",
+        "film_title"
+      ],
+      "never_use_for": [
+        "clean_saas_ui",
+        "minimalist_apple_3d"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 761771
+    },
+    {
+      "id": "11_cinematic_room_tone_analog",
+      "filename": "cinematic_room_tone_analog.mp3",
+      "path": "audio/stems/11_vintage_vinyl_projector_analog/cinematic_room_tone_analog.mp3",
+      "category": "11_vintage_vinyl_projector_analog",
+      "type": "ambience",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/3199/3199-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 12.41,
+      "mean_volume_db": -19.0,
+      "max_volume_db": -6.7,
+      "sha256": "9d50c0c1b987f1f97ddafc6e8669134f32f675c96943891525abd7317a2ba2b1",
+      "sonic_character": "Subtle warm studio film-room air tone that glues cuts without digital sterility",
+      "best_for": [
+        "documentary",
+        "editorial_print",
+        "3d_studio",
+        "brand_film"
+      ],
+      "never_use_for": [
+        "playful_cartoon"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 339363
+    },
+    {
+      "id": "11_reel_to_reel_rewind",
+      "filename": "reel_to_reel_rewind.mp3",
+      "path": "audio/stems/11_vintage_vinyl_projector_analog/reel_to_reel_rewind.mp3",
+      "category": "11_vintage_vinyl_projector_analog",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1095/1095-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 3.87,
+      "mean_volume_db": -25.1,
+      "max_volume_db": -0.1,
+      "sha256": "97a64b08533b3f3425138367461d4be629ecea016bf6b5092261bef3f21b88dc",
+      "sonic_character": "Fast analog magnetic tape rewind whir for timeline scrub or flashback cut",
+      "best_for": [
+        "timeline_scrub",
+        "flashback_cut",
+        "retro_editorial",
+        "explainer_rewind"
+      ],
+      "never_use_for": [
+        "zen_nature",
+        "luxury_craft"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 123593
+    },
+    {
+      "id": "11_vintage_film_projector_loop",
+      "filename": "vintage_film_projector_loop.mp3",
+      "path": "audio/stems/11_vintage_vinyl_projector_analog/vintage_film_projector_loop.mp3",
+      "category": "11_vintage_vinyl_projector_analog",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1441/1441-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 25.03,
+      "mean_volume_db": -28.4,
+      "max_volume_db": -13.4,
+      "sha256": "31ff6eb9522f1171d691e6538aee12af61c4f81845cffec1ae06bdbfae45c9fb",
+      "sonic_character": "Steady vintage cinema projector hum and sprocket click cadence",
+      "best_for": [
+        "retro_editorial",
+        "documentary",
+        "vox_explainer",
+        "collage"
+      ],
+      "never_use_for": [
+        "minimalist_apple_3d",
+        "zen_nature"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 977655
+    },
+    {
+      "id": "11_vinyl_needle_drop",
+      "filename": "vinyl_needle_drop.mp3",
+      "path": "audio/stems/11_vintage_vinyl_projector_analog/vinyl_needle_drop.mp3",
+      "category": "11_vintage_vinyl_projector_analog",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/701/701-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 0.37,
+      "mean_volume_db": -25.8,
+      "max_volume_db": -2.4,
+      "sha256": "97fd03fd096574b15f1ef6c4bed24390276cf0cff9b3ca3e85b83bd8ba1a8a5d",
+      "sonic_character": "Authentic turntable stylus dropping onto vinyl groove with warm crackle onset",
+      "best_for": [
+        "lofi_editorial",
+        "retro_intro",
+        "lifestyle_brand",
+        "podcast_opener"
+      ],
+      "never_use_for": [
+        "sci_fi_3d",
+        "hardware_metal"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 12292
+    },
+    {
+      "id": "11_vinyl_small_scratch_flick",
+      "filename": "vinyl_small_scratch_flick.mp3",
+      "path": "audio/stems/11_vintage_vinyl_projector_analog/vinyl_small_scratch_flick.mp3",
+      "category": "11_vintage_vinyl_projector_analog",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/710/710-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.23,
+      "mean_volume_db": -22.6,
+      "max_volume_db": -0.7,
+      "sha256": "91733c0e93f6d40c4a49e2e9f92082a391f70657167841d4b5477bba1c0de594",
+      "sonic_character": "Short tactile vinyl record flick for rhythmic beat-switch or visual gag",
+      "best_for": [
+        "pattern_interrupt",
+        "lofi_editorial",
+        "social_ad",
+        "2d_kinetic"
+      ],
+      "never_use_for": [
+        "zen_nature",
+        "luxury_craft"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 37797
+    },
+    {
+      "id": "12_cloth_fabric_slide",
+      "filename": "cloth_fabric_slide.mp3",
+      "path": "audio/stems/12_wood_cloth_leather_organic_foley/cloth_fabric_slide.mp3",
+      "category": "12_wood_cloth_leather_organic_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1898/1898-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.78,
+      "mean_volume_db": -24.2,
+      "max_volume_db": -3.8,
+      "sha256": "35fe143ae9335478712f175f2a236f4543a3b509195f9bdfc6b3d21461564f64",
+      "sonic_character": "Soft woven fabric sliding briskly for organic curtain wipe or cloak motion",
+      "best_for": [
+        "2d_character",
+        "fashion_brand",
+        "tactile_wipe",
+        "watercolor"
+      ],
+      "never_use_for": [
+        "heavy_trailer",
+        "cyberpunk"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 46445
+    },
+    {
+      "id": "12_water_clean_splash",
+      "filename": "water_clean_splash.mp3",
+      "path": "audio/stems/12_wood_cloth_leather_organic_foley/water_clean_splash.mp3",
+      "category": "12_wood_cloth_leather_organic_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/1311/1311-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.52,
+      "mean_volume_db": -23.3,
+      "max_volume_db": -0.2,
+      "sha256": "948623e86ac346b83e41e01e043b697113b82d31994b382ecb36ee7f113902b3",
+      "sonic_character": "Natural crisp water splash for liquid reveal or organic impact transition",
+      "best_for": [
+        "nature_explainer",
+        "fluid_metaphor",
+        "lifestyle_brand",
+        "2d_storytelling"
+      ],
+      "never_use_for": [
+        "saas_dashboard",
+        "hardware_metal"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 52302
+    },
+    {
+      "id": "12_water_pour_glass",
+      "filename": "water_pour_glass.mp3",
+      "path": "audio/stems/12_wood_cloth_leather_organic_foley/water_pour_glass.mp3",
+      "category": "12_wood_cloth_leather_organic_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2826/2826-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 8.05,
+      "mean_volume_db": -33.8,
+      "max_volume_db": -7.7,
+      "sha256": "0382ab3bd4012283448f5334bc9407d3481fde125ecffebf31e2af632ee82c5a",
+      "sonic_character": "Crisp liquid pouring into clear glass for lifestyle, beverage, or fluid-metaphor shots",
+      "best_for": [
+        "lifestyle_editorial",
+        "fluid_metaphor",
+        "2d_sumi_ink",
+        "luxury_craft"
+      ],
+      "never_use_for": [
+        "heavy_trailer",
+        "cyberpunk"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 275592
+    },
+    {
+      "id": "12_wood_floorboard_creak",
+      "filename": "wood_floorboard_creak.mp3",
+      "path": "audio/stems/12_wood_cloth_leather_organic_foley/wood_floorboard_creak.mp3",
+      "category": "12_wood_cloth_leather_organic_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/337/337-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.07,
+      "mean_volume_db": -20.5,
+      "max_volume_db": -1.0,
+      "sha256": "41e51a4ca30093cdd1866952b22ed6218b52941f120a254b68b3d99e68406a9d",
+      "sonic_character": "Intimate aged wood creak adding lived-in atmosphere to quiet illustrated interiors",
+      "best_for": [
+        "2d_storytelling",
+        "quiet_anime",
+        "folklore_2d",
+        "documentary"
+      ],
+      "never_use_for": [
+        "saas_dashboard",
+        "fast_social_ad"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 35910
+    },
+    {
+      "id": "12_wood_hard_knock",
+      "filename": "wood_hard_knock.mp3",
+      "path": "audio/stems/12_wood_cloth_leather_organic_foley/wood_hard_knock.mp3",
+      "category": "12_wood_cloth_leather_organic_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/2182/2182-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 0.44,
+      "mean_volume_db": -23.0,
+      "max_volume_db": -2.0,
+      "sha256": "6c408eac4de933ebb6d3037367277519228d90f665607fa7ea800ea8d43dbc8c",
+      "sonic_character": "Solid resonant hardwood knock for tactile card landing or physical object stop",
+      "best_for": [
+        "tactile_2d",
+        "stop_motion",
+        "editorial_data",
+        "craft_brand"
+      ],
+      "never_use_for": [
+        "sci_fi_3d",
+        "edm_hype"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 12213
+    },
+    {
+      "id": "12_wood_planks_settle",
+      "filename": "wood_planks_settle.mp3",
+      "path": "audio/stems/12_wood_cloth_leather_organic_foley/wood_planks_settle.mp3",
+      "category": "12_wood_cloth_leather_organic_foley",
+      "type": "sfx",
+      "source_url": "https://assets.mixkit.co/active_storage/sfx/3141/3141-preview.mp3",
+      "codec": "mp3",
+      "duration_sec": 1.75,
+      "mean_volume_db": -24.3,
+      "max_volume_db": -3.1,
+      "sha256": "a23c63055d124ea9a6f9a1dc5c4993101492942cd18ea71bfacc62c8a57e1d8b",
+      "sonic_character": "Dry wooden blocks settling together like modular physical tiles snapping in",
+      "best_for": [
+        "modular_grid",
+        "stop_motion",
+        "craft_brand",
+        "architecture"
+      ],
+      "never_use_for": [
+        "cyberpunk",
+        "club_promo"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 32871
+    },
+    {
+      "id": "13_beautiful_dream_guitar",
+      "filename": "beautiful_dream_guitar.mp3",
+      "path": "audio/stems/13_acoustic_guitar_flute_warm_beds/beautiful_dream_guitar.mp3",
+      "category": "13_acoustic_guitar_flute_warm_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/493/493.mp3",
+      "codec": "mp3",
+      "duration_sec": 97.02,
+      "mean_volume_db": -14.5,
+      "max_volume_db": -0.1,
+      "sha256": "3ccd950625b4278992809e597575cb1fd3ec27629199c4825d9a0e61959e3e0d",
+      "sonic_character": "Warm fingerpicked acoustic guitar bed with sunlit, human storytelling feel",
+      "best_for": [
+        "2d_character",
+        "warm_explainer",
+        "lifestyle_brand",
+        "human_story"
+      ],
+      "never_use_for": [
+        "cyberpunk",
+        "heavy_trailer",
+        "club_promo"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 3104718
+    },
+    {
+      "id": "13_just_keep_walking_acoustic",
+      "filename": "just_keep_walking_acoustic.mp3",
+      "path": "audio/stems/13_acoustic_guitar_flute_warm_beds/just_keep_walking_acoustic.mp3",
+      "category": "13_acoustic_guitar_flute_warm_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/963/963.mp3",
+      "codec": "mp3",
+      "duration_sec": 124.71,
+      "mean_volume_db": -17.9,
+      "max_volume_db": 0.0,
+      "sha256": "fa93f4808cecc643eee8d74647bd8b823991f2155672b7d37f3db79f9beb7e16",
+      "sonic_character": "Forward-moving acoustic guitar groove ideal for upbeat explainers and creator intros",
+      "best_for": [
+        "youtube_explainer",
+        "2d_motion",
+        "lifestyle_product",
+        "onboarding"
+      ],
+      "never_use_for": [
+        "dark_3d_hardware",
+        "heavy_trailer"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 3991554
+    },
+    {
+      "id": "13_relaxation_flute_air",
+      "filename": "relaxation_flute_air.mp3",
+      "path": "audio/stems/13_acoustic_guitar_flute_warm_beds/relaxation_flute_air.mp3",
+      "category": "13_acoustic_guitar_flute_warm_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/749/749.mp3",
+      "codec": "mp3",
+      "duration_sec": 117.73,
+      "mean_volume_db": -14.9,
+      "max_volume_db": -0.0,
+      "sha256": "46330d05ad0c21d78c5767957fdd8212cee52ec549c3285a370de99311f8b4c6",
+      "sonic_character": "Airy contemplative flute and soft pad texture for calm atmospheric narratives",
+      "best_for": [
+        "2d_sumi_ink",
+        "zen_nature",
+        "quiet_anime",
+        "wellness_brand"
+      ],
+      "never_use_for": [
+        "fast_social_ad",
+        "tech_hype"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 4709354
+    },
+    {
+      "id": "13_smile_warm_acoustic",
+      "filename": "smile_warm_acoustic.mp3",
+      "path": "audio/stems/13_acoustic_guitar_flute_warm_beds/smile_warm_acoustic.mp3",
+      "category": "13_acoustic_guitar_flute_warm_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/1076/1076.mp3",
+      "codec": "mp3",
+      "duration_sec": 96.63,
+      "mean_volume_db": -22.6,
+      "max_volume_db": -4.3,
+      "sha256": "0f582b05625f07762b551757097d0d15412bc2e9154781508b59060dea5a58a5",
+      "sonic_character": "Bright friendly acoustic guitar melody with clean rhythmic clarity",
+      "best_for": [
+        "playful_2d",
+        "consumer_app",
+        "explainer",
+        "tutorial"
+      ],
+      "never_use_for": [
+        "dark_3d_hardware",
+        "sci_fi_3d"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 3092942
+    },
+    {
+      "id": "13_smooth_like_jazz_flute",
+      "filename": "smooth_like_jazz_flute.mp3",
+      "path": "audio/stems/13_acoustic_guitar_flute_warm_beds/smooth_like_jazz_flute.mp3",
+      "category": "13_acoustic_guitar_flute_warm_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/24/24.mp3",
+      "codec": "mp3",
+      "duration_sec": 158.3,
+      "mean_volume_db": -12.7,
+      "max_volume_db": 0.0,
+      "sha256": "873c8ed79a35aa8dd883c912e8afea5b0411d5ee5b5cfbc13801ff0110244a67",
+      "sonic_character": "Sophisticated warm jazz-flute groove for editorial typography and design reels",
+      "best_for": [
+        "editorial_motion",
+        "kinetic_typography",
+        "design_studio",
+        "vox_explainer"
+      ],
+      "never_use_for": [
+        "heavy_trailer",
+        "cyberpunk"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 5066672
+    },
+    {
+      "id": "13_tears_of_joy_guitar",
+      "filename": "tears_of_joy_guitar.mp3",
+      "path": "audio/stems/13_acoustic_guitar_flute_warm_beds/tears_of_joy_guitar.mp3",
+      "category": "13_acoustic_guitar_flute_warm_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/839/839.mp3",
+      "codec": "mp3",
+      "duration_sec": 140.17,
+      "mean_volume_db": -12.9,
+      "max_volume_db": 0.0,
+      "sha256": "30717c4e8d2a954a6163477b831e5b8981b406d2c34d72820fce4d40a8686ddc",
+      "sonic_character": "Emotional acoustic guitar and soft strings building gentle heartfelt momentum",
+      "best_for": [
+        "brand_story",
+        "2d_storytelling",
+        "documentary",
+        "nonprofit"
+      ],
+      "never_use_for": [
+        "fast_social_ad",
+        "cyberpunk"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 4485656
+    },
+    {
+      "id": "14_digital_clouds_synth",
+      "filename": "digital_clouds_synth.mp3",
+      "path": "audio/stems/14_upbeat_motion_synth_groove_beds/digital_clouds_synth.mp3",
+      "category": "14_upbeat_motion_synth_groove_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/175/175.mp3",
+      "codec": "mp3",
+      "duration_sec": 101.02,
+      "mean_volume_db": -14.0,
+      "max_volume_db": 0.0,
+      "sha256": "71cd4ea39edcc7532672bd97311abadfd318d00e7a828310a88b4f57fad9cd48",
+      "sonic_character": "Clean buoyant modern synth-pop pulse for SaaS explainers and animated data charts",
+      "best_for": [
+        "data_infographic",
+        "saas_explainer",
+        "ui_showcase",
+        "motion_graphics"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "heavy_trailer"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 3232566
+    },
+    {
+      "id": "14_dreaming_big_strings",
+      "filename": "dreaming_big_strings.mp3",
+      "path": "audio/stems/14_upbeat_motion_synth_groove_beds/dreaming_big_strings.mp3",
+      "category": "14_upbeat_motion_synth_groove_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/31/31.mp3",
+      "codec": "mp3",
+      "duration_sec": 110.42,
+      "mean_volume_db": -15.0,
+      "max_volume_db": -0.0,
+      "sha256": "8c89819547b42a80750fb25f37a960a1f45f6fd66bc8d784ac817b98b002897c",
+      "sonic_character": "Uplifting modern strings and warm percussion for visionary tech and climate stories",
+      "best_for": [
+        "brand_anthem",
+        "data_infographic",
+        "keynote_launch",
+        "explainer"
+      ],
+      "never_use_for": [
+        "cyberpunk",
+        "playful_cartoon"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 3534262
+    },
+    {
+      "id": "14_driving_ambition_strings",
+      "filename": "driving_ambition_strings.mp3",
+      "path": "audio/stems/14_upbeat_motion_synth_groove_beds/driving_ambition_strings.mp3",
+      "category": "14_upbeat_motion_synth_groove_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/32/32.mp3",
+      "codec": "mp3",
+      "duration_sec": 102.19,
+      "mean_volume_db": -13.3,
+      "max_volume_db": 0.0,
+      "sha256": "e3c88488e65b8c87a6f06120983ce2cb12ea3aeba99f8cadb7ee5d6d284ef2c6",
+      "sonic_character": "Propulsive staccato orchestral strings driving high-stakes keynote and launch momentum",
+      "best_for": [
+        "keynote_launch",
+        "flagship_3d",
+        "brand_anthem",
+        "data_reveal"
+      ],
+      "never_use_for": [
+        "playful_cartoon",
+        "lofi_editorial"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 3270947
+    },
+    {
+      "id": "14_tech_house_vibes_synth",
+      "filename": "tech_house_vibes_synth.mp3",
+      "path": "audio/stems/14_upbeat_motion_synth_groove_beds/tech_house_vibes_synth.mp3",
+      "category": "14_upbeat_motion_synth_groove_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/130/130.mp3",
+      "codec": "mp3",
+      "duration_sec": 102.37,
+      "mean_volume_db": -10.8,
+      "max_volume_db": 0.0,
+      "sha256": "95972c602ff0686e298792f45b384f0e15477f3cf983f05dd98fd5e5d965eed6",
+      "sonic_character": "Crisp kinetic modern electronic pulse built for 9:16 product launches and fast UI cuts",
+      "best_for": [
+        "product_launch",
+        "vertical_social_ad",
+        "3d_hardware",
+        "kinetic_typography"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "zen_nature",
+        "quiet_anime"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 3276082
+    },
+    {
+      "id": "14_upbeat_jazz_editorial",
+      "filename": "upbeat_jazz_editorial.mp3",
+      "path": "audio/stems/14_upbeat_motion_synth_groove_beds/upbeat_jazz_editorial.mp3",
+      "category": "14_upbeat_motion_synth_groove_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/644/644.mp3",
+      "codec": "mp3",
+      "duration_sec": 110.24,
+      "mean_volume_db": -13.5,
+      "max_volume_db": 0.0,
+      "sha256": "47427e8614cb7472c55093a11649974738e0a1528cf0eb54ff95fa8c1df90e3a",
+      "sonic_character": "Snappy modern editorial jazz-hop bounce for Vox-style explainers and kinetic headlines",
+      "best_for": [
+        "vox_explainer",
+        "kinetic_typography",
+        "editorial_data",
+        "brand_reel"
+      ],
+      "never_use_for": [
+        "sci_fi_3d",
+        "heavy_trailer"
+      ],
+      "bundled": true,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 3527693
+    },
+    {
+      "id": "14_valley_sunset_synth",
+      "filename": "valley_sunset_synth.mp3",
+      "path": "audio/stems/14_upbeat_motion_synth_groove_beds/valley_sunset_synth.mp3",
+      "category": "14_upbeat_motion_synth_groove_beds",
+      "type": "music_bed",
+      "source_url": "https://assets.mixkit.co/music/127/127.mp3",
+      "codec": "mp3",
+      "duration_sec": 133.78,
+      "mean_volume_db": -20.7,
+      "max_volume_db": -3.5,
+      "sha256": "f50d822cb8d6cb3da8bc9d6cfccc020786fb0c25e2c222a75d11ca06091050e7",
+      "sonic_character": "Warm analog-synth horizon groove with polished modern Apple/Linear sheen",
+      "best_for": [
+        "saas_launch",
+        "ui_showcase",
+        "data_infographic",
+        "3d_hardware"
+      ],
+      "never_use_for": [
+        "2d_sumi_ink",
+        "folklore_2d"
+      ],
+      "bundled": false,
+      "source": "Mixkit",
+      "license": "Mixkit Stock Free License (royalty-free)",
+      "size_bytes": 4280902
+    }
+  ]
+}

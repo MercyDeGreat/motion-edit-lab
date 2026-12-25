@@ -5,7 +5,7 @@ description: Use when planning, storyboarding, or animating high-retention YouTu
 
 # YouTube Explainer Motion Design
 
-Design explainer visuals that make complex ideas effortless to follow while sustaining 50%–70%+ audience retention. In long-form explainers, motion graphics are **not decoration**—they are cognitive scaffolding that turns spoken narration into a live mental model.
+Design explainer visuals that make complex ideas effortless to follow while sustaining 50%–70%+ audience retention. In long-form explainers, motion graphics are **not decoration**, they are cognitive scaffolding that turns spoken narration into a live mental model.
 
 ## 1. Choose Your Explainer Grammar
 
@@ -27,9 +27,9 @@ Retention graphs live or die in the first 45 seconds and at every act boundary.
 ### The 0:00–0:55 Opening Formula
 | Window | Objective | Visual Move | Audio Move |
 | --- | --- | --- | --- |
-| **0:00–0:08** | **Cold Open / Contrarian Claim** (57% of top science explainers open on a contrarian claim or mystery) | Drop straight into the hero map, diagram, or concrete metaphor—never an intro bumper. First shot lands at 2.5s–3.7s. | Immediate VO + atmospheric texture or subtle pulse |
+| **0:00–0:08** | **Cold Open / Contrarian Claim** (57% of top science explainers open on a contrarian claim or mystery) | Drop straight into the hero map, diagram, or concrete metaphor, never an intro bumper. First shot lands at 2.5s–3.7s. | Immediate VO + atmospheric texture or subtle pulse |
 | **0:08–0:25** | **Stakes & Proof Montage** | Rapid 1.2s–2.5s evidence cuts: archival headlines, highlighted documents, news clips, or zooming map pins. | Rhythmic percussion enters; subtle paper/projector Foley |
-| **0:25–0:40** | **Scope Expansion / Premise Lock** | Pull back the camera (wide reveal) to expose the hidden system ("This isn't just about X—it's about Y"). | Brief musical breath before the premise line |
+| **0:25–0:40** | **Scope Expansion / Premise Lock** | Pull back the camera (wide reveal) to expose the hidden system ("This isn't just about X, it's about Y"). | Brief musical breath before the premise line |
 | **0:40–0:55** | **Structural Roadmap & Reset** | Hard sonic/visual reset: blackout bass thud, Chapter 1 title card, or reverse-chronology timeline rewind. | Clean chapter sting; new music cue begins |
 
 ### Five-Act Runtime Budget (10–15 Minute Explainer)
@@ -53,7 +53,7 @@ Viewers' attention decays predictably when a frame stays static. Enforce a **vis
 
 - **Micro-resets (every 2–4s):** Highlight a new sentence on a document, draw the next arrow on a diagram, pop a label onto a map, or punch in 108%–115% on the talking head.
 - **Surface swaps (every 5–8s):** Rotate cleanly between distinct visual surfaces so the eye never fatigues:
-  1. **Talking head / Host** (20%–30% total runtime—used for empathy, thesis statements, and transitions)
+  1. **Talking head / Host** (20%–30% total runtime, used for empathy, thesis statements, and transitions)
   2. **Animated Map / Spatial Diagram** (builds geography or system topology)
   3. **Document / Archival Evidence Overlay** (proves credibility)
   4. **Data / Timeline Graphic** (quantifies scale or chronology)
@@ -116,7 +116,7 @@ When converting a narration script into motion graphics, mark every beat on a 4-
 
 - **Loudness Target:** **-14.0 to -16.0 LUFS** integrated (YouTube normalizes to -14 LUFS; measured benchmarks: Kurzgesagt -16.7, Vox -15.5, Johnny Harris -14.9, ColdFusion -14.2), True Peak **≤ -1.0 dBTP**.
 - **Voice-First Mix:** Narration sits clearly at the top of the mix; duck background music **-18 to -24 dB** under speech, swelling up +6 to +8 dB only during 1.5s–3.0s chapter transitions or visual reveals.
-- **Tactile Foley Palette:** Paper rustles for archival cutouts, soft marker swipes for highlights, muffled thuds for map pins, gentle ticks for timelines—mixed subtly so they reinforce physicality without competing with the narrator.
+- **Tactile Foley Palette:** Paper rustles for archival cutouts, soft marker swipes for highlights, muffled thuds for map pins, gentle ticks for timelines, mixed subtly so they reinforce physicality without competing with the narrator.
 - **Music Cue Segmentation:** Change the musical motif at every act boundary (tension pulse → investigative pluck → urgent drive → reflective resolution) so the viewer *feels* narrative progression even with eyes closed.
 
 ---
@@ -214,7 +214,7 @@ explainer_brief:
 
 Measured patterns from top-performing science and documentary explainers to apply immediately in storyboards and renders:
 
-- **Frame-0 Giant Negation + Living Opening Hold (Kurzgesagt — 67s, 16 shots, 4.20s ASL, 181 wpm, -12.7 LUFS):** Put a bold, readable visual negation or paradox on frame 0 and let internal animated elements sustain the first **5–7.5 seconds** (up to 225 frames) before the first hard cut—preventing early cut fatigue while holding retention.
+- **Frame-0 Giant Negation + Living Opening Hold (Kurzgesagt, 67s, 16 shots, 4.20s ASL, 181 wpm, -12.7 LUFS):** Put a bold, readable visual negation or paradox on frame 0 and let internal animated elements sustain the first **5–7.5 seconds** (up to 225 frames) before the first hard cut, preventing early cut fatigue while holding retention.
 - **Dark-Reset Act Dividers:** Between major narrative pivots (e.g., apparent threat → honest caveat), drop to a clean dark-canvas reset shot so viewers shed prior visual clutter before the next chapter.
 - **Non-Pulsing Tonal Bed Under Fast Narration:** When VO runs at **170–185 wpm**, use a quiet continuous tonal bed (`02_` / `04_minimal_emotion`) with **no steady kick pulse**; punctuate only key words and reveals with soft organic SFX (`01_water_bubble_organic.mp3`, `06_clean_confirmation_chime.mp3`).
 - **12fps Stepped Editorial Overlays (Vox):** Render flat callouts, highlighter sweeps, and step-by-step reverse-eat lower thirds at **12fps** (posterized on twos, with text delayed 2–4 frames behind the bar) inside a 24/30fps master timeline so commentary graphics feel tactile and handcrafted rather than sterile.

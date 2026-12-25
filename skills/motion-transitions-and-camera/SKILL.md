@@ -5,7 +5,7 @@ description: Use when choreographing scene-to-scene transitions, virtual 2D/3D c
 
 # Motion Transitions and Camera
 
-Amateur motion videos glue unrelated scenes together with stock wipe packs and random zooms. Studio-grade motion treats the screen as **one continuous physical camera**—every cut is motivated by direction, velocity, geometry, or a user action.
+Amateur motion videos glue unrelated scenes together with stock wipe packs and random zooms. Studio-grade motion treats the screen as **one continuous physical camera**: every cut is motivated by direction, velocity, geometry, or a user action.
 
 ## 1. The Transition Budget Rule (Hard Cut vs. Morph)
 
@@ -30,7 +30,7 @@ One recognizable object (a button, avatar, card, circle, or word) never leaves t
 ### B. Scale-Through / Zoom-Through Portal
 The camera dives directly *into* a card, dark letterform counter (`O`, `A`), app icon, or viewport window so that opening fills 100% of the frame and becomes the next scene.
 - **Curve:** Exponential acceleration into the portal (`cubic-bezier(0.7, 0, 0.84, 0)`), cut at **peak velocity** (when the portal fills ≥ 85% of the frame), then exponential deceleration out of the cut (`cubic-bezier(0.16, 1, 0.3, 1)`).
-- **Scale math:** Exponential scaling feels linear to the eye—interpolate `Math.pow(2, progress * 3)` (1× → 8×) instead of linear `1 → 8`, which appears to slow down as it gets closer.
+- **Scale math:** Exponential scaling feels linear to the eye, so interpolate `Math.pow(2, progress * 3)` (1× → 8×) instead of linear `1 → 8`, which appears to slow down as it gets closer.
 
 ### C. Whip Pan / Directional Fly-Through
 A rapid horizontal or vertical camera throw (`180–260 ms`, 6–8 frames at 30fps) that hides a scene swap inside directional motion blur.
@@ -109,7 +109,7 @@ export function remapSpeed(frame: number, speedFn: (f: number) => number): numbe
 
 ### 3. Zero-Acceleration Drifts (Manim) & Per-Keyframe Curves (Theatre.js / AE)
 - **Manim `smootherstep` for slow luxury camera drifts (Linear / Apple style):** Use `smootherstep(t) = 6*t**5 - 15*t**4 + 10*t**3` (zero velocity *and* zero acceleration at both ends) or `smoothererstep` (zero jerk) whenever a camera glides slowly across a 3D product or UI plane. Combine with `lag_ratio` staggers for sub-elements.
-- **Per-Keyframe Cubic Bézier Handles (Theatre.js / After Effects model):** Never apply one global easing function to an entire multi-beat camera move. Author each keyframe pair `(k_i -> k_{i+1})` with its own outgoing/incoming `UnitBezier(x1, y1, x2, y2)` handles so anticipation, whip peak, and settle each have distinct physics. *(Note: `theatre-js/theatre` has been unmaintained since Aug 2024 — use it only as an optional authoring reference and encode the Bézier math directly in your deterministic timeline.)*
+- **Per-Keyframe Cubic Bézier Handles (Theatre.js / After Effects model):** Never apply one global easing function to an entire multi-beat camera move. Author each keyframe pair `(k_i -> k_{i+1})` with its own outgoing/incoming `UnitBezier(x1, y1, x2, y2)` handles so anticipation, whip peak, and settle each have distinct physics. *(Note: `theatre-js/theatre` has been unmaintained since Aug 2024, so use it only as an optional authoring reference and encode the Bézier math directly in your deterministic timeline.)*
 - **2D Virtual Camera Rig (Motion Canvas pattern):** For 2D explainers, drive a single virtual camera container with `centerOn(target)`, `followCurve(path)`, `zoom`, and subtle `rotation` instead of moving 20 layers independently.
 - **Settled Hold Rule:** After every hero camera arrival or transition landing, hold the settled frame for **1.5–2.5 s** (with at most a 1–2% `smootherstep` micro-drift) so the viewer absorbs the visual before the next cut.
 

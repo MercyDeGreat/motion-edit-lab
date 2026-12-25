@@ -4,7 +4,18 @@ description: "Use when asked to study, break down, or learn from motion design /
 ---
 # Motion video analysis
 
-Use this workflow to study and quantitatively break down any motion design, ad, explainer, or launch video. If a shared library exists at `/workspace/motion-lab/library.json` (keys: `families`, `videos`, `batches`), merge new findings into it; otherwise run standalone in your current working directory and save per-video outputs (`REPORT.md`, `stats.json`, and contact sheets) locally.
+Use this workflow to study and quantitatively break down any motion design, ad, explainer, or launch video. If a shared technique library (`library.json`, keys: `families`, `videos`, `batches`) exists in your working directory, merge new findings into it; otherwise run standalone in your current working directory and save per-video outputs (`REPORT.md`, `stats.json`, and contact sheets) locally.
+
+## Runnable analyzer
+
+From the repository root, `scripts/analyze_video.py` produces the measurements below in one command (needs ffmpeg, ffprobe, numpy, and Pillow; see `scripts/requirements.txt`):
+
+```bash
+python3 scripts/analyze_video.py reference.mp4 --out-dir analysis/reference
+python3 scripts/analyze_video.py reference.mp4 --json analysis/reference/stats.json --scene-threshold 10
+```
+
+It probes metadata with `ffprobe`, detects cuts with `ffmpeg scdet`, reports shot count, cuts per minute, and median, shortest, and longest shot length, measures integrated LUFS, LRA, and true peak from the EBU R128 summary, estimates audio onsets and tempo from spectral flux, computes cut-to-onset sync within 80 ms against a 1000-trial Monte Carlo chance baseline, and writes a timestamped contact sheet. Output `stats.json` follows the `motion-edit-lab.video-analysis.v1` schema. Still review the contact sheet by eye and write the shot-by-shot breakdown yourself.
 
 ## Per video
 1. **Download.** Run `pip install -U yt-dlp`. Resolve short links first with `curl -L`, then run `yt-dlp`, saving the info JSON (creator, caption, hashtags, sound, views, duration).

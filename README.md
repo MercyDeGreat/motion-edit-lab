@@ -69,6 +69,22 @@ All 18 skills work with:
 | 16 | [motion-video-analysis](skills/motion-video-analysis/SKILL.md) | Use when asked to study, break down, or learn from motion design / ad / explainer / launch videos (TikTok, YouTube, X): download, measure cuts and loudness, write shot-by-shot breakdowns, and add patterns to the motion technique library. |
 | 17 | [motion-storyboard-from-brief](skills/motion-storyboard-from-brief/SKILL.md) | Use when given a motion design / animation / launch video / social ad brief and asked for a storyboard, shot list, or generation prompts (video AI, image sequence, or code-based motion like Remotion/Motion). |
 
+## Runnable tools, audio pack, and tests
+
+| Folder | What it contains |
+|---|---|
+| [`scripts/`](scripts/) | Runnable Python CLIs: [`qa_audit.py`](scripts/qa_audit.py) for pre-delivery visual and audio QA (probe, edge-margin sweep, frozen and empty-frame streaks, SSIM flicker, WCAG contrast, EBU R128 loudness, contact sheet), [`analyze_video.py`](scripts/analyze_video.py) for reverse-engineering reference videos (cuts, shot lengths, loudness, onsets, cut-to-onset sync, contact sheet), and [`audio_picker.py`](scripts/audio_picker.py) for zero-repetition stem selection. See [`scripts/README.md`](scripts/README.md). |
+| [`audio/`](audio/) | Starter pack of 87 real royalty-free Mixkit stems across all 14 categories under `audio/stems/`, with repo-relative [`audio/manifest.json`](audio/manifest.json), the full 108-stem [`audio/catalog.json`](audio/catalog.json), and [`audio/usage_log.json`](audio/usage_log.json). See [`audio/README.md`](audio/README.md). |
+| [`tests/`](tests/) | Automated tests that run the scripts against the bundled audio pack and the showcase videos in `examples/`. |
+
+```bash
+pip install -r scripts/requirements.txt
+python3 scripts/qa_audit.py examples/03-3d-animation-optica-lens.mp4 --contact-sheet qa_optica.jpg
+python3 scripts/analyze_video.py examples/05-launch-video-arc-studio-9x16.mp4 --out-dir analysis/arc
+python3 scripts/audio_picker.py --verify
+python3 -m unittest discover -s tests -v
+```
+
 ## Quick start
 
 1. Clone this repository or copy the `skills/` folder into your AI assistant's skills directory.

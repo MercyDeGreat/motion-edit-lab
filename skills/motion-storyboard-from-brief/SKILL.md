@@ -4,7 +4,7 @@ description: "Use when given a motion design / animation / launch video / social
 ---
 # Motion storyboard from a brief
 
-If a local library exists at `/workspace/motion-lab/library.json`, read it first for any custom families and updated benchmarks; otherwise run standalone using the measured benchmark table and real-creator design rules below.
+If a local technique library (`library.json`) exists in your working directory, read it first for any custom families and updated benchmarks; otherwise run standalone using the measured benchmark table and real-creator design rules below.
 
 ## Benchmarks measured so far (update as batches grow)
 | Format | Median avg shot length | Median loudness |
@@ -52,7 +52,7 @@ Modeled directly on real Apple, Linear, Stripe, Arc, Figma, Framer, and Notion l
 5. Write generation prompts that are always original:
    - (a) A per-shot prompt for text-to-video or image-to-video tools: subject, action, camera move, lens, lighting, palette, duration, and start/end frames for chaining.
    - (b) Image-sequence or keyframe prompts.
-   - (c) Code-based motion notes (Remotion or Motion springs: stiffness, damping, stagger ms — clean studio typography & real captures, zero coded HUD slop).
+   - (c) Code-based motion notes (Remotion or Motion springs: stiffness, damping, stagger ms, clean studio typography & real captures, zero coded HUD slop).
 6. Give variations: a safer one (fewer cuts, longer holds, minimal type) and a higher-energy one (faster cuts, speed ramps, alternation, a louder mix).
 7. Give a mix target: about `-14 LUFS` for social, with true peak at or below `-1 dBTP` and zero clipping.
 

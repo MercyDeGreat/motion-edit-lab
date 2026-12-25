@@ -1,0 +1,211 @@
+{
+  "updated_at_utc": "2026-12-25T18:01:07.000Z",
+  "zero_overlap_verified": true,
+  "entries": [
+    {
+      "project": "02_2d_storytelling_animation_v2_rescore",
+      "visual_world": "2D Sumi-Ink / Watercolor / Quiet Anime Storytelling",
+      "files_used": [
+        "audio/stems/09_nature_room_ambience/mountain_wind_top.mp3",
+        "audio/stems/02_zen_acoustic_piano_koto_beds/piano_reflections.mp3",
+        "audio/stems/01_paper_ink_brush_foley/paper_slide.mp3",
+        "audio/stems/01_paper_ink_brush_foley/ink_water_drop_cave.mp3",
+        "audio/stems/01_paper_ink_brush_foley/writing_pencil_stroke.mp3",
+        "audio/stems/05_air_silk_wind_whooshes/short_wind_swoosh.mp3",
+        "audio/stems/01_paper_ink_brush_foley/paper_quick_movement.mp3",
+        "audio/stems/06_glass_crystal_ceramic_shimmers/crystal_chime.mp3",
+        "audio/stems/10_cinematic_impacts_risers_resolves/relaxing_harp_sweep_resolve.mp3"
+      ],
+      "output_file": "02_2d_storytelling_animation_v2_rescore.mp4",
+      "metrics": {
+        "duration_sec": 20,
+        "integrated_lufs": -13.9,
+        "true_peak_dbtp": -1.5,
+        "lra_lu": 1.6
+      }
+    },
+    {
+      "project": "01_3d_storytelling_animation_v2_rescore",
+      "visual_world": "3D Narrative / Dark-Obsidian-to-Gold Architectural Worldbuilding",
+      "files_used": [
+        "audio/stems/09_nature_room_ambience/deep_space_soundscape.mp3",
+        "audio/stems/06_glass_crystal_ceramic_shimmers/glass_hitting_metal.mp3",
+        "audio/stems/10_cinematic_impacts_risers_resolves/epic_orchestra_transition.mp3",
+        "audio/stems/05_air_silk_wind_whooshes/cinematic_wind_swoosh.mp3",
+        "audio/stems/03_cinematic_orchestral_epic_beds/drawing_the_sky.mp3",
+        "audio/stems/06_glass_crystal_ceramic_shimmers/wind_chimes_delicate.mp3",
+        "audio/stems/09_nature_room_ambience/breeze_through_trees.mp3",
+        "audio/stems/06_glass_crystal_ceramic_shimmers/wine_glass_clink.mp3",
+        "audio/stems/10_cinematic_impacts_risers_resolves/long_clock_gong_resolve.mp3"
+      ],
+      "output_file": "01_3d_storytelling_animation_v2_rescore.mp4",
+      "metrics": {
+        "duration_sec": 20,
+        "integrated_lufs": -14.09,
+        "true_peak_dbtp": -1.22,
+        "lra_lu": 5
+      }
+    },
+    {
+      "project": "02_2d_animation_paper_fox",
+      "date": "2026-12-25",
+      "files_used": [
+        "audio/stems/02_zen_acoustic_piano_koto_beds/secret_garden.mp3",
+        "audio/stems/09_nature_room_ambience/morning_birds_air.mp3",
+        "audio/stems/01_paper_ink_brush_foley/page_turn_single.mp3",
+        "audio/stems/08_2d_playful_pop_cartoon_foley/magic_marimba_ding.mp3",
+        "audio/stems/08_2d_playful_pop_cartoon_foley/soap_bubble_bloop.mp3",
+        "audio/stems/05_air_silk_wind_whooshes/transition_windy_swoosh.mp3"
+      ],
+      "output_file": "02_2d_animation_paper_fox.mp4",
+      "metrics": {
+        "duration_sec": 18,
+        "integrated_lufs": -14,
+        "true_peak_dbtp": -1.5,
+        "lra_lu": 2.5
+      }
+    },
+    {
+      "project": "01_motion_graphics_clean_energy",
+      "visual_world": "Swiss Editorial Motion Graphics / Clean Energy Data Storytelling",
+      "files_used": [
+        "audio/stems/04_modern_editorial_tech_beds/minimal_emotion.mp3",
+        "audio/stems/07_tactile_ui_hardware_clicks/select_click_clean.mp3",
+        "audio/stems/07_tactile_ui_hardware_clicks/modern_tech_select.mp3",
+        "audio/stems/05_air_silk_wind_whooshes/air_woosh_soft.mp3",
+        "audio/stems/06_glass_crystal_ceramic_shimmers/relaxing_bell_chime.mp3"
+      ],
+      "output_file": "01_motion_graphics_clean_energy.mp4",
+      "metrics": {
+        "duration_sec": 18,
+        "integrated_lufs": -13.9,
+        "true_peak_dbtp": -1.9,
+        "lra_lu": 1.8
+      }
+    },
+    {
+      "project": "03_3d_animation_kronos_watch",
+      "visual_world": "3D Studio Hardware Craft / Brushed Titanium Chronometer",
+      "files_used": [
+        "audio/stems/03_cinematic_orchestral_epic_beds/skyline_orchestral.mp3",
+        "audio/stems/07_tactile_ui_hardware_clicks/vintage_camera_shutter.mp3",
+        "audio/stems/07_tactile_ui_hardware_clicks/camera_shutter_click.mp3",
+        "audio/stems/06_glass_crystal_ceramic_shimmers/ceramic_bowl_placed.mp3",
+        "audio/stems/05_air_silk_wind_whooshes/cinematic_tunnel_reverb_woosh.mp3",
+        "audio/stems/10_cinematic_impacts_risers_resolves/metal_bowl_resonant_hit.mp3"
+      ],
+      "output_file": "03_3d_animation_kronos_watch.mp4",
+      "metrics": {
+        "duration_sec": 18,
+        "integrated_lufs": -13.9,
+        "true_peak_dbtp": -4.3,
+        "lra_lu": 2.5
+      }
+    },
+    {
+      "project": "04_explainer_quantum_bits",
+      "visual_world": "Visual-Metaphor Explainer / Optical Quantum Computing",
+      "files_used": [
+        "audio/stems/04_modern_editorial_tech_beds/cat_walk_groove.mp3",
+        "audio/stems/08_2d_playful_pop_cartoon_foley/explainer_pop_whoosh.mp3",
+        "audio/stems/08_2d_playful_pop_cartoon_foley/bubble_pop_alert.mp3",
+        "audio/stems/08_2d_playful_pop_cartoon_foley/long_cork_pop.mp3",
+        "audio/stems/07_tactile_ui_hardware_clicks/cool_interface_click.mp3",
+        "audio/stems/09_nature_room_ambience/water_flowing_ambience.mp3"
+      ],
+      "output_file": "04_explainer_quantum_bits.mp4",
+      "metrics": {
+        "duration_sec": 18,
+        "integrated_lufs": -14,
+        "true_peak_dbtp": -1.5,
+        "lra_lu": 1.5
+      }
+    },
+    {
+      "project": "05_launch_video_solis_air_9x16",
+      "visual_world": "9:16 Vertical Flagship Product Launch / Spatial Earbuds",
+      "files_used": [
+        "audio/stems/04_modern_editorial_tech_beds/close_up_tech.mp3",
+        "audio/stems/05_air_silk_wind_whooshes/fast_whoosh_transition.mp3",
+        "audio/stems/10_cinematic_impacts_risers_resolves/cinematic_trailer_riser.mp3",
+        "audio/stems/10_cinematic_impacts_risers_resolves/cinematic_whoosh_deep_impact.mp3",
+        "audio/stems/09_nature_room_ambience/light_rain_loop.mp3"
+      ],
+      "output_file": "05_launch_video_solis_air_9x16.mp4",
+      "metrics": {
+        "duration_sec": 15,
+        "integrated_lufs": -13.9,
+        "true_peak_dbtp": -1.5,
+        "lra_lu": 1.4
+      }
+    },
+    {
+      "project": "v5_01_motion_graphics_tokyo_rail",
+      "visual_world": "Swiss-Japanese Modernist Transit Motion Graphics",
+      "files_used": [
+        "audio/stems/14_upbeat_motion_synth_groove_beds/upbeat_jazz_editorial.mp3",
+        "audio/stems/07_tactile_ui_hardware_clicks/mechanical_light_switch_tap.mp3",
+        "audio/stems/07_tactile_ui_hardware_clicks/quick_switch_click.mp3",
+        "audio/stems/06_glass_crystal_ceramic_shimmers/clean_confirmation_chime.mp3",
+        "audio/stems/10_cinematic_impacts_risers_resolves/short_bass_thump.mp3",
+        "audio/stems/11_vintage_vinyl_projector_analog/vinyl_small_scratch_flick.mp3"
+      ],
+      "output_file": "01-motion-graphics-tokyo-rail.mp4"
+    },
+    {
+      "project": "v5_02_2d_animation_rainy_station",
+      "visual_world": "Hand-Crafted Twilight Gouache & Ink 2D Character Animation",
+      "files_used": [
+        "audio/stems/13_acoustic_guitar_flute_warm_beds/beautiful_dream_guitar.mp3",
+        "audio/stems/12_wood_cloth_leather_organic_foley/water_clean_splash.mp3",
+        "audio/stems/12_wood_cloth_leather_organic_foley/water_pour_glass.mp3",
+        "audio/stems/01_paper_ink_brush_foley/water_bubble_organic.mp3",
+        "audio/stems/12_wood_cloth_leather_organic_foley/cloth_fabric_slide.mp3",
+        "audio/stems/12_wood_cloth_leather_organic_foley/wood_floorboard_creak.mp3",
+        "audio/stems/12_wood_cloth_leather_organic_foley/wood_hard_knock.mp3"
+      ],
+      "output_file": "02-2d-animation-rainy-station.mp4"
+    },
+    {
+      "project": "v5_03_3d_animation_optica_lens",
+      "visual_world": "Blender Cycles 3D Cinema Prime Lens Studio Hardware",
+      "files_used": [
+        "audio/stems/03_cinematic_orchestral_epic_beds/discover_orchestra.mp3",
+        "audio/stems/07_tactile_ui_hardware_clicks/camera_lens_autofocus_servo.mp3",
+        "audio/stems/07_tactile_ui_hardware_clicks/camera_shutter_hard_click.mp3",
+        "audio/stems/07_tactile_ui_hardware_clicks/classic_camera_click.mp3",
+        "audio/stems/10_cinematic_impacts_risers_resolves/drum_deep_impact.mp3",
+        "audio/stems/11_vintage_vinyl_projector_analog/cinematic_room_tone_analog.mp3"
+      ],
+      "output_file": "03-3d-animation-optica-lens.mp4"
+    },
+    {
+      "project": "v5_04_explainer_why_space_is_silent",
+      "visual_world": "Vox/Kurzgesagt Archival Parchment & Deep-Space Physics Explainer",
+      "files_used": [
+        "audio/stems/04_modern_editorial_tech_beds/hazy_after_hours.mp3",
+        "audio/stems/01_paper_ink_brush_foley/writing_scribble_paper.mp3",
+        "audio/stems/01_paper_ink_brush_foley/papers_wind_flutter.mp3",
+        "audio/stems/11_vintage_vinyl_projector_analog/vinyl_needle_drop.mp3",
+        "audio/stems/11_vintage_vinyl_projector_analog/vintage_film_projector_loop.mp3",
+        "audio/stems/06_glass_crystal_ceramic_shimmers/soft_bell_notification.mp3",
+        "audio/stems/08_2d_playful_pop_cartoon_foley/boing_hit_playful.mp3"
+      ],
+      "output_file": "04-explainer-why-space-is-silent.mp4"
+    },
+    {
+      "project": "v5_05_launch_video_arc_studio_9x16",
+      "visual_world": "Apple/Linear Editorial Ceramic & Cobalt 9:16 Vertical Product Launch",
+      "files_used": [
+        "audio/stems/14_upbeat_motion_synth_groove_beds/tech_house_vibes_synth.mp3",
+        "audio/stems/10_cinematic_impacts_risers_resolves/editorial_trailer_impact.mp3",
+        "audio/stems/10_cinematic_impacts_risers_resolves/heartbeat_swoosh_transition.mp3",
+        "audio/stems/06_glass_crystal_ceramic_shimmers/software_interface_chime.mp3",
+        "audio/stems/06_glass_crystal_ceramic_shimmers/positive_chime_resolve.mp3",
+        "audio/stems/07_tactile_ui_hardware_clicks/tape_deck_switch.mp3",
+        "audio/stems/05_air_silk_wind_whooshes/short_fire_whoosh.mp3"
+      ],
+      "output_file": "05-launch-video-arc-studio-9x16.mp4"
+    }
+  ]
+}

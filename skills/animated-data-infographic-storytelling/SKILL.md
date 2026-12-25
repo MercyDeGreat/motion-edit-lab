@@ -28,10 +28,10 @@ Not every static BI chart translates to motion. Pick chart types with a **clear 
 The #1 mistake in animated data graphics is **revealing everything at once** or **animating too fast for the human eye to read**.
 
 ### Four-Stage Data Reveal Architecture
-1. **Stage 1 — Frame the Question (0.0s–1.2s):** Show the chart title, unit, and clean X/Y axes *empty* first so the viewer immediately knows what they are about to measure.
-2. **Stage 2 — Establish the Baseline (1.2s–3.5s):** Animate the benchmark, competitor, or historical baseline in a muted neutral tone (cool gray `#6B7280` at 50%–65% opacity).
-3. **Stage 3 — Build to the Hero Insight (3.5s–7.5s):** Animate the hero curve/bar in your single high-contrast accent color, slowing slightly as it approaches the peak or inflection point.
-4. **Stage 4 — Annotate & Hold (7.5s–11.0s+):** Pop the exact number, percentage delta, or event annotation callout, dim non-focal series to 30% opacity, and **hold steady for 2.0s–3.5s** so viewers absorb the payoff.
+1. **Stage 1: Frame the Question (0.0s–1.2s):** Show the chart title, unit, and clean X/Y axes *empty* first so the viewer immediately knows what they are about to measure.
+2. **Stage 2: Establish the Baseline (1.2s–3.5s):** Animate the benchmark, competitor, or historical baseline in a muted neutral tone (cool gray `#6B7280` at 50%–65% opacity).
+3. **Stage 3: Build to the Hero Insight (3.5s–7.5s):** Animate the hero curve/bar in your single high-contrast accent color, slowing slightly as it approaches the peak or inflection point.
+4. **Stage 4: Annotate & Hold (7.5s–11.0s+):** Pop the exact number, percentage delta, or event annotation callout, dim non-focal series to 30% opacity, and **hold steady for 2.0s–3.5s** so viewers absorb the payoff.
 
 ### Timing Budget by Complexity
 | Chart Complexity | Build Animation Duration | Annotation Reveal | Minimum Final Hold | Total Shot Time |
@@ -80,12 +80,12 @@ const formatted = new Intl.NumberFormat("en-US", {
 
 ## 5. Axis, Label & Color Legibility Rules
 
-Video viewers sit farther from the screen—or watch on a 6-inch phone—and cannot hover over tooltips. Design for **zero-friction reading**:
+Video viewers sit farther from the screen (or watch on a 6-inch phone) and cannot hover over tooltips. Design for **zero-friction reading**:
 
 | Element | Rule | Exact Spec (1080p Baseline) |
 | --- | --- | --- |
 | **Chart Title** | State the *insight*, not just the topic ("Revenue tripled in 12 months", not "Q1–Q4 Revenue") | 44–56 px Bold, top-left aligned |
-| **Direct Data Labels** | Place values directly at bar tips or line ends—eliminate separate color legends whenever possible | 28–36 px SemiBold, tabular numerals |
+| **Direct Data Labels** | Place values directly at bar tips or line ends; eliminate separate color legends whenever possible | 28–36 px SemiBold, tabular numerals |
 | **Gridlines & Axes** | Ultra-subtle background guides that never compete with data | 1 px solid at 10%–15% opacity; max 4–5 Y-axis ticks |
 | **Source Citation** | Small credible attribution anchored cleanly at bottom-left/right | 18–22 px Regular, 50% opacity |
 | **Color Palette** | 1 hero accent + 1 optional contrast/negative accent (red/coral) + muted neutrals | Never > 3 hues on one chart; verify colorblind contrast |
@@ -97,7 +97,7 @@ Video viewers sit farther from the screen—or watch on a 6-inch phone—and can
 Before animating a single pixel from raw data, run this 5-step distillation pipeline:
 
 1. **Find the One-Sentence Thesis:** Inspect the CSV/JSON to isolate the single biggest delta, ranking flip, or inflection point. Discard columns that don't serve that thesis.
-2. **Prune Data Density:** Aggressively simplify—group 40 noisy rows into "Top 5 + Other", or smooth daily jitter into clean weekly/monthly points unless daily volatility *is* the story.
+2. **Prune Data Density:** Aggressively simplify: group 40 noisy rows into "Top 5 + Other", or smooth daily jitter into clean weekly/monthly points unless daily volatility *is* the story.
 3. **Verify Mathematical Integrity:**
    - Start bar charts at **zero baseline** (truncating a bar axis distorts visual proportions and destroys viewer trust).
    - For line charts with narrow ranges (e.g., 96% to 99%), clearly mark the zoomed Y-axis ticks so the scale is 100% transparent.
@@ -108,7 +108,7 @@ Before animating a single pixel from raw data, run this 5-step distillation pipe
 
 ## 7. Anti-Patterns (Never Do)
 
-- **Dishonest truncated bar axes:** Starting a bar chart at 90% so a 2% difference looks 5x taller—viewers and commenters will call it out immediately.
+- **Dishonest truncated bar axes:** Starting a bar chart at 90% so a 2% difference looks 5x taller; viewers and commenters will call it out immediately.
 - **Unreadable tiny legends:** Forcing viewers to match 7 tiny colored squares in a corner legend to 7 tangled lines during a 4-second shot.
 - **Linear, robotic easing:** Growing bars or rolling numbers at constant linear velocity with abrupt hard stops.
 - **Wobbling proportional numerals:** Animating counters without `tabular-nums`, causing the entire number string to vibrate horizontally.
@@ -122,7 +122,7 @@ Before animating a single pixel from raw data, run this 5-step distillation pipe
 - [ ] **Honesty check:** Do all bar charts start at 0, and are all axis units, scales, and time ranges accurate and clearly labeled?
 - [ ] **Progressive disclosure:** Does the chart build step-by-step toward the headline insight rather than dumping every bar and label on frame 1?
 - [ ] **Tabular numerals:** Do all animated counters use `tabular-nums` and ease-out deceleration with zero horizontal jitter?
-- [ ] **Mobile legibility test:** Preview at 25% screen size—are the headline, direct data labels, and hero callout effortlessly readable?
+- [ ] **Mobile legibility test:** Preview at 25% screen size: are the headline, direct data labels, and hero callout effortlessly readable?
 - [ ] **Hold duration:** Does the fully resolved chart + key annotation hold completely steady for at least **2.0s–3.5s** before cutting away?
 - [ ] **Source & insight clarity:** Does the title state the takeaway clearly, and is the data source cleanly credited?
 ---
@@ -212,7 +212,7 @@ data_story_brief:
 ```
 ## 15. Round 2 Reverse-Engineered Physical UI & Editorial Data Craft (Stripe × Linear × Vox)
 
-- **Physical Non-Bouncy Duration Tiers (Stripe / Linear / Vercel / Apple):** Lock animated data components to restrained physical timing—never cartoony bounce springs on serious metrics:
+- **Physical Non-Bouncy Duration Tiers (Stripe / Linear / Vercel / Apple):** Lock animated data components to restrained physical timing, never cartoony bounce springs on serious metrics:
   - Micro hover / legend highlight: **120–200ms**
   - Filter / chart state toggle: **180–260ms**
   - Callout tooltip / badge pop: **220–320ms** (`scale 0.98 → 1.0`, `opacity 0 → 1`)

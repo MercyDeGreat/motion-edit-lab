@@ -23,7 +23,7 @@ Never place headlines, captions, product logos, or CTAs under platform buttons, 
 ### Safe Content Core Coordinates (`1080×1920`)
 - **Primary Visual & Headline Zone:** `x: 120 → 888` (width 768 px), `y: 288 → 1248` (height 960 px).
 - **Lower-Half Action Clearance (below `y = 840`):** Keep critical text/buttons inside `x: 120 → 780` so TikTok's like/comment/share column never clips them.
-- **Full-Bleed Background Rule:** Background footage, gradients, and ambient motion still fill the entire `1080×1920` canvas—only **readable elements** (type, captions, UI focal points, logos, CTAs) must stay strictly inside the safe box.
+- **Full-Bleed Background Rule:** Background footage, gradients, and ambient motion still fill the entire `1080×1920` canvas; only **readable elements** (type, captions, UI focal points, logos, CTAs) must stay strictly inside the safe box.
 
 ---
 
@@ -89,8 +89,8 @@ Seamless loops trigger automatic re-watches, pushing average watch time above 10
 
 ### Three Proven Loop Mechanics
 1. **Sentence-Bridge Audio Loop:**
-   - End the video mid-sentence: *"...and that's exactly why you need—"*
-   - Start frame 1 with the completion: *"—this one workflow to cut editing time in half."*
+   - End the video mid-sentence: *"...and that's exactly why you need..."*
+   - Start frame 1 with the completion: *"...this one workflow to cut editing time in half."*
    - Crossfade the audio waveform at a zero-crossing (15–30 ms micro-fade) so there is zero click at the loop seam.
 2. **Camera-Match Visual Loop:**
    - Frame 0 begins mid-whip-pan or zoom-out from a clean geometric shape (phone edge, colored card, logo dot).
@@ -133,8 +133,8 @@ Seamless loops trigger automatic re-watches, pushing average watch time above 10
 
 ## 9. Pre-Ship QA Checklist
 
-- [ ] **Mute Test:** Watch the entire ad at 0% volume—is the hook, value prop, and CTA 100% clear?
-- [ ] **Safe-Zone Overlay Test:** Overlay the universal `1080×1920` mask (top 288 px, bottom 672 px, left 120 px, right 192 px, right-lower 300 px below `y = 840`)—is zero readable content obscured?
+- [ ] **Mute Test:** Watch the entire ad at 0% volume: is the hook, value prop, and CTA 100% clear?
+- [ ] **Safe-Zone Overlay Test:** Overlay the universal `1080×1920` mask (top 288 px, bottom 672 px, left 120 px, right 192 px, right-lower 300 px below `y = 840`): is zero readable content obscured?
 - [ ] **1.5-Second Thumb Test:** Does frame 1–45 deliver immediate motion AND a clear visual promise?
 - [ ] **Caption Timing & Contrast:** Are captions 2–4 words per chunk, locked to a consistent Y-position, synced within ±30 ms, and ≥ 7:1 contrast?
 - [ ] **Loop Seam Check (if looping):** Does looping frame `N → 0` play back smoothly with zero audio pop or visual jump?

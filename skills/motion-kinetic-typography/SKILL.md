@@ -5,7 +5,7 @@ description: Use when designing or animating headlines, beat-synced word reveals
 
 # Motion Kinetic Typography
 
-Kinetic typography is not "moving text"—it is **visualized cadence**. When done at the level of Apple's *Don't Blink*, Spotify Wrapped, or Linear launch films, every font weight, mask wipe, hold duration, and scale hit reinforces the emotional rhythm of the script and works completely sound-off.
+Kinetic typography is not "moving text"; it is **visualized cadence**. When done at the level of Apple's *Don't Blink*, Spotify Wrapped, or Linear launch films, every font weight, mask wipe, hold duration, and scale hit reinforces the emotional rhythm of the script and works completely sound-off.
 
 ## 1. Readability & Hold-Time Law (Non-Negotiable)
 
@@ -18,7 +18,7 @@ Average comfortable reading speed on motion screens is **180–220 WPM (~3–3.5
 | **Key Value Prop / Hero Line** | 5–9 words | **≥ 1,200 ms** (36+ f @ 30fps) | 250–350 ms enter | "Keep 25% of every fee you earn." |
 | **Data Statement / Stat Card** | Number + 4–6 words | **1,500–2,200 ms** (45–66 f @ 30fps) | 300–450 ms count-up | "$1,000 → $4,200 in 30 days" |
 
-**Hard Rule:** Any **key claim, product benefit, price, or CTA** MUST sit fully settled and legible on screen for **at least 1.2 seconds (36 frames at 30fps / 72 frames at 60fps)**—measured *after* the entrance animation finishes, not including its fade-in.
+**Hard Rule:** Any **key claim, product benefit, price, or CTA** MUST sit fully settled and legible on screen for **at least 1.2 seconds (36 frames at 30fps / 72 frames at 60fps)**, measured *after* the entrance animation finishes, not including its fade-in.
 
 ## 2. Typographic Scale, Hierarchy & Two-Voice Pairing
 
@@ -67,7 +67,7 @@ Mathematical centering often looks wrong to the human eye:
 ## 5. Rhythm-Locked Pacing & Sound-Off First Design
 
 - **Cut/Reveal on Transients, Hold on Silence:** Land word swaps within **±1 frame (±33 ms)** of vocal stress or drum/SFX transients. Leave a brief **150–300 ms negative-space pause** or audio drop right before the single most important line of the video so it hits twice as hard.
-- **Sound-Off First:** Assume 60%+ of social viewers start muted. The kinetic type alone must deliver the complete story arc—never rely solely on voiceover for the core claim.
+- **Sound-Off First:** Assume 60%+ of social viewers start muted. The kinetic type alone must deliver the complete story arc; never rely solely on voiceover for the core claim.
 - **Highlighting Over Moving:** For captions or multi-word lines, keep the sentence position locked and animate **opacity (`40% → 100%`) or accent color** word-by-word instead of jumping the whole block around the screen.
 
 ## 6. Reusable Remotion Kinetic Line-Mask & Variable Font Component
@@ -122,7 +122,7 @@ export const MaskedHeadline: React.FC<{
 
 1. **Edit the Script Down First:** Cut filler words until every beat is 1–7 words. If a line takes > 2 lines at hero scale, split it into two sequential beats.
 2. **Mark Audio/Beat Grid:** Place markers on vocal stress syllables or music/SFX hits before animating a single letter.
-3. **Establish Static Typography First:** Lay out every key frame as a static poster—check hierarchy, optical centering, contrast (≥ 4.5:1 body, ≥ 3:1 large display), and platform safe zones.
+3. **Establish Static Typography First:** Lay out every key frame as a static poster and check hierarchy, optical centering, contrast (≥ 4.5:1 body, ≥ 3:1 large display), and platform safe zones.
 4. **Pick One Primary Reveal Grammar:** Commit to 1–2 complementary reveals (e.g., line-mask wipes for statements + fixed-line word swap for feature lists).
 5. **Verify Hold Times at 1× Speed (Sound Off):** Watch the render muted. If you have to pause to read any key claim, extend its hold to ≥ 1.2 s.
 
@@ -198,4 +198,4 @@ When adding captions or narration subtitles to explainers and social videos:
 - **Frame-0 Giant Negation Opening (Kurzgesagt):** Open on a single giant high-contrast typographic statement/negation at frame 0 while subtle background motion sustains 4–7 seconds of visual life before the first cut.
 - **12fps Stepped Editorial Text & Delayed Lower Thirds (Vox):** For documentary/explainer kinetic text, run callout bars and text reveals at 12fps with the text delayed **2–4 frames** after its backing bar for immediate tactile character.
 - **Delayed Minimalist Sign-Off (Linear Diffs):** Keep mid-film typography ultra-sparse while the product speaks, then close on a single **3-word tagline faded in from black** followed by the clean brand lockup.
-- **Tactile Word-Impact Audio Pairing:** Sync bold headline slams and swapping words to real non-AI stems from the 108-file library—`10_short_bass_thump.mp3` for heavy editorial headlines, `07_quick_switch_click.mp3` for monospace/UI swaps, and `12_wood_hard_knock.mp3` for warm tactile poster cards.
+- **Tactile Word-Impact Audio Pairing:** Sync bold headline slams and swapping words to real non-AI stems from the 108-file library: `10_short_bass_thump.mp3` for heavy editorial headlines, `07_quick_switch_click.mp3` for monospace/UI swaps, and `12_wood_hard_knock.mp3` for warm tactile poster cards.

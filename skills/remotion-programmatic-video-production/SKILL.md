@@ -50,7 +50,7 @@ Choose the visual plate source that matches the brief, then composite typography
 
 ### Continuous Scene Hand-Offs & Per-Action Audio
 - **Overlap scenes, never flat-concat:** Use `<TransitionSeries>` with `springTiming({ config: { damping: 200 }, durationInFrames: 15 })` or negative `offset` on `<Series.Sequence>` so velocity carries across cuts.
-- **Attach `<Audio>` to each action's `<Sequence>`:** Lead transition cuts by **3–6 frames** with named micro-whooshes (70–210 ms) from the **108-file verified real royalty-free audio library** (`/workspace/motion-lab/audio-library/manifest.json`, 14 categories, guided by the 120-cue timing taxonomy) so audio stays locked when timing changes.
+- **Attach `<Audio>` to each action's `<Sequence>`:** Lead transition cuts by **3–6 frames** with named micro-whooshes (70–210 ms) from the **108-file verified real royalty-free audio library** (`audio/manifest.json`, stems under `audio/stems/`, 14 categories, picked with `python3 scripts/audio_picker.py --exclude-used`, guided by the 120-cue timing taxonomy) so audio stays locked when timing changes.
 - **Strict Determinism:** Never use `requestAnimationFrame`, `Math.random()`, or CSS `transition`/`@keyframes` inside Remotion compositions: use `useCurrentFrame()`, seeded `noise2D`, and pure frame math.
 
 ## 2. Deterministic Motion Physics (`spring` & `interpolate`)

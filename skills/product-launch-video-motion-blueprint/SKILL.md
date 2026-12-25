@@ -5,7 +5,7 @@ description: Use when storyboarding, directing, animating, or editing a flagship
 
 # Product Launch Video Motion Blueprint
 
-Build launch films that convert attention into product conviction. Every creative decision—hook style, cut cadence, audio drop, hero framing, and end-card lockup—must be chosen deliberately to fit the product's authority and distribution surface, not copied as a generic template.
+Build launch films that convert attention into product conviction. Every creative decision (hook style, cut cadence, audio drop, hero framing, and end-card lockup) must be chosen deliberately to fit the product's authority and distribution surface, not copied as a generic template.
 
 ## 1. Choose a Proven Launch Archetype
 
@@ -52,7 +52,7 @@ Never waste the opening on a slow logo fade-in. Pick one of five high-retention 
 
 ## 3. Seven-Beat Narrative Arc & Pacing Budgets
 
-Every launch film—whether 15s, 30s, 60s, or 90s—follows the same emotional spine. Scale each beat proportionally to your target duration:
+Every launch film, whether 15s, 30s, 60s, or 90s, follows the same emotional spine. Scale each beat proportionally to your target duration:
 
 | Beat | Purpose | 15s Teaser | 30s Social Launch | 60s Flagship | 90s Deep Launch |
 | --- | --- | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ A launch video loses trust the instant viewers spot fake UI, generic placeholder
 1. **Real Product Assets Only:** Use authentic, high-resolution product captures (2x–3x retina PNG/SVG exports or 60 fps lossless screen recordings). Never substitute wireframe boxes, Lorem Ipsum, or invented icons for the hero product.
 2. **Isolate One Focal Action Per Shot:** Crop or zoom into the exact 30%–50% of the interface where the action happens. Dim or softly blur inactive chrome so the eye never hunts.
 3. **Click-Morph Continuity:** When a cursor clicks a button, tab, or prompt bar, make the clicked control physically expand, wipe, or morph into the next scene rather than hard-cutting to an unrelated frame.
-4. **Prompt-to-Output in One Frame:** For AI or automation products, show cause (prompt/trigger) and effect (generated result) in a single continuous camera move or tight two-beat hold—turn the "thinking/loading" state into a brief 0.6s–1.2s tension builder.
+4. **Prompt-to-Output in One Frame:** For AI or automation products, show cause (prompt/trigger) and effect (generated result) in a single continuous camera move or tight two-beat hold, and turn the "thinking/loading" state into a brief 0.6s–1.2s tension builder.
 5. **Respect Brand Color Discipline:** Hold a neutral canvas (deep obsidian `#08090C` or crisp off-white `#F8F9FA`) and deploy **one** brand accent hue exclusively to signal active state, key words, or focal CTAs.
 
 ### Typography & Motion Physics
@@ -107,7 +107,7 @@ Professional launch films feel expensive because of **audio architecture**, not 
 - **SFX-Led Cutting (Not Kick-Led):**
   - Land **travel/transition cuts** on micro-whoosh or swipe onsets **150–250 ms before** the musical downbeat so the motion arrives *onto* the beat.
   - Land **payoff reveals** (hero product lock, big metric, logo resolve) dead-on the kick or snare hit (±15 ms).
-- **UI as Percussion:** Turn real interface interactions—soft mechanical clicks, drawer slides, toggle snaps, soft marimba/glass pops—into rhythmic subdivisions that sit inside the track's groove.
+- **UI as Percussion:** Turn real interface interactions (soft mechanical clicks, drawer slides, toggle snaps, soft marimba/glass pops) into rhythmic subdivisions that sit inside the track's groove.
 - **Pre-Line Micro-Drop:** Pull instrumentation back for 0.3s–0.6s right before the hero tagline or final reveal so the line lands with authority.
 - **Hold the Bed Under the End Card:** Let the music tail or a warm synth pad ring smoothly under the final 3–5 seconds instead of chopping the audio dead on the last frame.
 
@@ -207,7 +207,7 @@ Use these measured reference points when calibrating tone, pacing, and loudness:
 
 Measured craft upgrades from flagship hardware and software launch films:
 
-- **Zero-Delay Straight-In Product Hook (Linear Diffs — 52s, 11 shots, 4.7s ASL, 118 BPM, 85% Real UI):** Open inside the real product at **0.0s** (vs library median 7.1s), holding back any title card until ~84% runtime (`43.6s`) and the brand logo until the final ~10% (`47.0s`). Ideal for technical audiences, X/social launches, and demos where the product itself is the hook.
+- **Zero-Delay Straight-In Product Hook (Linear Diffs, 52s, 11 shots, 4.7s ASL, 118 BPM, 85% Real UI):** Open inside the real product at **0.0s** (vs library median 7.1s), holding back any title card until ~84% runtime (`43.6s`) and the brand logo until the final ~10% (`47.0s`). Ideal for technical audiences, X/social launches, and demos where the product itself is the hook.
 - **Tilted 3D UI Plane + Shallow DOF Rack-Focus:** Mount dense real UI (code diffs, dashboards, multi-row tables) on a subtle tilted 3D plane with shallow depth of field so only the active row stays sharp; rack focus sequentially down numbered steps while keeping headings razor-crisp.
 - **Macro Control Punctuation + Commitment Loudness Lift:** Break up slow ease-in-out tracking drifts with tight macro hard-cuts onto single commitment controls (`Submit review`, hardware crown, power button). Hold the music flat under guided steps, then trigger a **+4 to +6 dB dynamic loudness lift** (Linear measured **+5.1 dB at 25.0s**) + tactile mechanical switch (`07_quick_switch_click.mp3`) + sub-bass thump (`10_short_bass_thump.mp3`).
-- **Continuous Warped 1st-Person Camera + Diegetic Feature Words (Apple iPhone 16 — 111.3s, 20 beats, 12 hard cuts, 5.6s avg beat, 0 VO):** Drive a continuous camera trajectory across environments using whip-pan match cuts, placing feature words **inside the scene** (diegetic type) rather than stamped as generic lower-thirds, and resolve on a clean studio hardware hero shot with `07_camera_lens_autofocus_servo.mp3`.
+- **Continuous Warped 1st-Person Camera + Diegetic Feature Words (Apple iPhone 16, 111.3s, 20 beats, 12 hard cuts, 5.6s avg beat, 0 VO):** Drive a continuous camera trajectory across environments using whip-pan match cuts, placing feature words **inside the scene** (diegetic type) rather than stamped as generic lower-thirds, and resolve on a clean studio hardware hero shot with `07_camera_lens_autofocus_servo.mp3`.

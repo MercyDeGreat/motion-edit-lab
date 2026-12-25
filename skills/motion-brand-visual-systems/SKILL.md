@@ -1,6 +1,6 @@
 ---
 name: Motion Brand Visual Systems
-description: Use when establishing a cohesive visual and motion identity across an entire video or campaign—covering palettes, accent/glow discipline, modular grids, card elevation, motion design tokens, and multi-aspect-ratio adaptation.
+description: Use when establishing a cohesive visual and motion identity across an entire video or campaign, covering palettes, accent/glow discipline, modular grids, card elevation, motion design tokens, and multi-aspect-ratio adaptation.
 ---
 
 # Motion Brand Visual Systems
@@ -27,7 +27,7 @@ Never scatter 5 saturated colors across a dark canvas. High-end brand motion fol
 | `accent.brand` | Single vivid brand hue (e.g., `#2081E2`, `#1DB954`, `#5E6AD2`) | Single vivid brand hue | Strictly 1–2 focal elements per frame |
 
 ### Glow & Ambient Lighting Discipline
-- **One Accent Glow Per Frame:** Place a single soft radial ambient glow (`opacity 0.14–0.24`, blur `120–240 px`) behind the hero object—never stack competing neon halos behind every card.
+- **One Accent Glow Per Frame:** Place a single soft radial ambient glow (`opacity 0.14–0.24`, blur `120–240 px`) behind the hero object; never stack competing neon halos behind every card.
 - **Breathing Idle Motion:** Modulate ambient glow opacity gently (`0.16 ↔ 0.22`) or scale (`0.96 ↔ 1.04`) on a slow 3–4 s sine cycle so dark studio frames feel alive without distracting.
 - **Polarity Flips (Alternation Rhythm):** Alternate dark studio scenes with 1–2 crisp light-mode or accent-flood frames at major chapter turns to reset viewer attention.
 
@@ -63,11 +63,11 @@ Stop guessing durations shot-by-shot. Define a strict token scale up front and p
 - **1:1 Square (1080×1080):** 8-column grid, **8% outer margins** (`86 px`). Favor centered symmetry or 60/40 top-bottom splits.
 
 ### Anti-Slop Surface & Elevation Architecture
-Default to **frameless full-bleed canvases** (warm archival paper `#F6F3EC`, clean studio white `#FAFAFA`, or lit obsidian `#0A0A0D` with radial studio falloff)—never build generic dark-mode CSS `backdrop-filter` glassmorphism SaaS buzzword cards.
+Default to **frameless full-bleed canvases** (warm archival paper `#F6F3EC`, clean studio white `#FAFAFA`, or lit obsidian `#0A0A0D` with radial studio falloff), never build generic dark-mode CSS `backdrop-filter` glassmorphism SaaS buzzword cards.
 - **Concentric Radius Law (when framing real `2×` product captures):** `innerRadius = outerRadius - padding` (e.g., `24 px` outer window frame with `12 px` padding → `12 px` inner media radius).
 - **Real Product Window Shell (Dark or Light):**
   - Present real `2×` software screenshots either frameless in subtle perspective with soft falloff light or inside a minimal `18–24 px` radius shell with a `1 px` hairline (`rgba(255,255,255,0.10)` on dark, `rgba(15,23,42,0.08)` on light) and a 2-layer grounding shadow (`0 4px 12px rgba(0,0,0,0.06), 0 24px 60px rgba(0,0,0,0.45)`).
-- **True Frosted Glass (3D Only):** When glass is part of the art direction, render real refractive WebGL/Three.js `MeshTransmissionMaterial` or Blender Principled BSDF glass—never flat CSS `backdrop-filter` rectangles.
+- **True Frosted Glass (3D Only):** When glass is part of the art direction, render real refractive WebGL/Three.js `MeshTransmissionMaterial` or Blender Principled BSDF glass, never flat CSS `backdrop-filter` rectangles.
 
 ## 4. Multi-Aspect-Ratio Adaptation (16:9 ↔ 9:16 ↔ 1:1)
 
@@ -158,7 +158,7 @@ The final 3–5 seconds carry the entire brand recall of the video. Never rush o
 ## Pre-Ship QA Checklist
 
 - [ ] All colors, radii, durations, and easing curves pull from a single shared token table.
-- [ ] 85/12/3 color discipline holds—one clear brand accent draws the eye in every shot.
+- [ ] 85/12/3 color discipline holds: one clear brand accent draws the eye in every shot.
 - [ ] Dark gradients include subtle 1%–2% film grain (zero visible H.264 banding).
 - [ ] Concentric border radii and grid margins align cleanly across all cards and overlays.
 - [ ] Every target aspect ratio (16:9, 9:16, 1:1) uses dedicated reflowed layouts inside platform safe zones.
