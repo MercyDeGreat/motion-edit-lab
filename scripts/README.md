@@ -94,3 +94,36 @@ Stages:
 Exit codes: 0 finished and QA passed, 1 QA hard failure, 2 usage or dependency error.
 
 Note: the starter pack has a limited number of unused music beds. When every genre candidate was already logged, the picker reuses the best match and records `"zero_repetition": false` in `audio_selection.json`.
+
+## review_studio.py: local click-the-frame review studio
+
+```bash
+python3 scripts/review_studio.py examples/03-3d-animation-optica-lens.mp4 --qa qa_optica.json
+python3 scripts/review_studio.py final.mp4 --notes review_notes.json --port 8765 --no-browser
+python3 scripts/review_studio.py            # no video: opens on the first MP4 in examples/
+```
+
+Uses only the Python standard library (ffprobe is used for fps, duration, and resolution when available). Options: `--qa` (a `qa_audit.py` JSON report), `--notes` (default `./review_notes.json`), `--port` (default 8765, `0` picks a free port), `--host` (default 127.0.0.1), `--no-browser`.
+
+The studio page (`studio/index.html`) provides:
+
+| Feature | Details |
+|---|---|
+| Transport | play/pause (Space), 0.5x and 1x speed, -1f and +1f frame stepping at the probed fps (arrow keys), draggable timeline scrub bar |
+| QA markers | edge-margin hard flags and warnings, frozen and empty-canvas streaks, flicker, and contrast findings from `--qa`, plus a loudness summary; click a flag to jump to it |
+| Frame pins | click anywhere on the video frame to drop a numbered pin with x%, y%, timestamp, and frame number, then write a note with a category: timing, layout, copy, audio, motion, or other |
+| Notes | saved to the notes file; edit or delete pins from the list |
+| Copy Revision Prompt | builds a timestamped Markdown revision prompt listing every pin's time, frame, position, category, and requested fix, ready to paste into Claude Code, Codex, Cursor, or another assistant |
+| Navigation | video switcher for every MP4 in `examples/`, and a tab for the technique gallery |
+
+HTTP endpoints: `GET /` (studio), `GET /gallery/` (technique gallery), `GET /video?id=<name>` (video with HTTP Range support, so scrubbing works in every browser), `GET /api/info`, `GET /api/notes`, `POST /api/notes` (add, or edit when `id` is given), `DELETE /api/notes/<id>`, `POST /api/select` (switch video), and `GET /api/export-prompt` (Markdown revision prompt).
+
+## build_gallery.py: technique library gallery
+
+```bash
+python3 scripts/build_gallery.py
+python3 scripts/build_gallery.py --check
+python3 scripts/build_gallery.py --library library/techniques.json --out gallery/index.html
+```
+
+Reads `library/techniques.json` (83 technique families) and writes the self-contained `gallery/index.html` with inline CSS, JavaScript, and data, so it works offline from `file://` or served at `/gallery/` by the review studio. The builder validates the library (required fields, unique ids, public reference links, and public-safe text) and fails if a family has no preview. Each card gets a live animated CSS/SVG preview of its motion archetype, for example kinetic word slam, mask wipe reveal, spring pop, 3D tilt rack-focus, count-up roll, beat-cut pulse, dark-reset divider, and 12 fps stepped editorial overlay. Rebuild the gallery after editing `library/techniques.json`.
