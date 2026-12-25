@@ -75,20 +75,6 @@ All 18 skills work with:
 2. Drop in your real product screenshots, logo, or photos plus 1–2 sentences describing the format, tone, and runtime.
 3. Let the assistant route to the matching skills, enforce real-asset and audio standards, and run the contact-sheet QA check before final delivery.
 
-## Flagship examples
-
-Five finished films, one per category, are in [`examples/`](examples/). Each has its own real royalty-free soundtrack, with no music or sound effect reused across films, and each is mastered to about −14 LUFS. See the [examples showcase](examples/README.md) for specs and the audio stems used in each film.
-
-| Motion Graphics | 2D Character Animation | 3D Studio Hardware |
-|---|---|---|
-| [![Global Clean Energy Shift](examples/posters/01-motion-graphics-clean-energy.jpg)](examples/01-motion-graphics-clean-energy.mp4) | [![The Paper Fox & The Lantern](examples/posters/02-2d-animation-paper-fox.jpg)](examples/02-2d-animation-paper-fox.mp4) | [![KRONOS ONE](examples/posters/03-3d-animation-kronos-watch.jpg)](examples/03-3d-animation-kronos-watch.mp4) |
-| [Global Clean Energy Shift](examples/01-motion-graphics-clean-energy.mp4) · 16:9 · 18 s | [The Paper Fox & The Lantern](examples/02-2d-animation-paper-fox.mp4) · 16:9 · 18 s | [KRONOS ONE](examples/03-3d-animation-kronos-watch.mp4) · 16:9 · 18 s |
-
-| Visual-Metaphor Explainer | 9:16 Product Launch Film |
-|---|---|
-| [![How Quantum Bits Actually Work](examples/posters/04-explainer-quantum-bits.jpg)](examples/04-explainer-quantum-bits.mp4) | [![SOLIS AIR](examples/posters/05-launch-video-solis-air-9x16.jpg)](examples/05-launch-video-solis-air-9x16.mp4) |
-| [How Quantum Bits Actually Work](examples/04-explainer-quantum-bits.mp4) · 16:9 · 18 s | [SOLIS AIR Spatial Earbuds](examples/05-launch-video-solis-air-9x16.mp4) · 9:16 · 15 s |
-
 ## License
 
 MIT — see [LICENSE](LICENSE).
