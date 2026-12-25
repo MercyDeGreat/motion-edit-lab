@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "motion-edit-lab",
+  "owner": {
+    "name": "MercyDeGreat",
+    "url": "https://github.com/MercyDeGreat"
+  },
+  "description": "Motion design and 2D/3D animation skills for coding agents.",
+  "plugins": [
+    {
+      "name": "motion-edit-lab",
+      "source": "./",
+      "description": "18 tool-agnostic professional motion design and 2D/3D animation skills, with runnable QA, analysis, audio picker, and one-command pipeline scripts."
+    }
+  ]
+}

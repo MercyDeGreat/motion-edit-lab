@@ -8,6 +8,51 @@ Motion Edit Lab is a complete skill library for AI assistants and motion designe
 
 The skills teach **craft, physics, and timing, not one app's buttons**. Springs, cubic-bezier curves, 3D camera rigs, safe zones, beat-synced audio, and visual QA apply in any tool.
 
+## Install
+
+**skills.sh CLI (Cursor, Codex, Claude Code, Copilot, Gemini CLI, and other agents):**
+
+```bash
+npx skills add MercyDeGreat/motion-edit-lab
+```
+
+Add `-g` to install globally, or `--skill <folder-name>` to install one skill, for example `--skill motion-kinetic-typography`. List the skills without installing:
+
+```bash
+npx skills add MercyDeGreat/motion-edit-lab --list
+```
+
+**Claude Code plugin:**
+
+```text
+/plugin marketplace add MercyDeGreat/motion-edit-lab
+/plugin install motion-edit-lab@motion-edit-lab
+```
+
+**Codex plugin:**
+
+```bash
+codex plugin marketplace add MercyDeGreat/motion-edit-lab
+codex plugin add motion-edit-lab@motion-edit-lab
+```
+
+**Manual clone:**
+
+```bash
+git clone https://github.com/MercyDeGreat/motion-edit-lab.git
+cp -r motion-edit-lab/skills/* ~/.claude/skills/   # Claude Code
+cp -r motion-edit-lab/skills/* ~/.agents/skills/   # Codex and other agents
+```
+
+The repository ships `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`, and a root `plugin.json` (Agent Plugins 1.0 manifest), so each installer finds the 18 skills in `skills/`.
+
+**One-command pipeline** (brief to storyboard, render, sound mix, and QA report):
+
+```bash
+pip install -r scripts/requirements.txt
+python3 scripts/run_pipeline.py --brief scripts/sample_brief.json --out-dir out/sample
+```
+
 ## Tool-agnostic by design
 
 All 18 skills work with:
@@ -73,7 +118,7 @@ All 18 skills work with:
 
 | Folder | What it contains |
 |---|---|
-| [`scripts/`](scripts/) | Runnable Python CLIs: [`qa_audit.py`](scripts/qa_audit.py) for pre-delivery visual and audio QA (probe, edge-margin sweep, frozen and empty-frame streaks, SSIM flicker, WCAG contrast, EBU R128 loudness, contact sheet), [`analyze_video.py`](scripts/analyze_video.py) for reverse-engineering reference videos (cuts, shot lengths, loudness, onsets, cut-to-onset sync, contact sheet), and [`audio_picker.py`](scripts/audio_picker.py) for zero-repetition stem selection. See [`scripts/README.md`](scripts/README.md). |
+| [`scripts/`](scripts/) | Runnable Python CLIs: [`run_pipeline.py`](scripts/run_pipeline.py) for the one-command brief-to-MP4 pipeline (storyboard, optional voiceover and word-timed captions, zero-repetition audio, render, -14 LUFS master, QA gate), [`qa_audit.py`](scripts/qa_audit.py) for pre-delivery visual and audio QA (probe, edge-margin sweep, frozen and empty-frame streaks, SSIM flicker, WCAG contrast, EBU R128 loudness, contact sheet), [`analyze_video.py`](scripts/analyze_video.py) for reverse-engineering reference videos (cuts, shot lengths, loudness, onsets, cut-to-onset sync, contact sheet), and [`audio_picker.py`](scripts/audio_picker.py) for zero-repetition stem selection. See [`scripts/README.md`](scripts/README.md). |
 | [`audio/`](audio/) | Starter pack of 87 real royalty-free Mixkit stems across all 14 categories under `audio/stems/`, with repo-relative [`audio/manifest.json`](audio/manifest.json), the full 108-stem [`audio/catalog.json`](audio/catalog.json), and [`audio/usage_log.json`](audio/usage_log.json). See [`audio/README.md`](audio/README.md). |
 | [`tests/`](tests/) | Automated tests that run the scripts against the bundled audio pack and the showcase videos in `examples/`. |
 

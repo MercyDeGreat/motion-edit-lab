@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "motion-edit-lab",
+  "displayName": "Motion Edit Lab",
+  "version": "2.0.0",
+  "description": "18 tool-agnostic professional motion design and 2D/3D animation skills for product launch videos, YouTube explainers, UI showcases, and viral social ads, with runnable QA, analysis, audio picker, and one-command pipeline scripts.",
+  "author": {
+    "name": "MercyDeGreat",
+    "url": "https://github.com/MercyDeGreat"
+  },
+  "homepage": "https://github.com/MercyDeGreat/motion-edit-lab",
+  "repository": "https://github.com/MercyDeGreat/motion-edit-lab",
+  "license": "MIT",
+  "keywords": [
+    "motion-design",
+    "animation",
+    "launch-video",
+    "explainer",
+    "kinetic-typography",
+    "sound-design",
+    "remotion",
+    "video-qa"
+  ]
+}

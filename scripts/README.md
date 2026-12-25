@@ -1,6 +1,6 @@
 # Motion Edit Lab scripts
 
-Runnable command-line tools for pre-delivery QA, reference-video analysis, and zero-repetition audio selection. All paths are resolved relative to the repository root, so the tools work from any checkout.
+Runnable command-line tools for the one-command motion pipeline, pre-delivery QA, reference-video analysis, and zero-repetition audio selection. All paths are resolved relative to the repository root, so the tools work from any checkout.
 
 ## Requirements
 
@@ -65,3 +65,32 @@ Reads `audio/manifest.json` and `audio/usage_log.json` by default (override with
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+## run_pipeline.py: one-command brief to finished MP4
+
+```bash
+python3 scripts/run_pipeline.py --brief scripts/sample_brief.json --out-dir out/sample
+python3 scripts/run_pipeline.py --title "Pocket Notes" --subtitle "Capture ideas in a tap" \
+    --format social --aspect 9:16 --duration 10 --cta "Download free" --out-dir out/pocket
+python3 scripts/run_pipeline.py --brief scripts/sample_brief.json \
+    --narration "Meet Northwind Studio. Plan less and ship more." --out-dir out/narrated
+python3 scripts/run_pipeline.py --title "Pocket Notes" --vo-audio my_voice.wav \
+    --narration "Transcript of my voice." --aspect 9:16 --out-dir out/vo --no-log
+```
+
+Inputs: `--brief` JSON (see `scripts/sample_brief.json`) and/or CLI flags `--title`, `--subtitle`, `--format` (launch, explainer, social, motion-graphics, 2d, 3d, ui), `--aspect 16:9|9:16`, `--duration`, `--cta`, `--narration`, `--vo-audio`. CLI flags override brief fields.
+
+Stages:
+
+| Stage | Output | What happens |
+|---|---|---|
+| 1. Voiceover (optional) | `voiceover.wav`, `captions.json`, `captions.srt` | Uses `--vo-audio` if given, otherwise local TTS (kokoro, edge-tts, or espeak-ng). Word timing comes from faster-whisper or openai-whisper when installed, otherwise proportional timing across the detected speech span. |
+| 2. Storyboard | `storyboard.json` | Timed shots (hook, core beats, payoff, end card), palette, audio cues, and a 7% layout inset so the measured safe margin stays at or above 6%. Optional brief fields: `hook`, `payoff`, `cta`, `beats` (list of strings or `{headline, detail}`), `palette`. |
+| 3. Audio selection | `audio_selection.json` | Picks a genre-matched music bed plus transition and impact SFX from `audio/manifest.json`, skipping stems already in `audio/usage_log.json`. Logs the choice unless `--no-log` (alias `--dry-log`) is passed. `--usage-log` points at an alternate log. |
+| 4. Render | silent video (removed afterwards) | Pillow + numpy frames at 30 fps: kinetic type reveals, spring card entrances, animated charts and arcs, eased slide transitions without double-exposure, continuous ambient motion, progress bar, and word-highlighted kinetic captions when narration exists. All foreground layers are clipped to the safe box. H.264, yuv420p. |
+| 5. Mix and master | `master.wav`, `output.mp4` | Music bed with fades, SFX on shot transitions, voiceover with sidechain ducking of the music by about 8 dB, two-pass `loudnorm` to -14 LUFS with true peak at or below -1.0 dBTP, AAC mux. |
+| 6. QA gate | `qa_report.json`, `contact_sheet.jpg`, `pipeline_summary.json` | Runs `qa_audit.py` on `output.mp4` and prints the summary. |
+
+Exit codes: 0 finished and QA passed, 1 QA hard failure, 2 usage or dependency error.
+
+Note: the starter pack has a limited number of unused music beds. When every genre candidate was already logged, the picker reuses the best match and records `"zero_repetition": false` in `audio_selection.json`.

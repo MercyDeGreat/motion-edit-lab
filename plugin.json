@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "motion-edit-lab",
+  "version": "2.0.0",
+  "description": "18 tool-agnostic professional motion design and 2D/3D animation skills for product launch videos, YouTube explainers, UI showcases, and viral social ads, with runnable QA, analysis, audio picker, and one-command pipeline scripts.",
+  "author": {
+    "name": "MercyDeGreat",
+    "url": "https://github.com/MercyDeGreat"
+  },
+  "homepage": "https://github.com/MercyDeGreat/motion-edit-lab",
+  "repository": "https://github.com/MercyDeGreat/motion-edit-lab",
+  "license": "MIT",
+  "keywords": [
+    "motion-design",
+    "animation",
+    "launch-video",
+    "explainer",
+    "kinetic-typography",
+    "sound-design",
+    "remotion",
+    "video-qa"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Motion Edit Lab",
+        "shortDescription": "Storyboard, animate, score, and QA motion videos.",
+        "longDescription": "Give Motion Edit Lab a brief and get storyboards, shot lists, kinetic typography, 2D/3D animation direction, zero-repetition sound design, and a measured pre-delivery QA gate.",
+        "developerName": "MercyDeGreat",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://github.com/MercyDeGreat/motion-edit-lab",
+        "defaultPrompt": [
+          "Storyboard a 20 second product launch video for this app.",
+          "Make a 9:16 social motion ad from this brief."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Northwind Studio",
+  "subtitle": "Plan less. Ship more.",
+  "hook": "Your ideas deserve a calmer studio",
+  "format": "launch",
+  "aspect": "16:9",
+  "duration": 12,
+  "beats": [
+    {
+      "headline": "One canvas for every draft",
+      "detail": "Notes, boards, and timelines side by side"
+    },
+    {
+      "headline": "Feedback lands in context",
+      "detail": "Comments stay pinned to the frame"
+    },
+    {
+      "headline": "Export in a single click",
+      "detail": "Every format, ready to share"
+    }
+  ],
+  "payoff": "Less busywork. More craft.",
+  "cta": "Start free today"
+}
