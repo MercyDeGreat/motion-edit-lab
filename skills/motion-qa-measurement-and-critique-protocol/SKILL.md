@@ -1,0 +1,179 @@
+---
+name: Motion QA, Measurement, and Critique Protocol
+description: Use before delivering any motion graphic, launch video, or explainer to run visual contact-sheet audits, hold-time and safe-zone checks, EBU R128 loudness and beat-sync measurements, and a 100-point motion critique scorecard.
+---
+
+# Motion QA, Measurement, and Critique Protocol
+
+Never ship a motion video on "looks good in the preview player." First-pass visual impressions miss sub-frame sync drift, clipped audio peaks, illegible 0.6-second text flashes, safe-zone overlaps, and placeholder assets. Run this deterministic QA protocol before every final delivery.
+
+## 1. Visual Inspection: Contact Sheets, Hero Filmstrips & Full-Res Frames
+
+Generate three visual artifacts from the rendered MP4 so you inspect both macro pacing and pixel-level craft:
+
+### A. 1 fps Macro Contact Sheet (Pacing, Arc & Dead-Span Audit)
+```bash
+ffmpeg -hide_banner -y -i out/final.mp4 \
+  -vf "fps=1,scale=480:-1,drawtext=text='%{pts\:hms}':x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6,tile=6x10" \
+  -frames:v 1 qa/contact_sheet_1fps.jpg
+```
+
+### B. 0.25 s Dense Filmstrip Around Hero Cuts & Drop (Transition Audit)
+```bash
+ffmpeg -hide_banner -y -ss 3.5 -t 3.0 -i out/final.mp4 \
+  -vf "fps=4,scale=480:-1,tile=4x3" \
+  -frames:v 1 qa/hero_drop_strip.jpg
+```
+
+### C. Full-Resolution Stills at 5–8 Key Moments (Typography, Edges & Banding)
+```bash
+for t in 0.5 4.6 12.0 24.0 38.0 52.0 58.5; do
+  ffmpeg -hide_banner -y -ss "$t" -i out/final.mp4 -frames:v 1 "qa/fullres_${t}s.png"
+done
+```
+**What to inspect at 100% zoom:**
+- Crisp font hinting, kerning, and line breaks (zero orphan single words or clipped descenders).
+- Smooth dark-background gradients (zero 8-bit banding blocks; add 1–2% subtle film grain if banding appears).
+- Zero accidental black frames, unloaded `<img>` blanks, or stray 1-frame flash glitches.
+- **Mobile 50% scale test:** Shrink a full-res still to ~360 px wide; if the headline isn't effortless to read in 1 second, increase type size or contrast.
+
+## 2. Legibility & Hold-Time Audit
+
+Viewers cannot read moving text. Measure **settled hold time** (frames where text is at ≥95% opacity and zero velocity):
+
+| Text Element | Minimum Settled Hold | Reading-Speed Rule | Contrast Floor (WCAG) |
+|---|---|---|---|
+| **Hero Hook / Key Claim (4–7 words)** | **≥ 1.2 s** (36 frames @ 30 fps) | ~3 words/sec max during motion | **≥ 7:1** (white on obsidian, or crisp dark scrim) |
+| **Multi-Line Feature / Stat Callout** | **≥ 1.8–2.5 s** | Add +0.3 s per extra 2 words | **≥ 4.5:1** body, **≥ 7:1** numbers |
+| **End-Card Logo + CTA + URL/Store Badges** | **≥ 2.5–3.5 s** | Viewers need time to parse brand + action | **≥ 7:1** on primary CTA |
+| **Rapid Kinetic Word Stabs (1–2 words)** | **0.35–0.6 s** | Only for rhythmic hype beats, never key specs | High-contrast full-frame scale |
+
+## 3. Safe-Zone & Edge-Bleed Audit
+
+Social UI overlays (captions, usernames, like/share stacks, progress bars) silently cover poorly framed motion graphics:
+
+| Format | Resolution | Safe Title Margins (Keep All Text & Logos Inside) | Danger Zones to Keep Clear |
+|---|---|---|---|
+| **16:9 Horizontal (YouTube / X / Web)** | 1920×1080 / 3840×2160 | **5% left/right, 8% top/bottom** (96 px / 86 px at 1080p) | Bottom 12% (YouTube scrub bar & CC captions) |
+| **9:16 Vertical (TikTok / Reels / Shorts)** | 1080×1920 / 2160×3840 | **Top ≥ 14% (270 px), Bottom ≥ 22% (420 px), Right ≥ 14% (150 px), Left ≥ 6% (65 px)** | Right action column (like/comment/share) & bottom caption stack |
+| **1:1 Square (LinkedIn / Feeds)** | 1080×1080 | **8% all sides** (86 px) | Bottom 10% (feed controls) |
+
+**Automated Safe-Zone Overlay Preview (FFmpeg):**
+```bash
+ffmpeg -hide_banner -y -i qa/fullres_58.5s.png \
+  -vf "drawbox=x=iw*0.05:y=ih*0.08:w=iw*0.90:h=ih*0.84:color=lime@0.7:t=3" \
+  qa/safezone_check.png
+```
+
+## 4. Automated Technical, Loudness & Beat-Sync Verification
+
+Run this single verification pass on every final MP4 before handoff:
+
+### A. Container, Codec, FPS, Pixel Format & Stream Duration Match
+```bash
+ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,duration \
+  -of default=noprint_wrappers=1 out/final.mp4
+```
+Verify: `pix_fmt=yuv420p`, `sample_rate=48000`, exact target resolution/fps, and video/audio durations match within **±0.05 s**.
+
+### B. EBU R128 Loudness, True Peak & Unintended Silence Check
+```bash
+ffmpeg -hide_banner -i out/final.mp4 -af "ebur128=peak=true" -f null - 2>&1 | tail -n 15
+ffmpeg -hide_banner -i out/final.mp4 -af "silencedetect=noise=-45dB:d=0.15" -f null - 2>&1 | grep silence_
+```
+Verify: Integrated loudness **−14.0 LUFS (±0.5 LU)**, True Peak **≤ −1.0 dBFS**, and zero unintended mid-film silences.
+
+### C. Cut-to-Beat & Cut-to-Onset Offset Audit (Python / librosa)
+Measure whether hero payoffs land on kicks (±33–75 ms) and travel cuts land on SFX onsets:
+```python
+import json, librosa, numpy as np
+
+CUTS_SEC = [4.60, 12.37, 26.77, 30.03, 51.07]  # Replace with your cue sheet / scene cuts
+y, sr = librosa.load("out/final.mp4", sr=48000, mono=True)
+_, beat_f = librosa.beat.beat_track(y=y, sr=sr)
+beats = librosa.frames_to_time(beat_f, sr=sr)
+onset_f = librosa.onset.onset_detect(y=y, sr=sr, delta=0.07, wait=2)
+onsets = librosa.frames_to_time(onset_f, sr=sr)
+
+for t in CUTS_SEC:
+    db = float(beats[np.argmin(np.abs(beats - t))] - t) * 1000
+    do = float(onsets[np.argmin(np.abs(onsets - t))] - t) * 1000
+    print(f"cut {t:6.2f}s | nearest beat: {db:+6.1f} ms | nearest onset: {do:+6.1f} ms")
+```
+
+## 5. Real-Asset Authenticity Audit
+
+- **Zero placeholders:** Verify every screenshot, avatar, product metric, logo lockup, and store badge is a real supplied asset — never Lorem Ipsum, generic stock avatars, or guessed UI mockups.
+- **Script fidelity:** Line-by-line diff of on-screen copy against the approved script. Every word, number, currency figure, and brand capitalization must match verbatim.
+- **Zero AI artifacts:** Inspect all hybrid AI plates at 100% zoom for warped edges, melted text, or temporal flicker.
+
+## 6. The 100-Point Motion Critique Scorecard
+
+Score strictly (5 = student/rough, 6 = template, 7 = solid pro, 8 = agency grade, 9 = award shortlist, 10 = benchmark). **Do not inflate first renders.**
+
+| # | Dimension | Max | Pass Gate | What Distinguishes 8+ from ≤6 |
+|---|---|---:|---:|---|
+| 1 | **Hook & First 1.5 s** | 10 | ≥ 7 | Immediate visual/diegetic curiosity in ≤0.5 s; zero slow logo fade-in |
+| 2 | **Concept & Script Fidelity** | 10 | ≥ 8 | Every approved line/asset honored; clear narrative arc with unmistakable hero moment |
+| 3 | **Motion Craft & Physics** | 10 | ≥ 7 | Natural easing, anticipation, follow-through, velocity arcs; zero robotic linear moves |
+| 4 | **Typography & Legibility** | 10 | ≥ 8 | Clean hierarchy, ≥1.2 s settled holds, mobile-readable scale, zero orphan wraps |
+| 5 | **Composition & Safe Zones** | 10 | ≥ 8 | Disciplined grid, negative space, zero edge bleeds or platform UI collisions |
+| 6 | **Finish, Lighting & Texture** | 10 | ≥ 7 | Cohesive palette, rim light/depth, zero 8-bit banding, integrated screenshots |
+| 7 | **Sound Design & Musicality** | 10 | ≥ 7 | Tactile real SFX, sparse-to-drop contrast, zero beep spam, clean end-card hold |
+| 8 | **Audio-Visual Sync** | 10 | ≥ 8 | Payoffs within ±40 ms of kicks; travel cuts led by whooshes; verified by measurement |
+| 9 | **Asset Authenticity** | 10 | **10** | 100% real supplied screenshots, avatars, logos, and copy — zero placeholders |
+| 10 | **Technical & Loudness Spec** | 10 | **9** | Exact res/fps, `yuv420p`, `+faststart`, −14 LUFS (±0.5), ≤ −1.0 dBTP |
+
+**Ship Gates:**
+- **≥ 85 / 100** (and all mandatory gates passed): **Ready to ship.**
+- **72–84 / 100:** Targeted polish pass on the 2–3 lowest-scoring dimensions, then re-verify.
+- **< 72 / 100** (or Asset Authenticity < 10 / Loudness failing): **Hold delivery and fix root causes.**
+
+## 7. Automated Defect Detection & Delivery Spec Matrix
+
+### A. Automated Black-Frame & Unintended Freeze Detector (FFmpeg)
+Catch accidental blank frames or dead static spans before anyone watches the render:
+```bash
+# Detect unintended black frames (>= 1 frame at 30 fps = 0.033 s)
+ffmpeg -hide_banner -i out/final.mp4 -vf "blackdetect=d=0.03:pix_th=0.08" -an -f null - 2>&1 | grep blackdetect
+
+# Detect unintended static freezes (>= 2.5 s with near-zero pixel diff)
+ffmpeg -hide_banner -i out/final.mp4 -vf "freezedetect=n=-60dB:d=2.5" -an -f null - 2>&1 | grep freezedetect
+```
+
+### B. Platform Delivery Spec Matrix
+
+| Target | Resolution | FPS | Video Codec & Profile | Bitrate / CRF | Audio Spec | Color Tags |
+|---|---|---|---|---|---|---|
+| **4K Master (YouTube / Web)** | 3840×2160 | 30 / 60 | H.264 High@L5.1, `yuv420p` | CRF 16–18 (35–50 Mbps) | AAC-LC 320 kbps, 48 kHz | `bt709` |
+| **1080p Social (X / LinkedIn)** | 1920×1080 | 30 / 60 | H.264 High@L4.2, `yuv420p` | CRF 18–20 (10–16 Mbps) | AAC-LC 256–320 kbps, 48 kHz | `bt709` |
+| **9:16 Vertical (Reels/TikTok/Shorts)** | 1080×1920 | 30 / 60 | H.264 High@L4.2, `yuv420p` | CRF 18 (12–18 Mbps) | AAC-LC 256 kbps, 48 kHz | `bt709` |
+
+### C. Independent Adversarial Critique Prompt
+Run this prompt in a fresh review session alongside the contact sheet, hero filmstrip, and `ebur128` log so self-bias never slips through:
+```text
+You are a senior motion design creative director judging a commercial film you did NOT create.
+Be specific and unsentimental. Inspect the 1 fps contact sheet, 0.25 s hero filmstrip, full-res stills, and audio log.
+1. List every technical defect (safe-zone clips, banding, blank frames, loudness/true-peak violations, A/V sync drift).
+2. List every craft weakness (robotic easing, rushed text holds < 1.2 s, weak hook, generic stock feel, flat lighting).
+3. Score all 10 dimensions of the 100-Point Motion Scorecard (5 = rough, 7 = pro, 8 = agency, 9 = shortlist).
+4. Give the exact top 3 highest-leverage fixes required to push the cut above 85/100.
+```
+
+## 8. Anti-Patterns (Never Do)
+
+- **Trusting a single-pass AI video description without frame/audio measurement:** Automated video summaries routinely hallucinate dates, logo morphs, silences, and "tuned SFX." Always verify against stills and FFmpeg/librosa numbers.
+- **Shipping without inspecting a contact sheet:** Guarantees missed typos, clipped safe zones, or accidental blank frames.
+- **Grading your own first render 9/10:** Inflated self-critique hides template-level easing and rushed text holds. Run an adversarial critique pass.
+- **Ignoring audio true peak after AAC encoding:** A −0.2 dBFS WAV clips above 0 dBFS once lossy AAC compression runs. Always verify `ebur128` on the **final MP4**.
+- **Delivering placeholder assets as "close enough":** One fake avatar or stock UI mockup undermines the entire brand film.
+
+## 9. Pre-Ship Master QA Checklist
+
+- [ ] 1 fps contact sheet, 0.25 s hero filmstrip, and 5+ full-resolution stills visually inspected.
+- [ ] Every key headline holds settled for **≥ 1.2 s** and passes the 50% mobile-scale legibility check.
+- [ ] All text, logos, and CTAs sit cleanly inside platform safe zones (verified with overlay box).
+- [ ] `ffprobe` confirms exact resolution, fps, `yuv420p`, 48 kHz audio, and ±0.05 s A/V duration match.
+- [ ] `ebur128` on final MP4 confirms **−14.0 LUFS (±0.5 LU)** and **≤ −1.0 dBTP**; zero unintended silences.
+- [ ] Cut-to-beat / cut-to-onset offsets measured and confirmed aligned to the cue sheet.
+- [ ] 100% real supplied assets and verbatim approved script verified; **Scorecard ≥ 85/100**.

@@ -1,0 +1,176 @@
+---
+name: Motion 3D Animation Craft
+description: Use when building 3D product reveals, brand idents, floating UI stages, or 2D-to-3D hybrid motion in Blender, Three.js, React Three Fiber, Remotion Three, or Spline.
+---
+
+# Motion 3D Animation Craft
+
+Studio-grade 3D motion is 60% lighting and materials, 25% camera discipline, and 15% geometry. Even a simple rounded slab looks like an Apple keynote hero when lit with controlled specular reflections, calibrated PBR materials, and intentional lens choice.
+
+## 1. Studio Lighting Recipes (3-Point + Rim + HDRI)
+
+Never light a 3D product with a single point light or flat ambient light. Use area lights (softboxes) that create clean, readable specular highlights along beveled edges.
+
+### Standard Product Studio Lighting Ratios
+
+| Light Role | Position (Clock / Elevation) | Intensity Ratio | Color Temp | Shape & Size | Job |
+| --- | --- | --- | --- | --- | --- |
+| **Key Light** | 10 o'clock (45° side, 35° up) | **1.0 (100%)** | 5200K–5600K (neutral white) | Large softbox / rect area light | Defines primary form and main soft shadow |
+| **Fill Light** | 2–3 o'clock (opposite key, 15° up) | **0.25–0.40** (2.5:1 to 4:1 contrast) | 6000K–6500K (cool hint) | Very wide soft panel | Lifts dark shadows without erasing depth |
+| **Rim / Edge Light** | 5–7 o'clock (behind, 25°–45° up) | **0.60–1.20** (stronger on dark bg) | Brand accent or 6500K | Narrow strip light (tall/thin) | Carves a razor-sharp silhouette off a dark backdrop |
+| **Top Gradient Card** | Directly overhead, tilted 10° | **0.30–0.50** | 5500K | Wide overhead diffuser | Paints a sleek horizontal reflection band across glass/metal |
+| **Studio HDRI / EnvMap** | 360° surround | **0.15–0.35** intensity | Neutral studio softboxes | Studio softbox HDRI (not outdoor sky) | Feeds realistic micro-reflections into metallic/glass PBR shaders |
+
+**Dark-Studio Rule (Apple / Linear aesthetic):** Set background to near-black (`#05060A` to `#0B0D14`), lower Fill to `0.15–0.20`, and push Rim Light to `1.0–1.5` with a narrow strip softbox so the product's chamfered edges glow against pure darkness.
+
+**Light-Studio Cyclorama Rule (Google / Consumer Hardware):** Use an infinite curved cove (`#F2F4F8` to `#EAECEF`), raise Fill to `0.45`, and add a subtle **negative fill** (black matte flag off-camera left/right) to carve dark contrast lines into glossy glass and chrome.
+
+## 2. Calibrated PBR Material Recipes
+
+Real-world materials never have `roughness: 0.0` or `roughness: 1.0`, and real metals never have `metalness: 0.5`. Stick to physically plausible ranges:
+
+| Material | `metalness` | `roughness` | `ior` | `transmission` / `clearcoat` | Notes & Micro-detail |
+| --- | --- | --- | --- | --- | --- |
+| **Clear Studio Glass** | `0.0` | `0.04–0.08` | `1.50–1.52` | `transmission: 0.92–0.98`, `thickness: 0.4–1.2` | Add subtle `attenuationColor` tint; always bevel edges so rim light catches |
+| **Frosted / Satin Glass** | `0.0` | `0.22–0.35` | `1.48–1.52` | `transmission: 0.85`, `thickness: 0.8` | Great for floating UI glass cards over glowing backgrounds |
+| **Brushed Aluminum / Titanium** | `0.92–1.0` | `0.22–0.34` | — | `anisotropy: 0.6–0.85` | Use subtle anisotropic roughness map; base color `#B8C0CC` (never pure `#FFFFFF`) |
+| **Anodized Dark Metal** | `0.88–0.96` | `0.28–0.40` | — | `clearcoat: 0.15` | Base color `#1A1E28` to `#2A303C`; relies heavily on strip rim lights |
+| **Matte Soft-Touch Plastic** | `0.0` | `0.52–0.68` | `1.46` | `clearcoat: 0.05–0.1` | Base color value ≤ 85% luminance so highlights don't clip |
+| **Glossy Ceramic / Acrylic** | `0.0` | `0.08–0.15` | `1.50` | `clearcoat: 0.8–1.0`, `clearcoatRoughness: 0.06` | Crisp studio reflections; pair with dark/light overhead cards |
+| **Emissive Brand Accent** | `0.0` | `0.4` | — | `emissiveIntensity: 1.5–3.0` | Pair with selective Bloom (threshold `1.0`, intensity `0.35–0.6`) |
+
+**Bevel Rule:** Every hard-surface edge in 3D MUST have a bevel/chamfer (`0.5–2.5 mm` real-world scale, 3–5 segments). Razor-sharp 90° CG edges never catch specular highlights and immediately scream "amateur 3D".
+
+## 3. Camera Rigs, Focal Length & Depth of Field
+
+Camera lens choice dictates perceived scale and luxury more than any shader.
+
+| Shot Type | Full-Frame Focal Length | Vertical FOV (16:9) | Aperture (`f-stop`) | Best Use Case |
+| --- | --- | --- | --- | --- |
+| **Hero Product Reveal** | **50–85 mm** | **24°–39°** | `f/2.8 – f/4.0` | Minimal perspective distortion, sleek luxury proportions |
+| **Macro Detail Sweep** | **85–135 mm** | **15°–24°** | `f/2.0 – f/2.8` | Close-up on bevels, buttons, glass edges, shallow bokeh |
+| **Dramatic / Architectural** | **24–35 mm** | **54°–73°** | `f/5.6 – f/8.0` | Bold low-angle reveals, UI worlds, fly-through portals |
+| **Isometric / Technical** | **150–200 mm** (or Ortho) | **10°–14°** | `f/8.0+` | Exploded views, modular grids, architecture diagrams |
+
+### 4 Core Camera Rigs
+
+1. **Dolly Push-In (Tension / Focus):** Move camera smoothly along local Z toward the hero (`15%–25%` closer over 2–3 s) with an expo-out ease. Never substitute digital 2D scale for a real Z-dolly—real dolly creates foreground/background parallax.
+2. **Controlled Orbit / Arc (Sculptural Reveal):** Parent camera to a centered `Empty / Pivot` at the object's center of mass. Rotate **25°–65°** horizontally and **5°–12°** vertically—never spin a full 360° unless it's a looping turntable.
+3. **Macro Sweep (Craft Showcase):** Slide camera laterally across a beveled edge at 85–100 mm while shifting focus distance from front corner to rear logo.
+4. **Exploded-View Pull-Back:** Pull camera back 30% while parenting internal layers to expand along their local normal axis (staggered by 2–3 frames per layer, `cubic-bezier(0.16, 1, 0.3, 1)`).
+
+## 4. Turntable, Hero Reveal & 2D-to-3D Hybrid Compositing
+
+- **Turntable Loop:** Constant linear rotation (`360°` over 6–10 s) on Y, with a subtle sinusoidal float (`±0.08` units, 0.5 Hz) and fixed studio lighting so reflections glide smoothly across the surface.
+- **UI-as-Hero Floating Screen:** Tilt a crisp 2D UI screenshot or live canvas **8°–16° on Y** and **4°–8° on X** in 3D space, wrap it in a beveled glass/aluminum bezel, and cast a soft colored bounce light underneath. **Legibility guard:** Flatten tilt back toward `0°–5°` whenever the viewer must read small text inside the UI.
+- **2D-to-3D Hybrid Workflow:** Render 3D hero passes with alpha (or WebGL canvas inside Remotion `<ThreeCanvas>`), then composite crisp 2D vector typography, callout lines, and motion-blurred HUD overlays on top. Never bake crisp 2D headlines into low-res 3D textures.
+- **Blender / Render Engine Baseline:** Use **AgX** or **ACES Filmic** color management (never Standard sRGB, which clips highlights to ugly neon). In Cycles, enable Adaptive Sampling (`0.02–0.05` noise threshold) + OpenImageDenoise; in EEVEE/WebGL, enable soft shadows and high-res environment cubemaps (`256–512`).
+
+## 5. Reusable React Three Fiber / Remotion Three Setup
+
+```tsx
+import { ThreeCanvas } from "@remotion/three";
+import { Environment, Lightformer, RoundedBox } from "@react-three/drei";
+import { useCurrentFrame, useVideoConfig, interpolate, Easing } from "remotion";
+
+export const StudioHeroScene: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { width, height, fps } = useVideoConfig();
+
+  // Smooth hero orbit: 40 deg sweep with expo-out settle
+  const t = interpolate(frame, [0, 3 * fps], [0, 1], {
+    extrapolateRight: "clamp",
+    easing: Easing.bezier(0.16, 1, 0.3, 1),
+  });
+  const rotY = interpolate(t, [0, 1], [-0.45, 0.25]);
+  const camZ = interpolate(t, [0, 1], [6.2, 4.8]);
+
+  return (
+    <ThreeCanvas
+      width={width}
+      height={height}
+      camera={{ position: [0, 0.35, camZ], fov: 32 }} // ~60mm equivalent
+      gl={{ antialias: true, toneMappingExposure: 1.05 }}
+    >
+      <color attach="background" args={["#06080F"]} />
+
+      {/* 3-Point Studio Softbox Rig via Procedural Lightformers */}
+      <Environment resolution={256}>
+        {/* Key Softbox (10 o'clock) */}
+        <Lightformer form="rect" intensity={2.4} position={[-5, 4, 4]} scale={[5, 5, 1]} target={[0, 0, 0]} />
+        {/* Cool Fill Panel (3 o'clock, ~30% of key) */}
+        <Lightformer form="rect" intensity={0.7} color="#CFE0FF" position={[6, 1, 3]} scale={[6, 4, 1]} target={[0, 0, 0]} />
+        {/* Brand Accent Rim Strip (behind) */}
+        <Lightformer form="rect" intensity={3.2} color="#2081E2" position={[0, 2.5, -5]} scale={[1.2, 7, 1]} target={[0, 0, 0]} />
+        {/* Overhead Reflection Band */}
+        <Lightformer form="rect" intensity={1.2} position={[0, 6, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[8, 2, 1]} />
+      </Environment>
+
+      {/* Beveled Anodized Hero Slab */}
+      <group rotation={[0.12, rotY, 0]}>
+        <RoundedBox args={[2.6, 1.6, 0.18]} radius={0.12} smoothness={6}>
+          <meshPhysicalMaterial
+            color="#181D29"
+            metalness={0.9}
+            roughness={0.28}
+            clearcoat={0.25}
+            clearcoatRoughness={0.15}
+          />
+        </RoundedBox>
+      </group>
+    </ThreeCanvas>
+  );
+};
+```
+
+## 6. Step-by-Step 3D Execution Workflow
+
+1. **Block Scale & Silhouette:** Model or import at real-world scale (meters/cm) and add chamfers/bevels to every hard edge before shading.
+2. **Lock Camera & Focal Length First:** Set 50–85 mm (FOV 24°–39°) and animate the camera rig on a clean pivot before touching materials.
+3. **Build Lighting in Clay Mode:** Apply a neutral matte grey material (`#808080`, roughness `0.5`) to verify Key/Fill/Rim separation and shadow shape.
+4. **Assign Calibrated PBR Shaders:** Apply realistic metalness (0 or 0.9+), roughness (0.05–0.7), IOR, and studio HDRI reflections.
+5. **Add Tone Mapping & Subtle Post:** Use AgX or ACES Filmic tone mapping so bright rim highlights roll off smoothly without harsh clipping; keep bloom selective and subtle (`≤ 0.5`).
+6. **Composite 2D Overlays Last:** Layer crisp vector typography, UI callouts, and 1%–2% subtle film grain to eliminate 8-bit dark-gradient banding.
+
+
+## 7. Render Engine & Export Settings Cheat Sheet
+
+| Engine | Color Management | Sampling / Quality | Shadows & Reflections | Best Use Case |
+| --- | --- | --- | --- | --- |
+| **Blender Cycles** | `AgX` (Medium High Contrast) | Adaptive `0.02–0.04` noise + OpenImageDenoise, `64–256` samples | Path-traced glossy bounces `4–8`, transmission `8–12` | Photorealistic glass, brushed metal, luxury product ads |
+| **Blender EEVEE** | `AgX` or `ACES` | `64` viewport/render samples, Raytracing ON | Soft shadows ON, Screen-Space Refraction ON for glass | Fast stylized 3D motion graphics, isometric explainers |
+| **Three.js / R3F / Remotion** | `THREE.ACESFilmicToneMapping` | `antialias: true`, `dpr={[1, 2]}` | `Environment` with `Lightformer` panels + `ContactShadows` | Code-driven interactive/deterministic 60fps product videos |
+| **Spline** | Filmic / Linear | WebGL high-DPI export or 4K PNG sequence | Area lights + subtle Studio HDRI + Matcap blend | Rapid interactive hero embeds and playful 3D UI |
+
+## 8. Depth-of-Field & Focus-Pull Calibration
+
+Shallow DOF sells miniature/macro luxury, but over-blurring hides product craft:
+- **Hero Product Establishing Shot (50–85 mm):** Keep the entire front face of the product sharp (`f/3.5–f/4.5`); let only the far background studio elements soften.
+- **Macro Bevel Sweep (85–135 mm):** Set `f/2.0–f/2.8` and rack focus smoothly across **600–900 ms** (`cubic-bezier(0.22, 1, 0.36, 1)`) from the leading corner to the brand emblem.
+- **Focus Target Rig:** Always bind DOF `Focus Object` to an animated `Empty` rather than manually keyframing raw meter distances—this guarantees zero focus drift during camera orbits.
+
+## 9. Multi-Pass 2D/3D Hybrid Compositing Checklist
+
+When combining 3D renders with 2D vector motion graphics (After Effects / Remotion):
+1. **Beauty Pass (RGBA PNG/EXR, 16-bit):** Clean product with transparent alpha (`Film → Transparent` in Blender).
+2. **Shadow Catcher Pass:** Separate soft floor contact shadow so you can swap backdrop gradients or tint studio floors in 2D without re-rendering.
+3. **Z-Depth / Mist Pass:** Drives subtle atmospheric haze or controlled 2D lens blur in post.
+4. **Screen Replacement Corner-Pin / UV Pass:** Never bake UI text into a 3D mesh texture if copy might change; export 4-corner tracking nulls (or render live `<Html>` / CanvasTexture in R3F) so 2D UI stays razor-sharp at 4K.
+5. **Subtle Post Polish:** Add `1%–2%` fine monochrome film grain and `≤ 0.5 px` chromatic aberration only at outer frame edges—never across readable text.
+## Anti-patterns (Never Do)
+
+- **Sharp 90° Unbeveled Edges:** Instantly betrays low-effort CG; always bevel so light wraps around edges.
+- **Wide-Angle Distortion on Product Heroes:** Using 18–24 mm (`fov > 60°`) close to a phone or card warps its corners unattractively.
+- **Noisy Multi-Axis Camera Wobble:** Animating X, Y, Z, pitch, yaw, and roll simultaneously makes viewers motion-sick. Lock camera to 1–2 deliberate axes per shot.
+- **Flat Ambient Lighting / Missing Rim Light:** Dark products on dark backgrounds disappear without a dedicated back-edge strip light.
+- **Cluttered HDRIs (Outdoor Parks/Streets):** Reflecting trees or parking lots onto a sleek hardware card breaks the studio illusion. Use clean softbox studio HDRIs.
+- **Unreadable Tilted UI:** Tilting a screenshot 35° away from camera while expecting viewers to read 12px numbers fails both usability and craft.
+
+## Pre-Ship QA Checklist
+
+- [ ] Every visible hard edge has a bevel that catches a specular highlight.
+- [ ] Key, Fill, and Rim lights establish clear 3D form separation from the backdrop.
+- [ ] Camera focal length matches shot intent (50–85 mm for hero reveals; no accidental wide-angle warping).
+- [ ] PBR values are physically plausible (no `metalness: 0.5`, no `roughness: 0.0`, realistic glass IOR `~1.5`).
+- [ ] Tone mapping (AgX / ACES Filmic) prevents blown-out white clipping and dark gradients show zero banding.
+- [ ] Any 2D UI or text inside/over the 3D scene remains razor-sharp and legible for its full hold.
