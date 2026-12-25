@@ -75,6 +75,20 @@ All 18 skills work with:
 2. Drop in your real product screenshots, logo, or photos plus 1–2 sentences describing the format, tone, and runtime.
 3. Let the assistant route to the matching skills, enforce real-asset and audio standards, and run the contact-sheet QA check before final delivery.
 
+## Flagship examples
+
+Five brand-new flagship films, one per category, are in [`examples/`](examples/). Each has its own real royalty-free soundtrack, with no music or sound effect reused across films (33 stems in total, 0 repeats), and each is mastered to about -14 LUFS. See the [examples showcase](examples/README.md) for specs and the audio stems used in each film.
+
+| Motion Graphics | 2D Character Animation | 3D Studio Hardware |
+|---|---|---|
+| [![Tokyo Rail](examples/posters/01-motion-graphics-tokyo-rail.jpg)](examples/01-motion-graphics-tokyo-rail.mp4) | [![The Last Train and the Red Umbrella](examples/posters/02-2d-animation-rainy-station.jpg)](examples/02-2d-animation-rainy-station.mp4) | [![OPTICA 50mm f/1.2](examples/posters/03-3d-animation-optica-lens.jpg)](examples/03-3d-animation-optica-lens.mp4) |
+| [Tokyo Rail: 40 Million Daily](examples/01-motion-graphics-tokyo-rail.mp4), 16:9, 18 s, 7.83 MB, -14.1 LUFS | [The Last Train and the Red Umbrella](examples/02-2d-animation-rainy-station.mp4), 16:9, 18 s, 12.61 MB, -13.7 LUFS | [OPTICA 50mm f/1.2](examples/03-3d-animation-optica-lens.mp4), 16:9, 18 s, 12.92 MB, -14.0 LUFS |
+
+| Visual-Metaphor Explainer | 9:16 Product Launch Film |
+|---|---|
+| [![Why Space Is Silent](examples/posters/04-explainer-why-space-is-silent.jpg)](examples/04-explainer-why-space-is-silent.mp4) | [![Arc Studio](examples/posters/05-launch-video-arc-studio-9x16.jpg)](examples/05-launch-video-arc-studio-9x16.mp4) |
+| [Why Space Is Silent](examples/04-explainer-why-space-is-silent.mp4), 16:9, 18 s, 8.58 MB, -14.1 LUFS | [Arc Studio: One Canvas. Zero Friction.](examples/05-launch-video-arc-studio-9x16.mp4), 9:16, 15 s, 4.37 MB, -13.9 LUFS |
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
