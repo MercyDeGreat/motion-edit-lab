@@ -203,3 +203,11 @@ Use these measured reference points when calibrating tone, pacing, and loudness:
 - **Frame Rate & Resolution:** Deliver **16:9 `3840×2160` (4K)** or **`1920×1080`** at **30 fps** (narrative/keynote) or **60 fps** (ultra-smooth UI scrolling & cursor choreography).
 - **Color Pipeline:** Author and export in **Rec.709 / sRGB** (8-bit or 10-bit H.264/ProRes master) to prevent washed-out gamma shifts across Chrome, Safari, X, and YouTube.
 - **Export Hygiene:** Render audio at **48 kHz, 24-bit WAV** (or 320 kbps AAC in MP4), peak-limited at **-1.0 dBTP**, with 0.25s clean tail silence after the final reverb decay so social players never clip the outro.
+## 12. Round 2 Reverse-Engineered Launch Grammar (Linear Diffs 2026 & Apple iPhone 16)
+
+Measured craft upgrades from flagship hardware and software launch films:
+
+- **Zero-Delay Straight-In Product Hook (Linear Diffs — 52s, 11 shots, 4.7s ASL, 118 BPM, 85% Real UI):** Open inside the real product at **0.0s** (vs library median 7.1s), holding back any title card until ~84% runtime (`43.6s`) and the brand logo until the final ~10% (`47.0s`). Ideal for technical audiences, X/social launches, and demos where the product itself is the hook.
+- **Tilted 3D UI Plane + Shallow DOF Rack-Focus:** Mount dense real UI (code diffs, dashboards, multi-row tables) on a subtle tilted 3D plane with shallow depth of field so only the active row stays sharp; rack focus sequentially down numbered steps while keeping headings razor-crisp.
+- **Macro Control Punctuation + Commitment Loudness Lift:** Break up slow ease-in-out tracking drifts with tight macro hard-cuts onto single commitment controls (`Submit review`, hardware crown, power button). Hold the music flat under guided steps, then trigger a **+4 to +6 dB dynamic loudness lift** (Linear measured **+5.1 dB at 25.0s**) + tactile mechanical switch (`07_quick_switch_click.mp3`) + sub-bass thump (`10_short_bass_thump.mp3`).
+- **Continuous Warped 1st-Person Camera + Diegetic Feature Words (Apple iPhone 16 — 111.3s, 20 beats, 12 hard cuts, 5.6s avg beat, 0 VO):** Drive a continuous camera trajectory across environments using whip-pan match cuts, placing feature words **inside the scene** (diegetic type) rather than stamped as generic lower-thirds, and resolve on a clean studio hardware hero shot with `07_camera_lens_autofocus_servo.mp3`.

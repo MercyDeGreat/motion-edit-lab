@@ -192,3 +192,10 @@ When adding captions or narration subtitles to explainers and social videos:
 - [ ] Contrast passes ≥ 4.5:1 (or ≥ 3:1 for large bold display) even over busy frames.
 - [ ] Piece reads cleanly at 1× speed with **sound completely muted**.
 - [ ] Optical alignment and tight display tracking (`-0.03em` to `-0.05em`) applied to all hero titles.
+## 10. Round 2 Reverse-Engineered Typography Craft (Apple, Kurzgesagt, Vox & Linear)
+
+- **Diegetic In-Scene Feature Words (Apple iPhone 16):** Instead of slapping flat captions over every shot, anchor hero feature words physically inside the 3D/live scene (behind foreground silhouettes or tracking along architectural planes) so type and camera share one world.
+- **Frame-0 Giant Negation Opening (Kurzgesagt):** Open on a single giant high-contrast typographic statement/negation at frame 0 while subtle background motion sustains 4–7 seconds of visual life before the first cut.
+- **12fps Stepped Editorial Text & Delayed Lower Thirds (Vox):** For documentary/explainer kinetic text, run callout bars and text reveals at 12fps with the text delayed **2–4 frames** after its backing bar for immediate tactile character.
+- **Delayed Minimalist Sign-Off (Linear Diffs):** Keep mid-film typography ultra-sparse while the product speaks, then close on a single **3-word tagline faded in from black** followed by the clean brand lockup.
+- **Tactile Word-Impact Audio Pairing:** Sync bold headline slams and swapping words to real non-AI stems from the 108-file library—`10_short_bass_thump.mp3` for heavy editorial headlines, `07_quick_switch_click.mp3` for monospace/UI swaps, and `12_wood_hard_knock.mp3` for warm tactile poster cards.

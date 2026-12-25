@@ -210,3 +210,12 @@ explainer_brief:
     - act: 5, title: "Synthesis & Open Horizon", target_s: "8:30–10:00"
   audio_master: "-15.0 LUFS, <= -1.0 dBTP, music ducked -20 dB under VO"
 ```
+## 15. Round 2 Reverse-Engineered Explainer Craft (Kurzgesagt & Vox)
+
+Measured patterns from top-performing science and documentary explainers to apply immediately in storyboards and renders:
+
+- **Frame-0 Giant Negation + Living Opening Hold (Kurzgesagt — 67s, 16 shots, 4.20s ASL, 181 wpm, -12.7 LUFS):** Put a bold, readable visual negation or paradox on frame 0 and let internal animated elements sustain the first **5–7.5 seconds** (up to 225 frames) before the first hard cut—preventing early cut fatigue while holding retention.
+- **Dark-Reset Act Dividers:** Between major narrative pivots (e.g., apparent threat → honest caveat), drop to a clean dark-canvas reset shot so viewers shed prior visual clutter before the next chapter.
+- **Non-Pulsing Tonal Bed Under Fast Narration:** When VO runs at **170–185 wpm**, use a quiet continuous tonal bed (`02_` / `04_minimal_emotion`) with **no steady kick pulse**; punctuate only key words and reveals with soft organic SFX (`01_water_bubble_organic.mp3`, `06_clean_confirmation_chime.mp3`).
+- **12fps Stepped Editorial Overlays (Vox):** Render flat callouts, highlighter sweeps, and step-by-step reverse-eat lower thirds at **12fps** (posterized on twos, with text delayed 2–4 frames behind the bar) inside a 24/30fps master timeline so commentary graphics feel tactile and handcrafted rather than sterile.
+- **3D Backward-Track + Peak-on-Cut Blur Bridge (Vox):** Place adjacent scenes as 3D layers, pull the camera backward with EasyEase speed peaking **directly on the cut frame**, and pair it with a tighter 4–8 frame blur spike centered on the edit point (backed by `11_vintage_film_projector_loop.mp3` or `05_air_woosh_soft.mp3`).

@@ -78,136 +78,195 @@ Use real recorded or professionally designed samples — never raw oscillator be
 
 ## 4A. Intelligent Video-to-Sound Decision Matrix
 
-Before touching FFmpeg or choosing a single file, classify the video's **Visual World** and follow this exact mapping. Never cross-pollinate forbidden families.
+Before placing a single audio clip, classify the video's visual world and lock its matching categories from the **14-category, 108-file verified library**—never cross-contaminate genres:
 
-| Visual World | Music Bed Family | Primary Foley Family | Ambience Layer | FORBIDDEN MISMATCHES (Never Use) |
-|---|---|---|---|---|
-| **2D Sumi-Ink / Watercolor / Quiet Anime Storytelling** | `02_zen_acoustic_piano_koto_beds/` | `01_paper_ink_brush_foley/` + `05_air_silk_wind_whooshes/` (soft air/silk) + `06_glass_crystal_ceramic_shimmers/` (delicate crystal chime) + `10_cinematic_impacts_risers_resolves/` (harp resolve) | `09_nature_room_ambience/` (gentle mountain breeze / stream / rain) | Sci-fi synth scores, EDM, heavy sub-bass drops, digital glitches, harsh metallic clicks, cartoon boings |
-| **3D Narrative / Fantasy / Architectural Worldbuilding** | `03_cinematic_orchestral_epic_beds/` | `06_glass_crystal_ceramic_shimmers/` (crystal/metallic resonance) + `05_air_silk_wind_whooshes/` (deep spatial pass-by) + `10_cinematic_impacts_risers_resolves/` (warm orchestral swells & resonant gong/bowl resolve) | `09_nature_room_ambience/` (deep cavernous space/obsidian drone + warm temple stillness) | Cartoon pops/boings, lo-fi beats, generic sci-fi loop reuse, tiny UI clicks |
-| **Apple / Nothing Minimalist Hardware Product Reveal** | `04_modern_editorial_tech_beds/` (sleek percussive minimal) | `07_tactile_ui_hardware_clicks/` (camera shutters, metallic detents) + `06_glass_crystal_ceramic_shimmers/` (pure glass/metal) + `05_air_silk_wind_whooshes/` (clean air swish) | Subtle studio room tone or clean silence between hits | Fantasy orchestration, comic boings, busy folk guitar |
-| **UI / App / SaaS Showcase (Linear Style)** | `04_modern_editorial_tech_beds/` (minimal pulse / clean editorial) | `07_tactile_ui_hardware_clicks/` (clean UI taps, laptop typing, modern switch) + `05_air_silk_wind_whooshes/` (soft swish / fast whip) | None (clean modern mix) | Heavy movie trailer booms, dark horror drones, orchestral swells |
-| **2D Playful / Explainer / Duolingo-Style** | `04_modern_editorial_tech_beds/` (upbeat groove / warm lo-fi) | `08_2d_playful_pop_cartoon_foley/` (cork pops, bubble bloops, marimba dings, comic swishes) + `07_tactile_ui_hardware_clicks/` | None or light airy room tone | Dark cavernous drones, somber solo cello, dramatic trailer risers |
+| Visual Style / Video Type | Primary Music Bed Categories | Required Foley / SFX / Ambience Categories | Strictly Forbidden |
+|---|---|---|---|
+| **2D Sumi-Ink / Watercolor / Quiet Anime** | `02_zen_acoustic_piano_koto_beds` or `13_acoustic_guitar_flute_warm_beds` (flute) | `01_paper_ink_brush_foley`, `05_air_silk_wind_whooshes`, `06_glass_crystal_ceramic_shimmers`, `09_nature_room_ambience` | `03_` heavy trailers, `07_` digital UI clicks, `14_` tech-house synth |
+| **Warm 2D Character / Storybook / Gouache** | `13_acoustic_guitar_flute_warm_beds` | `12_wood_cloth_leather_organic_foley`, `09_nature_room_ambience` (campfire/river), `08_2d_playful_pop_cartoon_foley`, `05_` soft wind/fire whooshes | `03_` dark sci-fi drones, harsh metallic impacts |
+| **3D Studio Hardware / Watch / Industrial Macro** | `03_cinematic_orchestral_epic_beds` or `14_upbeat_motion_synth_groove_beds` (staccato strings / Valley Sunset) | `07_tactile_ui_hardware_clicks` (mechanical switches + `camera_lens_autofocus_servo.mp3`), `06_` glass/metal resonance, `10_` deep drum/editorial impacts | `08_` cartoon boings/pops, `11_` lo-fi vinyl scratch |
+| **SaaS / Linear / Stripe UI Showcase & Launch** | `04_modern_editorial_tech_beds` or `14_upbeat_motion_synth_groove_beds` (synth) | `07_tactile_ui_hardware_clicks` (micro-switches), `06_` (`clean_confirmation_chime.mp3`, `software_interface_chime.mp3`), `10_` (`short_bass_thump.mp3`) | `02_` zen forest beds, `08_` cartoon boings |
+| **Vox / Documentary / Editorial Data Explainer** | `14_` (`upbeat_jazz_editorial.mp3`, `digital_clouds_synth.mp3`) or `13_` (`smooth_like_jazz_flute.mp3`) | `11_vintage_vinyl_projector_analog` (projector/room tone/rewind), `01_` paper turns, `12_` wood knocks, `06_` confirmation chimes | `03_` heavy trailer risers, `08_` slapstick boings |
+| **Kurzgesagt / Science Concept Explainer** | Quiet non-pulsing tonal bed (`02_` / `04_minimal_emotion`) under 170–185 wpm VO | `01_` (`water_bubble_organic.mp3`), `08_` soft pops, `06_` clean chimes, `05_` soft air whooshes | Loud steady kick-drum beds competing with narration |
+| **9:16 Vertical Flagship Product Launch Ad** | `14_upbeat_motion_synth_groove_beds` (`tech_house_vibes_synth.mp3`, `driving_ambition_strings.mp3`) | `07_` camera shutter/servo/switches, `10_` (`short_bass_thump.mp3`, `editorial_trailer_impact.mp3`), `05_` fast whooshes | Slow `02_` meditative beds, `12_` creaky floorboards |
+
+### Dynamic Commitment-Moment Lift Rule (Reverse-Engineered from Linear Diffs 2026)
+- Hold the music bed flat and restrained during guided explanatory beats so viewers absorb the UI/data.
+- On the single hero commitment press (e.g., `Submit review`, hardware power-on, KPI milestone climax), fire a deliberate **+4 to +6 dB loudness lift** (Linear measured **+5.1 dB at 25.0s**) layered with a tight mechanical switch (`07_`) + clean sub-bass thump (`10_short_bass_thump.mp3`).
 
 ## 4B. Mandatory Zero-Repetition Rotation Rule
 
-1. **Track Every Used Asset:** Always log every music bed, ambience, and SFX file used in `/workspace/motion-lab/audio-library/usage_log.json`.
-2. **Zero Consecutive or Batch Reuse:** Never reuse the same music bed across consecutive videos or across deliverables in the same batch. Two shorts delivered together (e.g., a 2D ink short and a 3D narrative short) must have **zero overlapping audio files** (`len(set_a & set_b) == 0`).
-3. **Zero Legacy Recycling & Zero AI/Synth Beeps:** Never pull recycled stems from `/workspace/opensea-mobile-video/assets/audio/src/` and never synthesize sine/square/noise beeps in Python/FFmpeg. Always use real, human-recorded or real-instrument royalty-free files verified with `ffprobe` + `volumedetect`.
-4. **Never Copy-Paste Audio Scripts:** Every new project gets a fresh cue sheet written from its own visual contact sheet and cut timestamps.
+- Always inspect `/workspace/motion-lab/audio-library/usage_log.json` before selecting tracks for any new video.
+- **Never reuse a music bed** from the previous 5 videos, and **never share the same SFX set** across parallel showcase pieces.
+- Log every file used for a finished render into `usage_log.json` with the project slug and date.
 
-## 4C. Verified Local Royalty-Free Audio Library (60 Real Files)
+## 4C. Verified Local Royalty-Free Audio Library (108 Real Files Across 14 Categories)
 
-All files live in `/workspace/motion-lab/audio-library/` with full metadata, SHA256 hashes, durations, and loudness metrics in `/workspace/motion-lab/audio-library/manifest.json`.
+All files live under `/workspace/motion-lab/audio-library/` and are indexed in `manifest.json` (each verified by `ffprobe` codec/duration, `ffmpeg volumedetect` non-silence, and unique SHA256).
 
-### 1. Paper, Ink & Brush Foley (`01_paper_ink_brush_foley/`)
-
-| Local Path | Type | Duration | Sonic Character | Source |
-|---|---|---|---|---|
-| `/workspace/motion-lab/audio-library/01_paper_ink_brush_foley/ink_water_drop_cave.mp3` | sfx | 2.04s | Pure resonant liquid drop blooming into stillness | [Mixkit](https://assets.mixkit.co/active_storage/sfx/3179/3179-preview.mp3) |
-| `/workspace/motion-lab/audio-library/01_paper_ink_brush_foley/page_turn_single.mp3` | sfx | 0.5s | Crisp single page turn on heavy matte stock | [Mixkit](https://assets.mixkit.co/active_storage/sfx/1104/1104-preview.mp3) |
-| `/workspace/motion-lab/audio-library/01_paper_ink_brush_foley/paper_quick_movement.mp3` | sfx | 0.94s | Light crisp paper flutter like origami wings catching air | [Mixkit](https://assets.mixkit.co/active_storage/sfx/2380/2380-preview.mp3) |
-| `/workspace/motion-lab/audio-library/01_paper_ink_brush_foley/paper_slide.mp3` | sfx | 1.12s | Tactile archival paper sliding smoothly across a wooden desk | [Mixkit](https://assets.mixkit.co/active_storage/sfx/1530/1530-preview.mp3) |
-| `/workspace/motion-lab/audio-library/01_paper_ink_brush_foley/writing_pencil_stroke.mp3` | sfx | 1.91s | Organic dry graphite/brush stroke texture across textured paper | [Mixkit](https://assets.mixkit.co/active_storage/sfx/3194/3194-preview.mp3) |
-| `/workspace/motion-lab/audio-library/01_paper_ink_brush_foley/writing_scribble_paper.mp3` | sfx | 1.23s | Expressive calligraphy/sketch stroke movement on paper | [Mixkit](https://assets.mixkit.co/active_storage/sfx/2369/2369-preview.mp3) |
+### 1. Paper, Ink, Brush & Liquid Foley (`01_paper_ink_brush_foley/`)
+| Filename | Type | Dur | Sonic Character | Best For |
+|---|---|---:|---|---|
+| `ink_water_drop_cave.mp3` | sfx | 2.04s | Pure resonant liquid drop blooming into stillness | 2d_sumi_ink, watercolor, zen_nature |
+| `page_turn_single.mp3` | sfx | 0.5s | Crisp single page turn on heavy matte stock | 2d_sumi_ink, editorial_print, documentary |
+| `paper_quick_movement.mp3` | sfx | 0.94s | Light crisp paper flutter like origami wings catching air | 2d_sumi_ink, origami, watercolor |
+| `paper_slide.mp3` | sfx | 1.12s | Tactile archival paper sliding smoothly across a wooden desk | 2d_sumi_ink, watercolor, editorial_print |
+| `writing_pencil_stroke.mp3` | sfx | 1.91s | Organic dry graphite/brush stroke texture across textured paper | 2d_sumi_ink, sketch_animation, explainer_handdrawn |
+| `writing_scribble_paper.mp3` | sfx | 1.23s | Expressive calligraphy/sketch stroke movement on paper | 2d_sumi_ink, sketch_animation, editorial_print |
+| `papers_wind_flutter.mp3` | sfx | 5.25s | Layered flurry of paper sheets lifting in wind for multi-page collage or origami swarm | 2d_sumi_ink, origami, editorial_collage |
+| `water_bubble_organic.mp3` | sfx | 0.47s | Soft organic liquid bubble pop for ink bloom, science explainer, or gentle 2D accent | science_explainer, 2d_character, watercolor |
 
 ### 2. Zen Acoustic, Piano & Meditative Beds (`02_zen_acoustic_piano_koto_beds/`)
-
-| Local Path | Type | Duration | Sonic Character | Source |
-|---|---|---|---|---|
-| `/workspace/motion-lab/audio-library/02_zen_acoustic_piano_koto_beds/forest_mist_whispers.mp3` | music_bed | 150.94s | Meditative zen ambient acoustic soundscape with airy calm | [Mixkit](https://assets.mixkit.co/music/148/148.mp3) |
-| `/workspace/motion-lab/audio-library/02_zen_acoustic_piano_koto_beds/piano_reflections.mp3` | music_bed | 198.9s | Serene solo acoustic piano with warm natural room decay | [Mixkit](https://assets.mixkit.co/music/22/22.mp3) |
-| `/workspace/motion-lab/audio-library/02_zen_acoustic_piano_koto_beds/relaxing_in_nature.mp3` | music_bed | 97.07s | Soft acoustic guitar and warm pastoral harmonic bed | [Mixkit](https://assets.mixkit.co/music/522/522.mp3) |
-| `/workspace/motion-lab/audio-library/02_zen_acoustic_piano_koto_beds/secret_garden.mp3` | music_bed | 153.05s | Delicate acoustic strings and harp with gentle organic phrasing | [Mixkit](https://assets.mixkit.co/music/595/595.mp3) |
-| `/workspace/motion-lab/audio-library/02_zen_acoustic_piano_koto_beds/serene_view.mp3` | music_bed | 113.97s | Warm tranquil acoustic melody with unhurried breathing room | [Mixkit](https://assets.mixkit.co/music/443/443.mp3) |
-| `/workspace/motion-lab/audio-library/02_zen_acoustic_piano_koto_beds/spirit_in_the_woods.mp3` | music_bed | 113.21s | Peaceful contemplative eastern-tinged nature ambient bed | [Mixkit](https://assets.mixkit.co/music/139/139.mp3) |
+| Filename | Type | Dur | Sonic Character | Best For |
+|---|---|---:|---|---|
+| `forest_mist_whispers.mp3` | music_bed | 150.94s | Meditative zen ambient acoustic soundscape with airy calm | 2d_sumi_ink, quiet_anime, zen_nature |
+| `piano_reflections.mp3` | music_bed | 198.9s | Serene solo acoustic piano with warm natural room decay | 2d_sumi_ink, watercolor, quiet_anime |
+| `relaxing_in_nature.mp3` | music_bed | 97.07s | Soft acoustic guitar and warm pastoral harmonic bed | lifestyle_editorial, documentary, watercolor |
+| `secret_garden.mp3` | music_bed | 153.05s | Delicate acoustic strings and harp with gentle organic phrasing | watercolor, 2d_sumi_ink, illustrated_story |
+| `serene_view.mp3` | music_bed | 113.97s | Warm tranquil acoustic melody with unhurried breathing room | 2d_sumi_ink, watercolor, lifestyle_editorial |
+| `spirit_in_the_woods.mp3` | music_bed | 113.21s | Peaceful contemplative eastern-tinged nature ambient bed | 2d_sumi_ink, quiet_anime, folklore_2d |
 
 ### 3. Cinematic Orchestral & Epic Beds (`03_cinematic_orchestral_epic_beds/`)
-
-| Local Path | Type | Duration | Sonic Character | Source |
-|---|---|---|---|---|
-| `/workspace/motion-lab/audio-library/03_cinematic_orchestral_epic_beds/discover_orchestra.mp3` | music_bed | 144.04s | Warm uplifting orchestral strings building from quiet wonder to golden light | [Mixkit](https://assets.mixkit.co/music/587/587.mp3) |
-| `/workspace/motion-lab/audio-library/03_cinematic_orchestral_epic_beds/drawing_the_sky.mp3` | music_bed | 206.58s | Expansive golden cinematic orchestra with soaring strings and noble warmth | [Mixkit](https://assets.mixkit.co/music/606/606.mp3) |
-| `/workspace/motion-lab/audio-library/03_cinematic_orchestral_epic_beds/possible_dreams.mp3` | music_bed | 159.35s | Noble emotional strings with hopeful cinematic swell | [Mixkit](https://assets.mixkit.co/music/599/599.mp3) |
-| `/workspace/motion-lab/audio-library/03_cinematic_orchestral_epic_beds/silent_descent.mp3` | music_bed | 160.42s | Atmospheric dark piano and brooding strings for obsidian-to-light arcs | [Mixkit](https://assets.mixkit.co/music/614/614.mp3) |
-| `/workspace/motion-lab/audio-library/03_cinematic_orchestral_epic_beds/skyline_orchestral.mp3` | music_bed | 205.9s | Lush classical orchestral strings with refined architectural grandeur | [Mixkit](https://assets.mixkit.co/music/601/601.mp3) |
-| `/workspace/motion-lab/audio-library/03_cinematic_orchestral_epic_beds/vastness_cinema.mp3` | music_bed | 229.85s | Deep minimalist atmospheric cinema score with wide spatial resonance | [Mixkit](https://assets.mixkit.co/music/184/184.mp3) |
+| Filename | Type | Dur | Sonic Character | Best For |
+|---|---|---:|---|---|
+| `discover_orchestra.mp3` | music_bed | 144.04s | Warm uplifting orchestral strings building from quiet wonder to golden light | 3d_narrative, architectural_worldbuilding, flagship_launch |
+| `drawing_the_sky.mp3` | music_bed | 206.58s | Expansive golden cinematic orchestra with soaring strings and noble warmth | 3d_narrative, fantasy_worldbuilding, brand_anthem |
+| `possible_dreams.mp3` | music_bed | 159.35s | Noble emotional strings with hopeful cinematic swell | 3d_narrative, brand_story, flagship_launch |
+| `silent_descent.mp3` | music_bed | 160.42s | Atmospheric dark piano and brooding strings for obsidian-to-light arcs | 3d_narrative, dark_luxury_reveal, dramatic_doc |
+| `skyline_orchestral.mp3` | music_bed | 205.9s | Lush classical orchestral strings with refined architectural grandeur | luxury_3d, architectural_worldbuilding, keynote_opener |
+| `vastness_cinema.mp3` | music_bed | 229.85s | Deep minimalist atmospheric cinema score with wide spatial resonance | 3d_narrative, dark_luxury_reveal, space_architectural |
 
 ### 4. Modern Editorial, Tech & Lo-Fi Beds (`04_modern_editorial_tech_beds/`)
+| Filename | Type | Dur | Sonic Character | Best For |
+|---|---|---:|---|---|
+| `cat_walk_groove.mp3` | music_bed | 124.03s | Upbeat crisp percussive groove for playful 2D explainers and social ads | 2d_playful_explainer, social_ad, duolingo_style |
+| `close_up_tech.mp3` | music_bed | 95.14s | Refined modern product-launch rhythmic pulse with clean transients | apple_hardware_reveal, saas_ui_demo, keynote_demo |
+| `deep_urban.mp3` | music_bed | 288.73s | Crisp modern rhythmic editorial groove with clean low-end focus | saas_ui_demo, social_ad, brand_sizzle |
+| `hazy_after_hours.mp3` | music_bed | 127.22s | Clean lo-fi editorial beat with warm Rhodes/keys texture | youtube_explainer, saas_ui_demo, creator_editorial |
+| `minimal_emotion.mp3` | music_bed | 120.08s | Sleek minimalist modern pulse suited for Apple/Linear UI & hardware showcases | saas_ui_demo, apple_hardware_reveal, linear_product_demo |
+| `sleepy_cat_lofi.mp3` | music_bed | 119.16s | Warm chill lo-fi beat for approachable explainers and tutorials | youtube_explainer, 2d_playful_explainer, creator_vlog |
 
-| Local Path | Type | Duration | Sonic Character | Source |
-|---|---|---|---|---|
-| `/workspace/motion-lab/audio-library/04_modern_editorial_tech_beds/cat_walk_groove.mp3` | music_bed | 124.03s | Upbeat crisp percussive groove for playful 2D explainers and social ads | [Mixkit](https://assets.mixkit.co/music/371/371.mp3) |
-| `/workspace/motion-lab/audio-library/04_modern_editorial_tech_beds/close_up_tech.mp3` | music_bed | 95.14s | Refined modern product-launch rhythmic pulse with clean transients | [Mixkit](https://assets.mixkit.co/music/1167/1167.mp3) |
-| `/workspace/motion-lab/audio-library/04_modern_editorial_tech_beds/deep_urban.mp3` | music_bed | 288.73s | Crisp modern rhythmic editorial groove with clean low-end focus | [Mixkit](https://assets.mixkit.co/music/623/623.mp3) |
-| `/workspace/motion-lab/audio-library/04_modern_editorial_tech_beds/hazy_after_hours.mp3` | music_bed | 127.22s | Clean lo-fi editorial beat with warm Rhodes/keys texture | [Mixkit](https://assets.mixkit.co/music/132/132.mp3) |
-| `/workspace/motion-lab/audio-library/04_modern_editorial_tech_beds/minimal_emotion.mp3` | music_bed | 120.08s | Sleek minimalist modern pulse suited for Apple/Linear UI & hardware showcases | [Mixkit](https://assets.mixkit.co/music/160/160.mp3) |
-| `/workspace/motion-lab/audio-library/04_modern_editorial_tech_beds/sleepy_cat_lofi.mp3` | music_bed | 119.16s | Warm chill lo-fi beat for approachable explainers and tutorials | [Mixkit](https://assets.mixkit.co/music/135/135.mp3) |
+### 5. Air, Silk, Wind & Thermal Whooshes (`05_air_silk_wind_whooshes/`)
+| Filename | Type | Dur | Sonic Character | Best For |
+|---|---|---:|---|---|
+| `air_woosh_soft.mp3` | sfx | 2.35s | Soft natural air swish with smooth high-frequency taper | 2d_sumi_ink, saas_ui_demo, editorial_transition |
+| `cinematic_tunnel_reverb_woosh.mp3` | sfx | 6.79s | Deep resonant spatial sweep for dark-to-light 3D reveals | 3d_narrative, dark_luxury_reveal, architectural_3d |
+| `cinematic_wind_swoosh.mp3` | sfx | 1.49s | Deep atmospheric wind pass-by for large-scale 3D camera moves | 3d_narrative, architectural_worldbuilding, flagship_launch |
+| `fast_whoosh_transition.mp3` | sfx | 1.8s | Crisp fast editorial whip-pan whoosh for snappy cuts | social_ad, saas_ui_demo, youtube_explainer |
+| `short_wind_swoosh.mp3` | sfx | 1.44s | Delicate silk/ink ribbon breeze sweep for graceful 2D transitions | 2d_sumi_ink, watercolor, origami |
+| `transition_windy_swoosh.mp3` | sfx | 3.24s | Organic wind gust sweep carrying motion across overlapping scene cuts | 2d_sumi_ink, nature_doc, 3d_narrative |
+| `fire_swoosh_burst.mp3` | sfx | 3.68s | Rich organic thermal swoosh for glowing light-bloom transitions | 3d_storytelling, 2d_character, clean_energy |
+| `short_fire_whoosh.mp3` | sfx | 3.21s | Crisp warm flame-air whoosh for lantern ignition, solar energy burst, or bold wipe | clean_energy, lantern_story, 2d_character |
 
-### 5. Air, Silk & Wind Whooshes (`05_air_silk_wind_whooshes/`)
+### 6. Glass, Crystal, Ceramic & Confirmation Chimes (`06_glass_crystal_ceramic_shimmers/`)
+| Filename | Type | Dur | Sonic Character | Best For |
+|---|---|---:|---|---|
+| `ceramic_bowl_placed.mp3` | sfx | 1.15s | Grounded tactile ceramic/stone contact sound | 2d_sumi_ink, architectural_3d, luxury_craft |
+| `crystal_chime.mp3` | sfx | 2.04s | Delicate pure crystal shimmer for light glints on glasses or gold | 2d_sumi_ink, quiet_anime, luxury_3d |
+| `glass_hitting_metal.mp3` | sfx | 0.6s | Crisp metallic-glass micro-clink for floating obsidian/metallic shards | 3d_narrative, apple_hardware_reveal, dark_luxury_reveal |
+| `relaxing_bell_chime.mp3` | sfx | 1.72s | Warm serene harmonic bell chime with gentle decay | 2d_sumi_ink, zen_nature, 3d_narrative |
+| `wind_chimes_delicate.mp3` | sfx | 2.48s | Airy shimmering wind chimes for golden light and serene studio reveals | 3d_narrative, zen_nature, watercolor |
+| `wine_glass_clink.mp3` | sfx | 1.23s | Pure resonant glass harmonic clink for crystal/optics highlights | apple_hardware_reveal, luxury_3d, 3d_narrative |
+| `clean_confirmation_chime.mp3` | sfx | 2.01s | Pure musical two-note confirmation tone for KPI milestone or UI task completion | ui_showcase, data_infographic, saas_launch |
+| `positive_chime_resolve.mp3` | sfx | 2.85s | Bright harmonic positive chime for clean logo lockup or feature unlock | consumer_app, saas_launch, explainer |
+| `soft_bell_notification.mp3` | sfx | 3.4s | Warm resonant bell ping for subtle callout badge or message reveal | ui_showcase, explainer, consumer_app |
+| `software_interface_chime.mp3` | sfx | 2.38s | Modern crystalline OS boot harmonic for app launch and dashboard power-up | saas_launch, ui_showcase, ai_product |
 
-| Local Path | Type | Duration | Sonic Character | Source |
-|---|---|---|---|---|
-| `/workspace/motion-lab/audio-library/05_air_silk_wind_whooshes/air_woosh_soft.mp3` | sfx | 2.35s | Soft natural air swish with smooth high-frequency taper | [Mixkit](https://assets.mixkit.co/active_storage/sfx/1489/1489-preview.mp3) |
-| `/workspace/motion-lab/audio-library/05_air_silk_wind_whooshes/cinematic_tunnel_reverb_woosh.mp3` | sfx | 6.79s | Deep resonant spatial sweep for dark-to-light 3D reveals | [Mixkit](https://assets.mixkit.co/active_storage/sfx/1486/1486-preview.mp3) |
-| `/workspace/motion-lab/audio-library/05_air_silk_wind_whooshes/cinematic_wind_swoosh.mp3` | sfx | 1.49s | Deep atmospheric wind pass-by for large-scale 3D camera moves | [Mixkit](https://assets.mixkit.co/active_storage/sfx/1471/1471-preview.mp3) |
-| `/workspace/motion-lab/audio-library/05_air_silk_wind_whooshes/fast_whoosh_transition.mp3` | sfx | 1.8s | Crisp fast editorial whip-pan whoosh for snappy cuts | [Mixkit](https://assets.mixkit.co/active_storage/sfx/1490/1490-preview.mp3) |
-| `/workspace/motion-lab/audio-library/05_air_silk_wind_whooshes/short_wind_swoosh.mp3` | sfx | 1.44s | Delicate silk/ink ribbon breeze sweep for graceful 2D transitions | [Mixkit](https://assets.mixkit.co/active_storage/sfx/1461/1461-preview.mp3) |
-| `/workspace/motion-lab/audio-library/05_air_silk_wind_whooshes/transition_windy_swoosh.mp3` | sfx | 3.24s | Organic wind gust sweep carrying motion across overlapping scene cuts | [Mixkit](https://assets.mixkit.co/active_storage/sfx/1474/1474-preview.mp3) |
-
-### 6. Glass, Crystal & Ceramic Shimmers (`06_glass_crystal_ceramic_shimmers/`)
-
-| Local Path | Type | Duration | Sonic Character | Source |
-|---|---|---|---|---|
-| `/workspace/motion-lab/audio-library/06_glass_crystal_ceramic_shimmers/ceramic_bowl_placed.mp3` | sfx | 1.15s | Grounded tactile ceramic/stone contact sound | [Mixkit](https://assets.mixkit.co/active_storage/sfx/1799/1799-preview.mp3) |
-| `/workspace/motion-lab/audio-library/06_glass_crystal_ceramic_shimmers/crystal_chime.mp3` | sfx | 2.04s | Delicate pure crystal shimmer for light glints on glasses or gold | [Mixkit](https://assets.mixkit.co/active_storage/sfx/3108/3108-preview.mp3) |
-| `/workspace/motion-lab/audio-library/06_glass_crystal_ceramic_shimmers/glass_hitting_metal.mp3` | sfx | 0.6s | Crisp metallic-glass micro-clink for floating obsidian/metallic shards | [Mixkit](https://assets.mixkit.co/active_storage/sfx/2183/2183-preview.mp3) |
-| `/workspace/motion-lab/audio-library/06_glass_crystal_ceramic_shimmers/relaxing_bell_chime.mp3` | sfx | 1.72s | Warm serene harmonic bell chime with gentle decay | [Mixkit](https://assets.mixkit.co/active_storage/sfx/3109/3109-preview.mp3) |
-| `/workspace/motion-lab/audio-library/06_glass_crystal_ceramic_shimmers/wind_chimes_delicate.mp3` | sfx | 2.48s | Airy shimmering wind chimes for golden light and serene studio reveals | [Mixkit](https://assets.mixkit.co/active_storage/sfx/2014/2014-preview.mp3) |
-| `/workspace/motion-lab/audio-library/06_glass_crystal_ceramic_shimmers/wine_glass_clink.mp3` | sfx | 1.23s | Pure resonant glass harmonic clink for crystal/optics highlights | [Mixkit](https://assets.mixkit.co/active_storage/sfx/2936/2936-preview.mp3) |
-
-### 7. Tactile UI & Hardware Clicks (`07_tactile_ui_hardware_clicks/`)
-
-| Local Path | Type | Duration | Sonic Character | Source |
-|---|---|---|---|---|
-| `/workspace/motion-lab/audio-library/07_tactile_ui_hardware_clicks/camera_shutter_click.mp3` | sfx | 0.39s | Precision mechanical camera shutter snap for hardware & frame locks | [Mixkit](https://assets.mixkit.co/active_storage/sfx/1133/1133-preview.mp3) |
-| `/workspace/motion-lab/audio-library/07_tactile_ui_hardware_clicks/cool_interface_click.mp3` | sfx | 0.24s | Subtle damped interface click tone for modern web apps | [Mixkit](https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3) |
-| `/workspace/motion-lab/audio-library/07_tactile_ui_hardware_clicks/laptop_keyboard_typing.mp3` | sfx | 19.67s | Authentic laptop keystrokes for live coding & prompt-bar UI demos | [Mixkit](https://assets.mixkit.co/active_storage/sfx/2531/2531-preview.mp3) |
-| `/workspace/motion-lab/audio-library/07_tactile_ui_hardware_clicks/modern_tech_select.mp3` | sfx | 0.55s | Sleek modern hardware/UI switch confirmation | [Mixkit](https://assets.mixkit.co/active_storage/sfx/3124/3124-preview.mp3) |
-| `/workspace/motion-lab/audio-library/07_tactile_ui_hardware_clicks/select_click_clean.mp3` | sfx | 1.15s | Clean minimalist tactile UI tap for buttons and cursor selections | [Mixkit](https://assets.mixkit.co/active_storage/sfx/1109/1109-preview.mp3) |
-| `/workspace/motion-lab/audio-library/07_tactile_ui_hardware_clicks/vintage_camera_shutter.mp3` | sfx | 1.2s | Rich tactile mechanical shutter with metallic spring detent | [Mixkit](https://assets.mixkit.co/active_storage/sfx/1438/1438-preview.mp3) |
+### 7. Tactile UI, Mechanical Switches & Camera Servo Clicks (`07_tactile_ui_hardware_clicks/`)
+| Filename | Type | Dur | Sonic Character | Best For |
+|---|---|---:|---|---|
+| `camera_shutter_click.mp3` | sfx | 0.39s | Precision mechanical camera shutter snap for hardware & frame locks | apple_hardware_reveal, editorial_print, saas_ui_demo |
+| `cool_interface_click.mp3` | sfx | 0.24s | Subtle damped interface click tone for modern web apps | saas_ui_demo, social_ad, youtube_explainer |
+| `laptop_keyboard_typing.mp3` | sfx | 19.67s | Authentic laptop keystrokes for live coding & prompt-bar UI demos | saas_ui_demo, youtube_explainer, linear_product_demo |
+| `modern_tech_select.mp3` | sfx | 0.55s | Sleek modern hardware/UI switch confirmation | saas_ui_demo, apple_hardware_reveal, linear_product_demo |
+| `select_click_clean.mp3` | sfx | 1.15s | Clean minimalist tactile UI tap for buttons and cursor selections | saas_ui_demo, linear_product_demo, youtube_explainer |
+| `vintage_camera_shutter.mp3` | sfx | 1.2s | Rich tactile mechanical shutter with metallic spring detent | apple_hardware_reveal, documentary, editorial_print |
+| `camera_lens_autofocus_servo.mp3` | sfx | 9.64s | Subtle precision optical lens servo whir for macro rack-focus and 3D camera lock-in | 3d_hardware, macro_focus, product_launch |
+| `camera_shutter_hard_click.mp3` | sfx | 0.68s | Authoritative SLR mechanical mirror snap for freeze-frame proof or hero still lock | editorial_cut, product_launch, receipts_montage |
+| `classic_camera_click.mp3` | sfx | 1.04s | Clean rangefinder shutter click for crisp photo-frame beat accents | editorial_motion, ui_showcase, portfolio_reel |
+| `mechanical_light_switch_tap.mp3` | sfx | 1.15s | Crisp tactile mechanical toggle switch snap for dark/light mode or hardware power-on | hardware_reveal, ui_toggle, 3d_product |
+| `quick_switch_click.mp3` | sfx | 1.07s | Tight precision micro-switch detent click for rotary dial, bezel, or UI tab snap | 3d_hardware, watch_macro, ui_showcase |
+| `tape_deck_switch.mp3` | sfx | 2.04s | Chunky analog hardware button latch with satisfying mechanical weight | hardware_reveal, retro_editorial, tactile_ui |
 
 ### 8. 2D Playful Pop & Explainer Foley (`08_2d_playful_pop_cartoon_foley/`)
+| Filename | Type | Dur | Sonic Character | Best For |
+|---|---|---:|---|---|
+| `boing_hit_playful.mp3` | sfx | 1.28s | Elastic cartoon bounce for exaggerated squash-and-stretch 2D gags | 2d_playful_explainer, duolingo_style, cartoon_comedy |
+| `bubble_pop_alert.mp3` | sfx | 0.42s | Crisp playful bubble bloop for chat/notification explainers | 2d_playful_explainer, duolingo_style, saas_ui_demo |
+| `explainer_pop_whoosh.mp3` | sfx | 0.21s | Snappy light comic swish + pop for 2D motion graphics | 2d_playful_explainer, youtube_explainer, social_ad |
+| `long_cork_pop.mp3` | sfx | 0.52s | Playful organic pop for 2D badge/icon/character entrances | 2d_playful_explainer, duolingo_style, social_ad |
+| `magic_marimba_ding.mp3` | sfx | 3.37s | Bright real wooden marimba flourish for rewarding explainer beats | 2d_playful_explainer, duolingo_style, youtube_explainer |
+| `soap_bubble_bloop.mp3` | sfx | 1.18s | Soft organic bubble bloop for playful 2D shape morphs | 2d_playful_explainer, duolingo_style, kids_animation |
 
-| Local Path | Type | Duration | Sonic Character | Source |
-|---|---|---|---|---|
-| `/workspace/motion-lab/audio-library/08_2d_playful_pop_cartoon_foley/boing_hit_playful.mp3` | sfx | 1.28s | Elastic cartoon bounce for exaggerated squash-and-stretch 2D gags | [Mixkit](https://assets.mixkit.co/active_storage/sfx/2894/2894-preview.mp3) |
-| `/workspace/motion-lab/audio-library/08_2d_playful_pop_cartoon_foley/bubble_pop_alert.mp3` | sfx | 0.42s | Crisp playful bubble bloop for chat/notification explainers | [Mixkit](https://assets.mixkit.co/active_storage/sfx/2357/2357-preview.mp3) |
-| `/workspace/motion-lab/audio-library/08_2d_playful_pop_cartoon_foley/explainer_pop_whoosh.mp3` | sfx | 0.21s | Snappy light comic swish + pop for 2D motion graphics | [Mixkit](https://assets.mixkit.co/active_storage/sfx/3005/3005-preview.mp3) |
-| `/workspace/motion-lab/audio-library/08_2d_playful_pop_cartoon_foley/long_cork_pop.mp3` | sfx | 0.52s | Playful organic pop for 2D badge/icon/character entrances | [Mixkit](https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3) |
-| `/workspace/motion-lab/audio-library/08_2d_playful_pop_cartoon_foley/magic_marimba_ding.mp3` | sfx | 3.37s | Bright real wooden marimba flourish for rewarding explainer beats | [Mixkit](https://assets.mixkit.co/active_storage/sfx/2820/2820-preview.mp3) |
-| `/workspace/motion-lab/audio-library/08_2d_playful_pop_cartoon_foley/soap_bubble_bloop.mp3` | sfx | 1.18s | Soft organic bubble bloop for playful 2D shape morphs | [Mixkit](https://assets.mixkit.co/active_storage/sfx/2925/2925-preview.mp3) |
+### 9. Nature, Fire, Water & Room Ambience (`09_nature_room_ambience/`)
+| Filename | Type | Dur | Sonic Character | Best For |
+|---|---|---:|---|---|
+| `breeze_through_trees.mp3` | ambience | 14.37s | Soft organic outdoor breeze rustling leaves for peaceful stillness | 2d_sumi_ink, zen_nature, lifestyle_editorial |
+| `deep_space_soundscape.mp3` | ambience | 66.09s | Deep cavernous obsidian room/space atmosphere for dark 3D worldbuilding | 3d_narrative, dark_luxury_reveal, architectural_3d |
+| `light_rain_loop.mp3` | ambience | 15.05s | Quiet steady light rainfall for contemplative mood beds | quiet_anime, lofi_explainer, watercolor |
+| `morning_birds_air.mp3` | ambience | 209.76s | Gentle dawn stillness with distant birds for warm studio/temple scenes | zen_nature, lifestyle_editorial, watercolor |
+| `mountain_wind_top.mp3` | ambience | 31.84s | Gentle high-altitude mountain air for serene ink & landscape worlds | 2d_sumi_ink, watercolor, quiet_anime |
+| `water_flowing_ambience.mp3` | ambience | 51.04s | Calm continuous stream trickle for zen garden and nature storytelling | 2d_sumi_ink, zen_nature, watercolor |
+| `campfire_burning_bed.mp3` | ambience | 14.11s | Rich steady woodfire ember ambience with subtle organic pops | 2d_storytelling, documentary, warm_editorial |
+| `campfire_crackles_warm.mp3` | ambience | 24.08s | Cozy intimate hearth fire crackle for lantern, evening, or warm storybook scenes | 2d_character, lantern_story, cozy_brand |
+| `campfire_night_wind.mp3` | ambience | 30.8s | Atmospheric outdoor night breeze over distant embers for nocturnal storytelling | 2d_storytelling, quiet_anime, cinematic_intro |
+| `river_birds_morning.mp3` | ambience | 90.17s | Gentle babbling river stream with bright morning birdsong | 2d_character, nature_explainer, wellness_brand |
+| `sea_waves_birds_loop.mp3` | ambience | 38.09s | Expansive coastal ocean surf and distant seabirds for climate, travel, or zen opens | clean_energy, nature_explainer, travel_brand |
 
-### 9. Nature & Room Ambience (`09_nature_room_ambience/`)
+### 10. Cinematic & Editorial Impacts, Risers & Resolves (`10_cinematic_impacts_risers_resolves/`)
+| Filename | Type | Dur | Sonic Character | Best For |
+|---|---|---:|---|---|
+| `cinematic_trailer_riser.mp3` | sfx | 2.61s | Building cinematic tension riser leading into a major visual reveal | 3d_narrative, flagship_launch, dark_luxury_reveal |
+| `cinematic_whoosh_deep_impact.mp3` | sfx | 4.1s | Deep sub-bass boom impact with controlled air sweep | 3d_narrative, flagship_launch, hardware_reveal |
+| `epic_orchestra_transition.mp3` | sfx | 7.16s | Warm sweeping orchestral swell for golden-light 3D act transitions | 3d_narrative, flagship_launch, architectural_worldbuilding |
+| `long_clock_gong_resolve.mp3` | sfx | 9.69s | Deep dignified resonant gong tail for dark obsidian finale lockups | 3d_narrative, architectural_3d, dark_luxury_reveal |
+| `metal_bowl_resonant_hit.mp3` | sfx | 1.07s | Organic singing-bowl / resonant metal strike for contemplative punctuation | 2d_sumi_ink, 3d_narrative, zen_nature |
+| `relaxing_harp_sweep_resolve.mp3` | sfx | 6.37s | Delicate warm acoustic harp harmonic sweep for serene 2D/ink resolves | 2d_sumi_ink, watercolor, quiet_anime |
+| `drum_deep_impact.mp3` | sfx | 5.54s | Resonant taiko/orchestral drum hit for act transitions and flagship reveals | 3d_hardware, brand_anthem, keynote_launch |
+| `editorial_trailer_impact.mp3` | sfx | 6.03s | Tight punchy cinematic hit with controlled low-end decay for hero title lock-in | product_launch, 3d_hardware, kinetic_typography |
+| `heartbeat_swoosh_transition.mp3` | sfx | 8.15s | Dramatic pulse-and-swoosh bridge for tension release into a hero product shot | product_launch, keynote_launch, 3d_storytelling |
+| `mystery_heartbeat_pulse.mp3` | sfx | 67.32s | Controlled low-end rhythmic heartbeat swell for dramatic pause before reveal | documentary, explainer_hook, 3d_storytelling |
+| `short_bass_thump.mp3` | sfx | 1.15s | Clean sub-bass editorial thump that anchors stat cards and bold word slams without mud | kinetic_typography, data_infographic, vertical_social_ad |
 
-| Local Path | Type | Duration | Sonic Character | Source |
-|---|---|---|---|---|
-| `/workspace/motion-lab/audio-library/09_nature_room_ambience/breeze_through_trees.mp3` | ambience | 14.37s | Soft organic outdoor breeze rustling leaves for peaceful stillness | [Mixkit](https://assets.mixkit.co/active_storage/sfx/2427/2427-preview.mp3) |
-| `/workspace/motion-lab/audio-library/09_nature_room_ambience/deep_space_soundscape.mp3` | ambience | 66.09s | Deep cavernous obsidian room/space atmosphere for dark 3D worldbuilding | [Mixkit](https://assets.mixkit.co/active_storage/sfx/653/653-preview.mp3) |
-| `/workspace/motion-lab/audio-library/09_nature_room_ambience/light_rain_loop.mp3` | ambience | 15.05s | Quiet steady light rainfall for contemplative mood beds | [Mixkit](https://assets.mixkit.co/active_storage/sfx/2393/2393-preview.mp3) |
-| `/workspace/motion-lab/audio-library/09_nature_room_ambience/morning_birds_air.mp3` | ambience | 209.76s | Gentle dawn stillness with distant birds for warm studio/temple scenes | [Mixkit](https://assets.mixkit.co/active_storage/sfx/2472/2472-preview.mp3) |
-| `/workspace/motion-lab/audio-library/09_nature_room_ambience/mountain_wind_top.mp3` | ambience | 31.84s | Gentle high-altitude mountain air for serene ink & landscape worlds | [Mixkit](https://assets.mixkit.co/active_storage/sfx/1267/1267-preview.mp3) |
-| `/workspace/motion-lab/audio-library/09_nature_room_ambience/water_flowing_ambience.mp3` | ambience | 51.04s | Calm continuous stream trickle for zen garden and nature storytelling | [Mixkit](https://assets.mixkit.co/active_storage/sfx/3126/3126-preview.mp3) |
+### 11. Vintage Vinyl, Film Projector & Analog Tape (`11_vintage_vinyl_projector_analog/`)
+| Filename | Type | Dur | Sonic Character | Best For |
+|---|---|---:|---|---|
+| `antique_movie_projector_spin.mp3` | sfx | 21.76s | Warm mechanical 16mm/35mm film projector reel spinning with tactile shutter flutter | retro_editorial, documentary, analog_collage |
+| `cinematic_room_tone_analog.mp3` | ambience | 12.41s | Subtle warm studio film-room air tone that glues cuts without digital sterility | documentary, editorial_print, 3d_studio |
+| `reel_to_reel_rewind.mp3` | sfx | 3.87s | Fast analog magnetic tape rewind whir for timeline scrub or flashback cut | timeline_scrub, flashback_cut, retro_editorial |
+| `vintage_film_projector_loop.mp3` | sfx | 25.03s | Steady vintage cinema projector hum and sprocket click cadence | retro_editorial, documentary, vox_explainer |
+| `vinyl_needle_drop.mp3` | sfx | 0.37s | Authentic turntable stylus dropping onto vinyl groove with warm crackle onset | lofi_editorial, retro_intro, lifestyle_brand |
+| `vinyl_small_scratch_flick.mp3` | sfx | 1.23s | Short tactile vinyl record flick for rhythmic beat-switch or visual gag | pattern_interrupt, lofi_editorial, social_ad |
 
-### 10. Cinematic Impacts, Risers & Resolves (`10_cinematic_impacts_risers_resolves/`)
+### 12. Wood, Cloth & Organic Tactile Foley (`12_wood_cloth_leather_organic_foley/`)
+| Filename | Type | Dur | Sonic Character | Best For |
+|---|---|---:|---|---|
+| `cloth_fabric_slide.mp3` | sfx | 1.78s | Soft woven fabric sliding briskly for organic curtain wipe or cloak motion | 2d_character, fashion_brand, tactile_wipe |
+| `water_clean_splash.mp3` | sfx | 1.52s | Natural crisp water splash for liquid reveal or organic impact transition | nature_explainer, fluid_metaphor, lifestyle_brand |
+| `water_pour_glass.mp3` | sfx | 8.05s | Crisp liquid pouring into clear glass for lifestyle, beverage, or fluid-metaphor shots | lifestyle_editorial, fluid_metaphor, 2d_sumi_ink |
+| `wood_floorboard_creak.mp3` | sfx | 1.07s | Intimate aged wood creak adding lived-in atmosphere to quiet illustrated interiors | 2d_storytelling, quiet_anime, folklore_2d |
+| `wood_hard_knock.mp3` | sfx | 0.44s | Solid resonant hardwood knock for tactile card landing or physical object stop | tactile_2d, stop_motion, editorial_data |
+| `wood_planks_settle.mp3` | sfx | 1.75s | Dry wooden blocks settling together like modular physical tiles snapping in | modular_grid, stop_motion, craft_brand |
 
-| Local Path | Type | Duration | Sonic Character | Source |
-|---|---|---|---|---|
-| `/workspace/motion-lab/audio-library/10_cinematic_impacts_risers_resolves/cinematic_trailer_riser.mp3` | sfx | 2.61s | Building cinematic tension riser leading into a major visual reveal | [Mixkit](https://assets.mixkit.co/active_storage/sfx/790/790-preview.mp3) |
-| `/workspace/motion-lab/audio-library/10_cinematic_impacts_risers_resolves/cinematic_whoosh_deep_impact.mp3` | sfx | 4.1s | Deep sub-bass boom impact with controlled air sweep | [Mixkit](https://assets.mixkit.co/active_storage/sfx/1143/1143-preview.mp3) |
-| `/workspace/motion-lab/audio-library/10_cinematic_impacts_risers_resolves/epic_orchestra_transition.mp3` | sfx | 7.16s | Warm sweeping orchestral swell for golden-light 3D act transitions | [Mixkit](https://assets.mixkit.co/active_storage/sfx/2290/2290-preview.mp3) |
-| `/workspace/motion-lab/audio-library/10_cinematic_impacts_risers_resolves/long_clock_gong_resolve.mp3` | sfx | 9.69s | Deep dignified resonant gong tail for dark obsidian finale lockups | [Mixkit](https://assets.mixkit.co/active_storage/sfx/1067/1067-preview.mp3) |
-| `/workspace/motion-lab/audio-library/10_cinematic_impacts_risers_resolves/metal_bowl_resonant_hit.mp3` | sfx | 1.07s | Organic singing-bowl / resonant metal strike for contemplative punctuation | [Mixkit](https://assets.mixkit.co/active_storage/sfx/1842/1842-preview.mp3) |
-| `/workspace/motion-lab/audio-library/10_cinematic_impacts_risers_resolves/relaxing_harp_sweep_resolve.mp3` | sfx | 6.37s | Delicate warm acoustic harp harmonic sweep for serene 2D/ink resolves | [Mixkit](https://assets.mixkit.co/active_storage/sfx/2628/2628-preview.mp3) |
+### 13. Acoustic Guitar & Flute Warm Storytelling Beds (`13_acoustic_guitar_flute_warm_beds/`)
+| Filename | Type | Dur | Sonic Character | Best For |
+|---|---|---:|---|---|
+| `beautiful_dream_guitar.mp3` | music_bed | 97.02s | Warm fingerpicked acoustic guitar bed with sunlit, human storytelling feel | 2d_character, warm_explainer, lifestyle_brand |
+| `just_keep_walking_acoustic.mp3` | music_bed | 124.71s | Forward-moving acoustic guitar groove ideal for upbeat explainers and creator intros | youtube_explainer, 2d_motion, lifestyle_product |
+| `relaxation_flute_air.mp3` | music_bed | 117.73s | Airy contemplative flute and soft pad texture for calm atmospheric narratives | 2d_sumi_ink, zen_nature, quiet_anime |
+| `smile_warm_acoustic.mp3` | music_bed | 96.63s | Bright friendly acoustic guitar melody with clean rhythmic clarity | playful_2d, consumer_app, explainer |
+| `smooth_like_jazz_flute.mp3` | music_bed | 158.3s | Sophisticated warm jazz-flute groove for editorial typography and design reels | editorial_motion, kinetic_typography, design_studio |
+| `tears_of_joy_guitar.mp3` | music_bed | 140.17s | Emotional acoustic guitar and soft strings building gentle heartfelt momentum | brand_story, 2d_storytelling, documentary |
+
+### 14. Upbeat Motion-Graphics Synth, Editorial Jazz & Staccato Strings (`14_upbeat_motion_synth_groove_beds/`)
+| Filename | Type | Dur | Sonic Character | Best For |
+|---|---|---:|---|---|
+| `digital_clouds_synth.mp3` | music_bed | 101.02s | Clean buoyant modern synth-pop pulse for SaaS explainers and animated data charts | data_infographic, saas_explainer, ui_showcase |
+| `dreaming_big_strings.mp3` | music_bed | 110.42s | Uplifting modern strings and warm percussion for visionary tech and climate stories | brand_anthem, data_infographic, keynote_launch |
+| `driving_ambition_strings.mp3` | music_bed | 102.19s | Propulsive staccato orchestral strings driving high-stakes keynote and launch momentum | keynote_launch, flagship_3d, brand_anthem |
+| `tech_house_vibes_synth.mp3` | music_bed | 102.37s | Crisp kinetic modern electronic pulse built for 9:16 product launches and fast UI cuts | product_launch, vertical_social_ad, 3d_hardware |
+| `upbeat_jazz_editorial.mp3` | music_bed | 110.24s | Snappy modern editorial jazz-hop bounce for Vox-style explainers and kinetic headlines | vox_explainer, kinetic_typography, editorial_data |
+| `valley_sunset_synth.mp3` | music_bed | 133.78s | Warm analog-synth horizon groove with polished modern Apple/Linear sheen | saas_launch, ui_showcase, data_infographic |
 
 ## 5. Programmatic Mixing & Two-Pass Loudness Mastering (FFmpeg)
 

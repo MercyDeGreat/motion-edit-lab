@@ -210,3 +210,13 @@ data_story_brief:
     min_label_px_1080p: 28
   easing: "easeOutQuart for counters & bars; easeOutCubic for line stroke-dashoffset"
 ```
+## 15. Round 2 Reverse-Engineered Physical UI & Editorial Data Craft (Stripe × Linear × Vox)
+
+- **Physical Non-Bouncy Duration Tiers (Stripe / Linear / Vercel / Apple):** Lock animated data components to restrained physical timing—never cartoony bounce springs on serious metrics:
+  - Micro hover / legend highlight: **120–200ms**
+  - Filter / chart state toggle: **180–260ms**
+  - Callout tooltip / badge pop: **220–320ms** (`scale 0.98 → 1.0`, `opacity 0 → 1`)
+  - Chart section entrance: **400–800ms** (`Y: 12–24px → 0`, ease-out gentle settle; faster ease-in exits)
+  - Hero KPI reveal sequence: **800–1600ms** with internal stagger reading order (primary series first, secondary annotations 60–120ms behind).
+- **12fps Editorial Annotation Contrast (Vox):** Keep hero bars/lines smooth at 30/60fps while optionally posterizing hand-drawn callout arrows, highlighter boxes, and source-note lower thirds to **12fps** so editorial takeaways pop against crisp data geometry.
+- **Audio-Synced KPI Milestones:** Pair every hero number lock-in with a clean non-synthesized confirmation cue from the verified 108-file library (`06_clean_confirmation_chime.mp3`, `10_short_bass_thump.mp3`, or `12_wood_hard_knock.mp3`), backed by an upbeat non-cluttered synth/editorial bed (`14_digital_clouds_synth.mp3` or `14_upbeat_jazz_editorial.mp3`).
