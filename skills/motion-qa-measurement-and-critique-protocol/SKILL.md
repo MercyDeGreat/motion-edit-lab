@@ -1,6 +1,6 @@
 ---
 name: Motion QA, Measurement, and Critique Protocol
-description: Use before delivering any motion graphic, launch video, or explainer to run visual contact-sheet audits, hold-time and safe-zone checks, EBU R128 loudness and beat-sync measurements, and a 100-point motion critique scorecard.
+description: Pre-delivery visual and technical QA combining contact-sheet audits, per-frame bounding-box edge-margin sweeps, frozen-frame and SSIM flicker detection, WCAG 2.2 AA pixel contrast checks, and -14 LUFS verification.
 ---
 
 # Motion QA, Measurement, and Critique Protocol
@@ -116,7 +116,7 @@ for t in CUTS_SEC:
 
 ## 5. Real-Asset Authenticity Audit
 
-- **Zero placeholders:** Verify every screenshot, avatar, product metric, logo lockup, and store badge is a real supplied asset — never Lorem Ipsum, generic stock avatars, or guessed UI mockups.
+- **Zero placeholders:** Verify every screenshot, avatar, product metric, logo lockup, and store badge is a real supplied asset: never Lorem Ipsum, generic stock avatars, or guessed UI mockups.
 - **Script fidelity:** Line-by-line diff of on-screen copy against the approved script. Every word, number, currency figure, and brand capitalization must match verbatim.
 - **Zero AI artifacts:** Inspect all hybrid AI plates at 100% zoom for warped edges, melted text, or temporal flicker.
 
@@ -134,7 +134,7 @@ Score strictly (5 = student/rough, 6 = template, 7 = solid pro, 8 = agency grade
 | 6 | **Finish, Lighting & Texture** | 10 | ≥ 7 | Cohesive palette, rim light/depth, zero 8-bit banding, integrated screenshots |
 | 7 | **Sound Design & Musicality** | 10 | ≥ 7 | Tactile real SFX, sparse-to-drop contrast, zero beep spam, clean end-card hold |
 | 8 | **Audio-Visual Sync** | 10 | ≥ 8 | Payoffs within ±40 ms of kicks; travel cuts led by whooshes; verified by measurement |
-| 9 | **Asset Authenticity** | 10 | **10** | 100% real supplied screenshots, avatars, logos, and copy — zero placeholders |
+| 9 | **Asset Authenticity** | 10 | **10** | 100% real supplied screenshots, avatars, logos, and copy: zero placeholders |
 | 10 | **Technical & Loudness Spec** | 10 | **9** | Exact res/fps, `yuv420p`, `+faststart`, −14 LUFS (±0.5), ≤ −1.0 dBTP |
 
 **Ship Gates:**
@@ -186,6 +186,25 @@ Be specific and unsentimental. Inspect the 1 fps contact sheet, 0.25 s hero film
 - **Ignoring audio true peak after AAC encoding:** A −0.2 dBFS WAV clips above 0 dBFS once lossy AAC compression runs. Always verify `ebur128` on the **final MP4**.
 - **Delivering placeholder assets as "close enough":** One fake avatar or stock UI mockup undermines the entire brand film.
 
+## 4A. Quantitative Pixel-Level & Temporal QA Automation (Beyond Visual Eyeballing)
+
+Contact-sheet inspection catches creative and typographic issues, but human and VLM eyes easily miss single-frame edge touches, subtle temporal flicker, and borderline text contrast. Run automated pixel metrics on sampled frames before shipping any flagship render:
+
+### 1. Per-Frame Bounding-Box Edge-Margin Sweep (Prevents Accidental Hero Clipping)
+- For every animated 3D or 2D hero shot, project or threshold the hero object across **all frames** (not just hero stills) and verify minimum margin to all 4 frame borders (`>= 4%` of frame width/height unless an intentional macro crop is specified in the brief).
+- Flag the exact frame index (`f_0198`) and side (`right: 0px`) whenever a moving object touches an edge during an explode, pan, or camera glide, so camera distance is corrected *before* committing to a slow final ray-traced render.
+
+### 2. Frozen-Frame & Empty-Canvas Streak Detector (Python / NumPy)
+- Sample rendered frames at step = 2 to 4 frames and compute frame-to-frame mean absolute pixel difference (`diff = np.mean(np.abs(f[t] - f[t-1]))`) plus foreground coverage.
+- **Frozen-frame fail:** Any unintended `diff < 0.15` streak lasting `> 1.5 s` outside a deliberate end-card hold or dramatic silence beat.
+- **Empty-canvas fail:** Any frame streak `> 0.25 s` where foreground subject height is `< 8%` of canvas height and no intentional dark-reset act divider is active.
+
+### 3. Temporal Flicker & Smoothness Check (SSIM / Optical Flow)
+- For AI-generated plates, 2D-in-3D hybrid renders, and denoised Cycles passes, compute frame-to-frame SSIM spikes and luminance variance (`ffmpeg -vf signalstats`). Sudden 1-frame luminance jumps (`> 8%` YAVG delta outside a cut) indicate denoiser boiling or AI flicker and must be trimmed or re-rendered with higher samples / temporal denoising.
+
+### 4. Automated WCAG 2.2 AA Rendered-Pixel Contrast Gate
+- Sample actual rendered foreground glyph pixels against their local backdrop region: require contrast ratio **>= 4.5:1** for body/caption text (`< 36 px` at 1080p) and **>= 3.0:1** for large display headlines (`>= 36 px` bold). Never trust CSS color tokens alone when gradients, glows, or video plates sit behind text.
+
 ## 9. Pre-Ship Master QA Checklist
 
 - [ ] 1 fps contact sheet, 0.25 s hero filmstrip, and 5+ full-resolution stills visually inspected.
@@ -202,3 +221,6 @@ Be specific and unsentimental. Inspect the 1 fps contact sheet, 0.25 s hero film
 - [ ] **Frame-0 Hook & Zero-Ghost-Dissolve Check passed:** Frame 0 (`0.0–0.2 s`) has an immediate visual anchor (zero blank opening/transition frames) and zero ghosted double-exposure character/object cross-dissolves.
 - [ ] **Mobile Micro-Label Floor passed:** All subtitles, lockup sub-lines, and chart annotations are ≥ 24–28 px (1080p) / ≥ 32 px (9:16) and crisp at 50% scale.
 - [ ] **Audio Rotation Write-Back passed:** Every music bed and SFX file used in the render is logged in `/workspace/motion-lab/audio-library/usage_log.json` with **0 overlap** across sibling videos.
+- [ ] Per-frame bounding-box edge-margin sweep passed across all animated frames (zero accidental edge touches during pans/explodes).
+- [ ] Automated pixel-metrics check passed: zero unintended frozen-frame streaks (>1.5 s), zero empty-canvas streaks (>0.25 s), and zero 1-frame luminance flicker spikes (>8% YAVG).
+- [ ] WCAG 2.2 AA rendered-pixel contrast verified (>= 4.5:1 body/captions, >= 3.0:1 large display headlines).

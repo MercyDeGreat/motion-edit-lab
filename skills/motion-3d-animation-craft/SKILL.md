@@ -1,6 +1,6 @@
 ---
 name: Motion 3D Animation Craft
-description: Use when building 3D product reveals, brand idents, floating UI stages, or 2D-to-3D hybrid motion in Blender, Three.js, React Three Fiber, Remotion Three, or Spline.
+description: Build 3D product reveals, brand idents, floating UI stages, and Blender 5.x headless/MCP pipelines with Geometry Nodes, Grease Pencil 3.0 hybrid cel, pre-render frustum margin checks, AgX, and studio HDRI lighting.
 ---
 
 # Motion 3D Animation Craft
@@ -33,11 +33,11 @@ Real-world materials never have `roughness: 0.0` or `roughness: 1.0`, and real m
 | --- | --- | --- | --- | --- | --- |
 | **Clear Studio Glass** | `0.0` | `0.04–0.08` | `1.50–1.52` | `transmission: 0.92–0.98`, `thickness: 0.4–1.2` | Add subtle `attenuationColor` tint; always bevel edges so rim light catches |
 | **Frosted / Satin Glass** | `0.0` | `0.22–0.35` | `1.48–1.52` | `transmission: 0.85`, `thickness: 0.8` | Great for floating UI glass cards over glowing backgrounds |
-| **Brushed Aluminum / Titanium** | `0.92–1.0` | `0.22–0.34` | — | `anisotropy: 0.6–0.85` | Use subtle anisotropic roughness map; base color `#B8C0CC` (never pure `#FFFFFF`) |
-| **Anodized Dark Metal** | `0.88–0.96` | `0.28–0.40` | — | `clearcoat: 0.15` | Base color `#1A1E28` to `#2A303C`; relies heavily on strip rim lights |
+| **Brushed Aluminum / Titanium** | `0.92–1.0` | `0.22–0.34` |: | `anisotropy: 0.6–0.85` | Use subtle anisotropic roughness map; base color `#B8C0CC` (never pure `#FFFFFF`) |
+| **Anodized Dark Metal** | `0.88–0.96` | `0.28–0.40` |: | `clearcoat: 0.15` | Base color `#1A1E28` to `#2A303C`; relies heavily on strip rim lights |
 | **Matte Soft-Touch Plastic** | `0.0` | `0.52–0.68` | `1.46` | `clearcoat: 0.05–0.1` | Base color value ≤ 85% luminance so highlights don't clip |
 | **Glossy Ceramic / Acrylic** | `0.0` | `0.08–0.15` | `1.50` | `clearcoat: 0.8–1.0`, `clearcoatRoughness: 0.06` | Crisp studio reflections; pair with dark/light overhead cards |
-| **Emissive Brand Accent** | `0.0` | `0.4` | — | `emissiveIntensity: 1.5–3.0` | Pair with selective Bloom (threshold `1.0`, intensity `0.35–0.6`) |
+| **Emissive Brand Accent** | `0.0` | `0.4` |: | `emissiveIntensity: 1.5–3.0` | Pair with selective Bloom (threshold `1.0`, intensity `0.35–0.6`) |
 
 **Bevel Rule:** Every hard-surface edge in 3D MUST have a bevel/chamfer (`0.5–2.5 mm` real-world scale, 3–5 segments). Razor-sharp 90° CG edges never catch specular highlights and immediately scream "amateur 3D".
 
@@ -54,8 +54,8 @@ Camera lens choice dictates perceived scale and luxury more than any shader.
 
 ### 4 Core Camera Rigs
 
-1. **Dolly Push-In (Tension / Focus):** Move camera smoothly along local Z toward the hero (`15%–25%` closer over 2–3 s) with an expo-out ease. Never substitute digital 2D scale for a real Z-dolly—real dolly creates foreground/background parallax.
-2. **Controlled Orbit / Arc (Sculptural Reveal):** Parent camera to a centered `Empty / Pivot` at the object's center of mass. Rotate **25°–65°** horizontally and **5°–12°** vertically—never spin a full 360° unless it's a looping turntable.
+1. **Dolly Push-In (Tension / Focus):** Move camera smoothly along local Z toward the hero (`15%–25%` closer over 2–3 s) with an expo-out ease. Never substitute digital 2D scale for a real Z-dolly - real dolly creates foreground/background parallax.
+2. **Controlled Orbit / Arc (Sculptural Reveal):** Parent camera to a centered `Empty / Pivot` at the object's center of mass. Rotate **25°–65°** horizontally and **5°–12°** vertically - never spin a full 360° unless it's a looping turntable.
 3. **Macro Sweep (Craft Showcase):** Slide camera laterally across a beveled edge at 85–100 mm while shifting focus distance from front corner to rear logo.
 4. **Exploded-View Pull-Back:** Pull camera back 30% while parenting internal layers to expand along their local normal axis (staggered by 2–3 frames per layer, `cubic-bezier(0.16, 1, 0.3, 1)`).
 
@@ -153,9 +153,9 @@ import { ToneMappingMode, BlendFunction } from 'postprocessing';
 
 // 1. Studio reflection probe with emissive Lightformer strip softboxes (toneMapped={false})
 <Environment resolution={512} environmentIntensity={0.85}>
-  {/* Key strip softbox — paints long specular highlight across metal & glass bevels */}
+  {/* Key strip softbox: paints long specular highlight across metal & glass bevels */}
   <Lightformer form="rect" intensity={3.5} position={[-4, 3, 4]} scale={[1.2, 6, 1]} target={[0, 0, 0]} toneMapped={false} />
-  {/* Rim strip — carves silhouette off dark obsidian backdrop */}
+  {/* Rim strip: carves silhouette off dark obsidian backdrop */}
   <Lightformer form="rect" intensity={4.5} position={[3, 2.5, -5]} scale={[0.6, 7, 1]} color="#D8E6FF" target={[0, 0, 0]} toneMapped={false} />
   {/* Overhead gradient diffuser */}
   <Lightformer form="rect" intensity={1.6} position={[0, 6, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[8, 2, 1]} toneMapped={false} />
@@ -184,7 +184,7 @@ import { ToneMappingMode, BlendFunction } from 'postprocessing';
 ```
 
 **Key engineering rules:**
-- **Always use `THREE.HalfFloatType`** on `EffectComposer` — default `UnsignedByteType` (8-bit) causes visible banding in dark studio gradients and breaks selective bloom.
+- **Always use `THREE.HalfFloatType`** on `EffectComposer`: default `UnsignedByteType` (8-bit) causes visible banding in dark studio gradients and breaks selective bloom.
 - **Keep `luminanceThreshold={1.0}` on `Bloom`** with `mipmapBlur` so only true HDR emissives and strip reflections glow (zero hazy halo over the whole frame).
 - **Default to `ToneMappingMode.AGX`** (with ACES Filmic as fallback) so bright specular hits roll off smoothly without hue-shifting or hard-clipping to white.
 
@@ -193,7 +193,7 @@ import { ToneMappingMode, BlendFunction } from 'postprocessing';
 When a product hero shot needs true path-traced caustics, physical glass transmission, and rock-solid geometry consistency across cuts, render headless PNG sequences with Blender Cycles and composite crisp 2D typography on top in Remotion/FFmpeg:
 
 1. **Geometry & Bevels:** Import glTF/OBJ or script procedural meshes via `bpy`; apply a `BEVEL` modifier (2–4 segments, width `0.015–0.04`) to every hard edge so strip lights wrap cleanly.
-2. **Strip Area Lights:** Build 3–4 rectangular `AREA` lights matching the studio ratios — Key strip (`0.6 × 4.0 m`), Rim strip (`0.25 × 4.5 m`), Overhead diffuser, and weak Fill. Control floor hotspot glare by raising floor roughness (`0.35–0.55`) or angling the key light away from the camera reflection vector.
+2. **Strip Area Lights:** Build 3–4 rectangular `AREA` lights matching the studio ratios: Key strip (`0.6 × 4.0 m`), Rim strip (`0.25 × 4.5 m`), Overhead diffuser, and weak Fill. Control floor hotspot glare by raising floor roughness (`0.35–0.55`) or angling the key light away from the camera reflection vector.
 3. **Physical Glass & Metal:** On `Principled BSDF`, set `Transmission Weight = 1.0`, `IOR = 1.5`, `Roughness = 0.04–0.12` (confirm transmission bounces ≥ 8 in Cycles light paths so glass never renders opaque grey).
 4. **Color Management & Denoising:** Set `view_transform = 'AgX'`, `look = 'AgX - Medium High Contrast'`, camera DoF `f/2.8` focused on an empty target null, `64–128 samples` with OpenImageDenoise enabled.
 5. **Render & Composite:** Export 16-bit PNG frames (`RGBA` or opaque studio plates) and layer typography, grain, and beat-locked SFX in Remotion or FFmpeg.
@@ -222,7 +222,7 @@ When a product hero shot needs true path-traced caustics, physical glass transmi
 Shallow DOF sells miniature/macro luxury, but over-blurring hides product craft:
 - **Hero Product Establishing Shot (50–85 mm):** Keep the entire front face of the product sharp (`f/3.5–f/4.5`); let only the far background studio elements soften.
 - **Macro Bevel Sweep (85–135 mm):** Set `f/2.0–f/2.8` and rack focus smoothly across **600–900 ms** (`cubic-bezier(0.22, 1, 0.36, 1)`) from the leading corner to the brand emblem.
-- **Focus Target Rig:** Always bind DOF `Focus Object` to an animated `Empty` rather than manually keyframing raw meter distances—this guarantees zero focus drift during camera orbits.
+- **Focus Target Rig:** Always bind DOF `Focus Object` to an animated `Empty` rather than manually keyframing raw meter distances - this guarantees zero focus drift during camera orbits.
 
 ## 9. Multi-Pass 2D/3D Hybrid Compositing Checklist
 
@@ -231,7 +231,7 @@ When combining 3D renders with 2D vector motion graphics (After Effects / Remoti
 2. **Shadow Catcher Pass:** Separate soft floor contact shadow so you can swap backdrop gradients or tint studio floors in 2D without re-rendering.
 3. **Z-Depth / Mist Pass:** Drives subtle atmospheric haze or controlled 2D lens blur in post.
 4. **Screen Replacement Corner-Pin / UV Pass:** Never bake UI text into a 3D mesh texture if copy might change; export 4-corner tracking nulls (or render live `<Html>` / CanvasTexture in R3F) so 2D UI stays razor-sharp at 4K.
-5. **Subtle Post Polish:** Add `1%–2%` fine monochrome film grain and `≤ 0.5 px` chromatic aberration only at outer frame edges—never across readable text.
+5. **Subtle Post Polish:** Add `1%–2%` fine monochrome film grain and `≤ 0.5 px` chromatic aberration only at outer frame edges - never across readable text.
 ## Anti-patterns (Never Do)
 
 - **Shipping `remotion-dev/template-three` Defaults:** Using `meshPhongMaterial`, a lone ambient + point light, `<ThreeCanvas linear>`, or a constant linear spin produces flat plastic demos.
@@ -244,6 +244,27 @@ When combining 3D renders with 2D vector motion graphics (After Effects / Remoti
 - **Cluttered HDRIs (Outdoor Parks/Streets):** Reflecting trees or parking lots onto a sleek hardware card breaks the studio illusion. Use clean softbox studio HDRIs.
 - **Unreadable Tilted UI:** Tilting a screenshot 35° away from camera while expecting viewers to read 12px numbers fails both usability and craft.
 
+## 5B. Blender 5.x Headless Automation, Geometry Nodes, Grease Pencil 3.0 & Previs Camera-Lock
+
+When building 3D motion in Blender (headless Python `bpy` or live MCP via `mcp-for-blender` / `rust-blender-mcp`), apply these production patterns from top Blender agent pipelines:
+
+### 1. Pre-Render 3D Camera-Frustum Margin Check (Zero Edge-Crop Surprises)
+- Before launching a slow Cycles render, run a 1-second `bpy` sweep across every frame (`frame_start` to `frame_end`): project all 8 world-space bounding-box corners of the hero collection through `bpy_extras.object_utils.world_to_camera_view(scene, cam, corner)`.
+- Assert every corner stays within `x in [0.05, 0.95]` and `y in [0.06, 0.94]` (leaving clean headline room on the designated side if typography shares the frame). If any frame violates the margin, auto-adjust camera focal length or dolly distance before rendering a single Cycles pixel.
+
+### 2. Parametric Geometry Nodes Motion Rigs
+- Prefer editable Geometry Nodes modifiers over destructive mesh baking for repeating arrays, particle fields, architectural slices, and motion-graphics cloners.
+- Expose clean Group Inputs (`Seed`, `Density`, `Progress 0..1`, `Reveal_Offset`) so timing and density can be iterated in seconds without rebuilding geometry.
+
+### 3. Grease Pencil 3.0 + Geometry Nodes (2.5D Hybrid Cel / Comic Craft)
+- Combine 3D camera parallax and real shadow casting with hand-drawn 2D strokes using Blender's Grease Pencil 3.0 + Geometry Nodes pipeline (line-art modifiers driven by 3D meshes, custom tapered brush profiles, stepped 12 fps evaluation on character layers while keeping camera motion smooth at 24/30 fps).
+
+### 4. Asset & Export Round-Trip Verification
+- When exporting GLB/USD assets for React Three Fiber or web stages, always re-import the exported file into a clean Blender scene via script and verify triangle count, UV map presence, scale (meters), material slot count, and evaluated mesh parity at key animation frames.
+
+### 5. Blender-to-AI-Video Previs Camera Lock
+- For hybrid shots combining 3D camera precision with AI video textures (Seedance, Kling 2.5, Veo 3, Runway Gen-4.5), render a clean clay/EEVEE viewport previs pass plus a 16-bit depth pass (`Mist` / `Depth`) from Blender to drive camera motion and depth-consistent AI generation rather than relying on text-only camera prompts.
+
 ## Pre-Ship QA Checklist
 
 - [ ] Every visible hard edge has a bevel that catches a specular highlight.
@@ -254,3 +275,5 @@ When combining 3D renders with 2D vector motion graphics (After Effects / Remoti
 - [ ] Any 2D UI or text inside/over the 3D scene remains razor-sharp and legible for its full hold.
 - [ ] WebGL scenes use `drei` strip `Lightformer`s, `ContactShadows`, `HalfFloatType` HDR `EffectComposer`, highlight-only `Bloom` (`threshold >= 1.0`), and `AgX` tone mapping (never `<ThreeCanvas linear>` or `meshPhongMaterial`).
 - [ ] Hero object stays cleanly framed inside margins without accidental edge cropping (unless intentional macro).
+- [ ] Blender 3D camera-frustum sweep passed across all frames (world_to_camera_view corners inside safe margin before final Cycles render).
+- [ ] Procedural rigs expose editable Geometry Nodes inputs, and any exported GLB/USD asset passed a clean re-import verification check.

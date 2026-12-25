@@ -1,11 +1,11 @@
 ---
 name: AI Video Prompting and Hybrid Motion Workflows
-description: Use when directing AI video or image generators (Veo, Kling, Runway, Sora, Seedance, Flux) for commercial motion design, keyframe-to-video continuity, or hybrid 2D/3D compositing.
+description: Direct 2026 AI video generators (Veo 3, Kling 2.5, Runway Gen-4.5, Seedance, Wan 2.2) with Blender previs camera-lock, SAM2/MatAnyone alpha matting, and Depth-Anything-V2 depth-occluded 2D typography.
 ---
 
 # AI Video Prompting and Hybrid Motion Workflows
 
-AI video models generate striking 4–10 second cinematic plates, 3D materials, and macro textures — but they struggle with crisp UI, exact typography, and multi-shot continuity. Commercial-grade results come from **disciplined prompting + keyframe anchoring + hybrid compositing** (AI generates cinematic/3D B-roll; Remotion or After Effects owns typography, real brand UI, and frame-locked timing).
+AI video models generate striking 4–10 second cinematic plates, 3D materials, and macro textures: but they struggle with crisp UI, exact typography, and multi-shot continuity. Commercial-grade results come from **disciplined prompting + keyframe anchoring + hybrid compositing** (AI generates cinematic/3D B-roll; Remotion or After Effects owns typography, real brand UI, and frame-locked timing).
 
 ## 1. The 6-Part Commercial Prompt Anatomy
 
@@ -49,7 +49,7 @@ Brisk horizontal whip-pan from left to right across a sunlit minimalist architec
 
 ## 4. Start-Frame & End-Frame Keyframe Consistency
 
-Every AI video call is **stateless** — five standalone text prompts produce five visual strangers. Impose sequence continuity externally:
+Every AI video call is **stateless**: five standalone text prompts produce five visual strangers. Impose sequence continuity externally:
 
 1. **Lock a Master Style Bible first:** Generate 2–3 hero stills in Flux / Midjourney defining exact palette, lens, surface finish, and light direction.
 2. **Generate Anchored Keyframe Stills per Shot:** Create `Shot1_Start`, `Shot1_End` (= `Shot2_Start`), etc., using image-to-image / style-reference / character-reference locks.
@@ -144,10 +144,31 @@ Track every generated plate in a lightweight manifest so multi-shot projects sta
 - **Leaving raw AI clip audio in the final master:** Strip AI audio (`-an`) unless isolating a verified foley stem, then master properly to −14 LUFS.
 - **Letting AI clip length dictate edit pacing:** Never hold a 5-second AI clip uncut if the beat calls for a 1.8-second hit; harvest only the sharpest 1.5–2.5 s middle window.
 
+## 9A. 2026 Model Routing, Blender Previs Control & Depth-Occluded Hybrid Compositing
+
+Treat AI video generators as **specialized cinema-plate cameras**, never as end-to-end video editors. Never regenerate an entire timeline end-to-end just to fix a typo, logo, or timing beat.
+
+### 2026 Model Selection Matrix
+| Model | Best Commercial Role | Key Strength & Watch-Out |
+|---|---|---|
+| **Veo 3** | Hero live-action/cinematic plates with diegetic environmental sound | Strong physical lighting and native synchronized audio (still strip/re-master or stem-separate to hit -14 LUFS). |
+| **Kling 2.5** | Complex human/object motion, start+end keyframe interpolation | High temporal coherence across start/end frame bridges; trim first/last 6 frames if motion eases awkwardly. |
+| **Runway Gen-4 / Gen-4.5** | Commercial art-directed b-roll, consistent subject reference across shots | Strong visual-reference lock for brand worlds and controlled studio camera paths. |
+| **Seedance** | Multi-shot previs-driven camera choreography | Pairs cleanly with Blender viewport previs plates for locked camera sweeps. |
+| **Wan 2.2 (Open-Weights)** | Local/private reproducible motion plates, ComfyUI ControlNet / depth workflows | Zero cloud rate limits; ideal when exact depth-map or pose conditioning is required. |
+
+### Production Hybrid Compositing Passes (Cinema Plate + Crisp 2D Motion)
+1. **Blender Previs -> AI Plate:** Block exact camera speed and hero silhouette in Blender first, export a clay/depth reference video, and condition the AI pass so camera cuts match your 3D/2D edit grid to the frame.
+2. **Alpha Matting & Subject Separation:** Run **SAM2** or **MatAnyone** on the trimmed AI plate to pull a clean foreground subject alpha matte.
+3. **Depth-Occluded Kinetic Typography:** Generate a per-frame depth map (**Depth-Anything-V2**), then sandwich crisp Remotion/SVG vector headlines *between* the background plate and the foreground matte so typography physically passes behind moving talent or products.
+4. **Black-Level & Grain Unification:** Match lifted shadows, color temperature, and subtle 35mm film grain (2 to 4% monochrome) across both the AI plate and the programmatic 2D overlay so they share one optical plane.
+
 ## 10. Pre-Ship AI & Hybrid QA Checklist
 
 - [ ] Every AI plate trimmed to its cleanest motion window (zero first-frame stall or end-of-clip morphing).
 - [ ] Zero AI-hallucinated text, distorted hands, extra edges, or warped brand marks visible at 100% zoom.
 - [ ] All AI plates conformed to exact project fps (30/60), resolution, and matched black-level grade.
-- [ ] Real vector typography, logos, and screenshots composited sharply on top — never baked into AI pixels.
+- [ ] Real vector typography, logos, and screenshots composited sharply on top: never baked into AI pixels.
 - [ ] Cross-shot lighting direction, color temperature, and camera vectors cut smoothly without visual jumps.
+- [ ] Model choice matches shot role (Veo 3, Kling 2.5, Runway Gen-4.5, Seedance with Blender previs, or local Wan 2.2) and zero end-to-end regeneration was used for text/logo fixes.
+- [ ] Foreground/background separation (SAM2/MatAnyone matte + Depth-Anything-V2) and black-level/grain matching verified on all hybrid 2D-over-AI composites.

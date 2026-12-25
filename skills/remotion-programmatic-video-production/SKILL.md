@@ -1,6 +1,6 @@
 ---
 name: Remotion Programmatic Video Production
-description: Use when building, animating, syncing, or rendering 2D/3D motion graphics and launch videos programmatically in Remotion v4+ with frame-locked audio and FFmpeg post-muxing.
+description: Build, animate, sync, and render 2D/3D motion graphics and narrated product videos in Remotion, with multi-engine routing (Manim, Motion Canvas, Apache-2.0 HyperFrames) and Whisper word-synced captions.
 ---
 
 # Remotion Programmatic Video Production
@@ -44,18 +44,18 @@ Remotion is a **deterministic compositor and motion engine**, not a dark-mode HT
 ### Mandatory Pipeline-Choice Rule
 Choose the visual plate source that matches the brief, then composite typography, overlaps, and frame-locked audio in Remotion:
 1. **Product & Hardware Hero Shots → Blender 4.5 LTS (Cycles `bpy`) or `pmndrs/drei` + HDR `postprocessing`:** Path-traced PNG sequences or R3F with `Lightformer` strip softboxes, `ContactShadows`, `MeshTransmissionMaterial`, `HalfFloatType` `EffectComposer`, highlight-only `Bloom` (`threshold >= 1.0`), and `AgX` tone mapping. **Never** ship `remotion-dev/template-three` defaults (`meshPhongMaterial`, lone ambient+point light, `<ThreeCanvas linear>`, constant spin).
-2. **2D Explainers & Brand Stories → Custom Illustrated Worlds (GitHub Unwrapped pattern):** Hand-drawn or bespoke SVG/PNG character & environment layers (optimized with SVGO), **pre-baked 2× gradient PNGs** (deterministic & fast), pre-rendered glow/highlight PNGs, and seeded `noise2D` speck textures — **never** generic dark UI boxes.
+2. **2D Explainers & Brand Stories → Custom Illustrated Worlds (GitHub Unwrapped pattern):** Hand-drawn or bespoke SVG/PNG character & environment layers (optimized with SVGO), **pre-baked 2× gradient PNGs** (deterministic & fast), pre-rendered glow/highlight PNGs, and seeded `noise2D` speck textures: **never** generic dark UI boxes.
 3. **App & UI Showcases → Real User Screenshots on 3D Planes:** Ingest the user's real supplied screenshots, brand mark, and portraits via `staticFile()` onto perspective-lit planes or clean focal crops.
 4. **Organic / Cinematic Inserts → Generated Cinema Plates:** Use generated video plates only for organic/cinematic scenes, and audit every shot for hero edge-cropping and visual consistency before compositing.
 
 ### Continuous Scene Hand-Offs & Per-Action Audio
 - **Overlap scenes, never flat-concat:** Use `<TransitionSeries>` with `springTiming({ config: { damping: 200 }, durationInFrames: 15 })` or negative `offset` on `<Series.Sequence>` so velocity carries across cuts.
 - **Attach `<Audio>` to each action's `<Sequence>`:** Lead transition cuts by **3–6 frames** with named micro-whooshes (70–210 ms) from the **108-file verified real royalty-free audio library** (`/workspace/motion-lab/audio-library/manifest.json`, 14 categories, guided by the 120-cue timing taxonomy) so audio stays locked when timing changes.
-- **Strict Determinism:** Never use `requestAnimationFrame`, `Math.random()`, or CSS `transition`/`@keyframes` inside Remotion compositions — use `useCurrentFrame()`, seeded `noise2D`, and pure frame math.
+- **Strict Determinism:** Never use `requestAnimationFrame`, `Math.random()`, or CSS `transition`/`@keyframes` inside Remotion compositions: use `useCurrentFrame()`, seeded `noise2D`, and pure frame math.
 
 ## 2. Deterministic Motion Physics (`spring` & `interpolate`)
 
-Every animation must be a **pure function of `frame`**. Never use `setInterval`, CSS `transition`, `requestAnimationFrame`, or `useFrame((_, delta))` accumulation — Remotion renders frames out of order across parallel Chromium workers.
+Every animation must be a **pure function of `frame`**. Never use `setInterval`, CSS `transition`, `requestAnimationFrame`, or `useFrame((_, delta))` accumulation: Remotion renders frames out of order across parallel Chromium workers.
 
 ### Canonical Spring Presets (30 fps & 60 fps Safe)
 ```ts
@@ -138,7 +138,7 @@ document.fonts.ready.then(() => continueRender(handle));
 
 ## 4. 3D Scenes with React Three Fiber (`@remotion/three`)
 
-Wrap 3D scenes in `<ThreeCanvas>` (or `<ThreeWebGPUCanvas>` for WebGPU/TSL node materials) from `@remotion/three`. Compute every transform directly from `t = frame / fps` — **never** accumulate `delta` inside `useFrame`:
+Wrap 3D scenes in `<ThreeCanvas>` (or `<ThreeWebGPUCanvas>` for WebGPU/TSL node materials) from `@remotion/three`. Compute every transform directly from `t = frame / fps`: **never** accumulate `delta` inside `useFrame`:
 
 ```tsx
 import { ThreeCanvas } from "@remotion/three";
@@ -168,7 +168,7 @@ export const HeroDevice3D: React.FC = () => {
 ```
 - **glTF skeletal/morph animations:** Seek explicitly with `mixer.setTime(t)` per frame; never call `mixer.update(delta)`.
 - **Deterministic randomness:** Replace `Math.random()` with Remotion's `random("particle-seed")` so parallel render workers produce identical frames.
-- **Offline HDRIs:** Load local `.hdr` files via `staticFile()` — never remote CDN URLs that can hang headless renders.
+- **Offline HDRIs:** Load local `.hdr` files via `staticFile()`: never remote CDN URLs that can hang headless renders.
 
 ## 5. Real Asset Ingestion & Multi-Aspect Scaling
 
@@ -218,6 +218,26 @@ ffmpeg -hide_banner -y \
 - **Rendering 4K before inspecting a 1080p contact sheet:** Wastes 4–6× render time on avoidable typos or safe-zone clips.
 - **Shipping Remotion's raw unmastered audio:** Always master to −14 LUFS / ≤ −1 dBTP and post-mux.
 
+## 7A. Multi-Engine Routing, Voiceover-Synced Captions & Commercial Licensing (2026 Standard)
+
+Do not force every programmatic video through one engine or omit voiceover-driven pacing when a brief calls for narration.
+
+### Engine Routing Matrix
+| Brief Type | Best Engine | Why & License Note |
+|---|---|---|
+| Product launches, UI showcases, social ads, caption-heavy edits | **Remotion 4.x** (`@remotion/captions`, `@remotion/three`, `@remotion/media`) | Best React/TypeScript ecosystem and WebGPU Whisper captions. Note: Remotion uses a source-available Company License (free for individuals and small teams <= 3 people; verify commercial license for larger companies). |
+| Commercial showreels needing 100% Apache-2.0 / MIT license | **HyperFrames / Headless HTML + GSAP `render(t)`** | Zero commercial company-license fee; use one paused GSAP master timeline plus a pure deterministic `render(t)` function for Canvas/SVG layers so frame seeking is 100% deterministic. |
+| Mathematical proofs, equations, LaTeX, physics derivations | **Manim Community (`manim`)** | Native LaTeX morphing (`TransformMatchingTex`), 3Blue1Brown visual grammar, MIT licensed. |
+| Technical architecture diagrams, code walkthroughs, CS explainers | **Motion Canvas** | Generator-based TypeScript coroutine sequencing (`yield* all(...)`) with built-in syntax-highlighted code diffing, MIT licensed. |
+
+### Voiceover + Word-Level Timestamp Caption Pipeline
+For narrated explainers, demos, and talking-head cuts, let speech drive the shot timeline instead of guessing arbitrary frame counts:
+1. **Generate or ingest voiceover:** Local TTS (`kokoro-82m` or `kokoro-onnx` for natural English; `edge-tts` pinned to `7.2.8` with explicit word boundaries for multilingual) or ElevenLabs / human VO.
+2. **Extract word-level timestamps:** Run `@remotion/whisper-webgpu` or `@remotion/install-whisper-cpp` and normalize with `toCaptions()` from `@remotion/captions`, or parse forced-alignment JSON from your TTS script.
+3. **Speech-driven pacing rules:** Separate sentences inside one paragraph by **10 frames** (0.33 s at 30 fps) and paragraph/shot boundaries by **30 frames** (1.0 s), so visual cuts land cleanly inside natural breath pauses and every shot holds 1.0 to 1.5 s after its final graphic settles.
+4. **Media inspection:** Use `@remotion/media` (Mediabunny) to probe exact clip durations, fps, and metadata in code rather than hardcoding magic frame lengths.
+5. **Parallel multi-agent shot builds (long-form 2 to 8 min):** Freeze a shared `src/config.ts` + `src/cues.ts` + design tokens file first, then dispatch isolated per-shot TSX components (`Shot01.tsx` ... `ShotNN.tsx`) in parallel and verify via automated frame metrics before final mux.
+
 ## 8. Pre-Ship Remotion QA Checklist
 
 - [ ] Zero raw `<img>`, CSS `transition`, `Math.random()`, or `delta`-based `useFrame` loops in `src/`.
@@ -227,3 +247,5 @@ ffmpeg -hide_banner -y \
 - [ ] Mastered 48 kHz AAC audio post-muxed with exact video/audio duration match (±0.05 s).
 - [ ] Zero dark CSS buzzword-card slides; visual plates match the Pipeline-Choice Rule (Blender/`drei` HDR 3D, custom illustration, real screenshots, or audited cinema plates).
 - [ ] Scenes overlap via `TransitionSeries` or negative `Series.Sequence` offsets, with per-action SFX attached inside each action `<Sequence>`.
+- [ ] Engine choice matches brief (Remotion vs. Manim for math/LaTeX, Motion Canvas for code diagrams, or Apache-2.0 HTML+GSAP render(t) when avoiding Remotion Company License).
+- [ ] For narrated films, voiceover word-level timestamps (@remotion/captions / Whisper / TTS alignment) drive shot durations and breath pauses (10f intra-paragraph, 30f scene cut).

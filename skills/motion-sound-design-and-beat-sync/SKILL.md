@@ -1,6 +1,6 @@
 ---
 name: Motion Sound Design and Beat Sync
-description: Use when designing, layering, syncing, or mastering audio for motion graphics, launch videos, UI explainers, or social promos — from cue-sheet architecture to -14 LUFS delivery.
+description: Design, layer, sync, and master audio for motion graphics and narrated launch/explainer videos with 108 verified real royalty-free stems, zero-repetition rotation, TTS/VO sidechain ducking, word-timestamp sync, and -14 LUFS mastering.
 ---
 
 # Motion Sound Design and Beat Sync
@@ -22,7 +22,7 @@ Sound carries half or more of a motion piece's perceived craft. Great motion aud
 
 ### Action-Tied SFX Cutting Rules (GitHub Unwrapped / Duskbot / Trovart)
 - **Attach SFX directly to each action's `<Sequence>`:** Keep a named project SFX bank (`whoosh_1/2/3`, `flyby`, `impact`, `landing`, `decelerate`) and place each sound inside the scene/action `<Sequence>` it belongs to, leading transition cuts by **3–6 frames (100–200 ms)** so motion and sound lock together even if scene lengths change.
-- **Duskbot pacing discipline:** Open with a sparse Foley cold open, dip briefly (**200–400 ms breath**), then hit the drop. Use **70–210 ms micro-whooshes** for travel cuts — **zero cheesy 2–3 s EDM risers** on fast edits. Travel on the whoosh; land hero arrivals on the kick.
+- **Duskbot pacing discipline:** Open with a sparse Foley cold open, dip briefly (**200–400 ms breath**), then hit the drop. Use **70–210 ms micro-whooshes** for travel cuts: **zero cheesy 2–3 s EDM risers** on fast edits. Travel on the whoosh; land hero arrivals on the kick.
 - **Cut music to film length:** Select or edit the music stem so its natural ending matches the exact film duration (never abruptly fade a random track 3 s early). Keep the music running smoothly under the final withheld logo/end card (Trovart rule).
 
 ## 2. The 4-Layer Motion Audio Stack
@@ -68,7 +68,7 @@ Never eyeball SFX placement across a 30–60 s timeline. Author a machine-readab
 
 ## 4. Sourcing Real Royalty-Free Audio
 
-Use real recorded or professionally designed samples — never raw oscillator beeps.
+Use real recorded or professionally designed samples: never raw oscillator beeps.
 - **Commercial-safe free libraries:** Mixkit (free SFX & stock music), Freesound (filter strictly by `CC0` license for zero-attribution commercial use), Pixabay Audio, Sonniss GDC Game Audio bundles (annual royalty-free packs).
 - **Asset hygiene:** Batch-convert all stems to **48 kHz, 24-bit stereo PCM WAV** before mixing so sample-rate mismatches never cause clicks or timing drift:
   ```bash
@@ -78,7 +78,7 @@ Use real recorded or professionally designed samples — never raw oscillator be
 
 ## 4A. Intelligent Video-to-Sound Decision Matrix
 
-Before placing a single audio clip, classify the video's visual world and lock its matching categories from the **14-category, 108-file verified library**—never cross-contaminate genres:
+Before placing a single audio clip, classify the video's visual world and lock its matching categories from the **14-category, 108-file verified library** - never cross-contaminate genres:
 
 | Visual Style / Video Type | Primary Music Bed Categories | Required Foley / SFX / Ambience Categories | Strictly Forbidden |
 |---|---|---|---|
@@ -295,14 +295,14 @@ Always set `normalize=0` on `amix` so FFmpeg doesn't silently divide your bed vo
 | **Broadcast (EBU R128 / ATSC A/85)** | **−23.0 / −24.0 LUFS** | **≤ −1.0 / −2.0 dBTP** | 5–10 LU |
 
 ### Two-Pass Linear EBU R128 Loudnorm
-**Pass 1 — Measure:**
+**Pass 1: Measure:**
 ```bash
 ffmpeg -hide_banner -i out/raw_mix.wav \
   -af "loudnorm=I=-14:TP=-1.0:LRA=4:print_format=json" \
   -f null -
 ```
 
-**Pass 2 — Apply linear gain (plug Pass 1 JSON values):**
+**Pass 2: Apply linear gain (plug Pass 1 JSON values):**
 ```bash
 ffmpeg -hide_banner -y -i out/raw_mix.wav \
   -af "loudnorm=I=-14:TP=-1.0:LRA=4:measured_I=-16.4:measured_LRA=5.2:measured_TP=-2.1:measured_thresh=-27.0:offset=0.1:linear=true:print_format=summary" \
@@ -365,9 +365,9 @@ ffmpeg -hide_banner -y \
 
 ### C. Frequency Separation Cheat Sheet (Zero Masking)
 - **Sub & Kick (30–100 Hz):** Reserve exclusively for the music kick and hero sub-drops; high-pass all UI foley and whooshes above **120 Hz**.
-- **Body & Warmth (150–600 Hz):** Keep sparse — muddy whooshes pile up here fast; cut −3 dB around 250–350 Hz if the mix feels boxy.
+- **Body & Warmth (150–600 Hz):** Keep sparse: muddy whooshes pile up here fast; cut −3 dB around 250–350 Hz if the mix feels boxy.
 - **Presence & Clarity (1.5–5 kHz):** Voiceover and UI clicks live here; dip the music bed gently at 3 kHz when narration speaks.
-- **Air & Speed (6–14 kHz):** High-frequency whooshes, shimmer swells, and crisp hats — keep peaks controlled below −6 dBFS to prevent ear fatigue.
+- **Air & Speed (6–14 kHz):** High-frequency whooshes, shimmer swells, and crisp hats: keep peaks controlled below −6 dBFS to prevent ear fatigue.
 
 ## 8. Complete 120-Cue Motion Design Sound Effects Taxonomy
 
@@ -402,18 +402,18 @@ ffmpeg -hide_banner -y \
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
-| W01 | **Micro Whip Pan** (`whoosh_micro_whip`) | 400 Hz – 6.0 kHz | 70 – 130 ms | -14 to -10 dBFS | -60 ms pre-cut (peak at cut) | `"fast whip pan" OR "short whoosh"` — Mixkit, Wyzowl SFX Kit, Pixabay |
-| W02 | **Silk Air Swoosh** (`whoosh_silk_air`) | 250 Hz – 5.0 kHz | 140 – 240 ms | -16 to -12 dBFS | -100 ms pre-cut | `"soft air whoosh" OR "silk swoosh"` — Mixkit, Freesound CC0, Sonniss GDC |
-| W03 | **Sub-Weighted Whoosh** (`whoosh_sub_heavy`) | 45 Hz – 1.8 kHz | 220 – 400 ms | -12 to -8 dBFS | -160 ms pre-cut | `"deep cinematic whoosh" OR "bass swoosh"` — Pixabay, Sonniss GDC, Epidemic |
-| W04 | **Metallic Blade Swipe** (`whoosh_metal_swipe`) | 800 Hz – 9.0 kHz | 120 – 220 ms | -15 to -11 dBFS | -80 ms pre-cut | `"metallic whoosh" OR "blade swipe"` — Sonniss GDC, Freesound CC0, Zapsplat |
-| W05 | **Paper / Card Flip Whoosh** (`whoosh_paper_flip`) | 500 Hz – 7.5 kHz | 90 – 180 ms | -16 to -12 dBFS | -50 ms pre-cut | `"paper whoosh" OR "card flip swipe"` — Freesound CC0, Wyzowl SFX Kit, Pixabay |
-| W06 | **Reverse Suction Pull** (`whoosh_reverse_pull`) | 150 Hz – 4.5 kHz | 180 – 350 ms | -14 to -10 dBFS | -250 ms pre-cut (cuts dry at 0 ms) | `"reverse whoosh" OR "suction transition"` — Mixkit, Pixabay, Sonniss GDC |
-| W07 | **Doppler Camera Flyby** (`whoosh_doppler_flyby`) | 90 Hz – 4.0 kHz | 300 – 550 ms | -13 to -9 dBFS | -220 ms pre-pass (crest at camera) | `"flyby whoosh" OR "doppler pass by"` — Sonniss GDC, Freesound CC0, Pixabay |
-| W08 | **Zoom-Through Portal Sweep** (`whoosh_portal_zoom`) | 60 Hz – 6.5 kHz | 260 – 480 ms | -12 to -8 dBFS | -200 ms pre-cut | `"zoom transition whoosh" OR "portal sweep"` — Mixkit, Pixabay, Artlist |
-| W09 | **Cloth / Fabric Flick** (`whoosh_cloth_flick`) | 300 Hz – 5.5 kHz | 110 – 190 ms | -17 to -13 dBFS | -70 ms pre-cut | `"cloth whoosh" OR "fabric flick"` — Freesound CC0, Sonniss GDC, Wyzowl |
-| W10 | **Liquid / Glassy Glide** (`whoosh_glass_glide`) | 600 Hz – 8.5 kHz | 180 – 320 ms | -16 to -12 dBFS | -120 ms pre-cut | `"airy glass swoosh" OR "smooth ui glide"` — Pixabay, Epidemic, Mixkit |
-| W11 | **Double-Tap Whip Cut** (`whoosh_double_whip`) | 350 Hz – 6.0 kHz | 180 – 280 ms | -14 to -10 dBFS | -90 ms pre-cut (2nd peak on arrival) | `"double whoosh" OR "quick swipe transition"` — Mixkit, Zapsplat, Pixabay |
-| W12 | **Decelerate Air Brake** (`whoosh_decelerate`) | 120 Hz – 2.8 kHz | 250 – 420 ms | -15 to -11 dBFS | 0 ms on ease-out settle | `"slow down whoosh" OR "air brake settle"` — Sonniss GDC, Freesound CC0 |
+| W01 | **Micro Whip Pan** (`whoosh_micro_whip`) | 400 Hz – 6.0 kHz | 70 – 130 ms | -14 to -10 dBFS | -60 ms pre-cut (peak at cut) | `"fast whip pan" OR "short whoosh"`: Mixkit, Wyzowl SFX Kit, Pixabay |
+| W02 | **Silk Air Swoosh** (`whoosh_silk_air`) | 250 Hz – 5.0 kHz | 140 – 240 ms | -16 to -12 dBFS | -100 ms pre-cut | `"soft air whoosh" OR "silk swoosh"`: Mixkit, Freesound CC0, Sonniss GDC |
+| W03 | **Sub-Weighted Whoosh** (`whoosh_sub_heavy`) | 45 Hz – 1.8 kHz | 220 – 400 ms | -12 to -8 dBFS | -160 ms pre-cut | `"deep cinematic whoosh" OR "bass swoosh"`: Pixabay, Sonniss GDC, Epidemic |
+| W04 | **Metallic Blade Swipe** (`whoosh_metal_swipe`) | 800 Hz – 9.0 kHz | 120 – 220 ms | -15 to -11 dBFS | -80 ms pre-cut | `"metallic whoosh" OR "blade swipe"`: Sonniss GDC, Freesound CC0, Zapsplat |
+| W05 | **Paper / Card Flip Whoosh** (`whoosh_paper_flip`) | 500 Hz – 7.5 kHz | 90 – 180 ms | -16 to -12 dBFS | -50 ms pre-cut | `"paper whoosh" OR "card flip swipe"`: Freesound CC0, Wyzowl SFX Kit, Pixabay |
+| W06 | **Reverse Suction Pull** (`whoosh_reverse_pull`) | 150 Hz – 4.5 kHz | 180 – 350 ms | -14 to -10 dBFS | -250 ms pre-cut (cuts dry at 0 ms) | `"reverse whoosh" OR "suction transition"`: Mixkit, Pixabay, Sonniss GDC |
+| W07 | **Doppler Camera Flyby** (`whoosh_doppler_flyby`) | 90 Hz – 4.0 kHz | 300 – 550 ms | -13 to -9 dBFS | -220 ms pre-pass (crest at camera) | `"flyby whoosh" OR "doppler pass by"`: Sonniss GDC, Freesound CC0, Pixabay |
+| W08 | **Zoom-Through Portal Sweep** (`whoosh_portal_zoom`) | 60 Hz – 6.5 kHz | 260 – 480 ms | -12 to -8 dBFS | -200 ms pre-cut | `"zoom transition whoosh" OR "portal sweep"`: Mixkit, Pixabay, Artlist |
+| W09 | **Cloth / Fabric Flick** (`whoosh_cloth_flick`) | 300 Hz – 5.5 kHz | 110 – 190 ms | -17 to -13 dBFS | -70 ms pre-cut | `"cloth whoosh" OR "fabric flick"`: Freesound CC0, Sonniss GDC, Wyzowl |
+| W10 | **Liquid / Glassy Glide** (`whoosh_glass_glide`) | 600 Hz – 8.5 kHz | 180 – 320 ms | -16 to -12 dBFS | -120 ms pre-cut | `"airy glass swoosh" OR "smooth ui glide"`: Pixabay, Epidemic, Mixkit |
+| W11 | **Double-Tap Whip Cut** (`whoosh_double_whip`) | 350 Hz – 6.0 kHz | 180 – 280 ms | -14 to -10 dBFS | -90 ms pre-cut (2nd peak on arrival) | `"double whoosh" OR "quick swipe transition"`: Mixkit, Zapsplat, Pixabay |
+| W12 | **Decelerate Air Brake** (`whoosh_decelerate`) | 120 Hz – 2.8 kHz | 250 – 420 ms | -15 to -11 dBFS | 0 ms on ease-out settle | `"slow down whoosh" OR "air brake settle"`: Sonniss GDC, Freesound CC0 |
 
 ---
 
@@ -421,16 +421,16 @@ ffmpeg -hide_banner -y \
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
-| R01 | **Short Breath Swell** (`riser_breath_short`) | 300 Hz – 5.0 kHz | 400 – 800 ms | -16 to -12 dBFS | -600 ms pre-cut (mute at 0 ms) | `"short airy riser" OR "breath swell"` — Mixkit, Pixabay, Freesound CC0 |
-| R02 | **Reverse Cymbal Wash** (`riser_rev_cymbal`) | 1.2 kHz – 12.0 kHz | 800 – 1,800 ms | -15 to -11 dBFS | -1,200 ms pre-drop | `"reverse cymbal swell" OR "cymbal riser"` — Freesound CC0, Mixkit, Pixabay |
-| R03 | **Sub-Bass Pitch Climb** (`riser_sub_climb`) | 35 Hz – 250 Hz | 1,000 – 2,200 ms | -13 to -9 dBFS | -1,500 ms pre-impact | `"sub bass riser" OR "low tension build"` — Sonniss GDC, Pixabay, Epidemic |
-| R04 | **String / Pad Harmonic Swell** (`riser_string_swell`) | 200 Hz – 4.5 kHz | 1,200 – 2,500 ms | -16 to -12 dBFS | -1,800 ms pre-reveal | `"cinematic string riser" OR "orchestral swell"` — Pixabay, Sonniss GDC, Artlist |
-| R05 | **Filtered White-Noise Sweep** (`riser_noise_filter`) | 400 Hz – 10.0 kHz | 600 – 1,400 ms | -18 to -14 dBFS | -1,000 ms pre-drop | `"white noise sweep" OR "uplifter short"` — Mixkit, Pixabay, Zapsplat |
-| R06 | **Metallic Scrape Tension** (`riser_metal_scrape`) | 700 Hz – 8.0 kHz | 900 – 2,000 ms | -17 to -13 dBFS | -1,400 ms pre-cut | `"metallic tension riser" OR "bowed metal swell"` — Sonniss GDC, Freesound CC0 |
-| R07 | **Reverse Piano Chord** (`riser_rev_piano`) | 180 Hz – 3.8 kHz | 900 – 1,600 ms | -15 to -11 dBFS | -1,200 ms pre-title | `"reverse piano swell" OR "piano transition"` — Freesound CC0, Pixabay, Mixkit |
-| R08 | **Shepard / Synth Pitch Ramp** (`riser_synth_ramp`) | 120 Hz – 6.0 kHz | 800 – 1,800 ms | -15 to -11 dBFS | -1,200 ms pre-drop | `"synth pitch riser" OR "tech build up"` — Mixkit, Pixabay, Epidemic |
-| R09 | **Vacuum Cutout Dip** (`riser_vacuum_dip`) | 80 Hz – 3.0 kHz | 250 – 500 ms | -14 to -10 dBFS | -350 ms pre-drop (2-frame silence before hit) | `"suck back riser" OR "pre-drop vacuum"` — Sonniss GDC, Pixabay, Artlist |
-| R10 | **Accelerating Pulse Riser** (`riser_pulse_accel`) | 200 Hz – 4.0 kHz | 1,000 – 2,000 ms | -14 to -10 dBFS | -1,500 ms pre-launch | `"accelerating riser" OR "heartbeat tension build"` — Sonniss GDC, Pixabay |
+| R01 | **Short Breath Swell** (`riser_breath_short`) | 300 Hz – 5.0 kHz | 400 – 800 ms | -16 to -12 dBFS | -600 ms pre-cut (mute at 0 ms) | `"short airy riser" OR "breath swell"`: Mixkit, Pixabay, Freesound CC0 |
+| R02 | **Reverse Cymbal Wash** (`riser_rev_cymbal`) | 1.2 kHz – 12.0 kHz | 800 – 1,800 ms | -15 to -11 dBFS | -1,200 ms pre-drop | `"reverse cymbal swell" OR "cymbal riser"`: Freesound CC0, Mixkit, Pixabay |
+| R03 | **Sub-Bass Pitch Climb** (`riser_sub_climb`) | 35 Hz – 250 Hz | 1,000 – 2,200 ms | -13 to -9 dBFS | -1,500 ms pre-impact | `"sub bass riser" OR "low tension build"`: Sonniss GDC, Pixabay, Epidemic |
+| R04 | **String / Pad Harmonic Swell** (`riser_string_swell`) | 200 Hz – 4.5 kHz | 1,200 – 2,500 ms | -16 to -12 dBFS | -1,800 ms pre-reveal | `"cinematic string riser" OR "orchestral swell"`: Pixabay, Sonniss GDC, Artlist |
+| R05 | **Filtered White-Noise Sweep** (`riser_noise_filter`) | 400 Hz – 10.0 kHz | 600 – 1,400 ms | -18 to -14 dBFS | -1,000 ms pre-drop | `"white noise sweep" OR "uplifter short"`: Mixkit, Pixabay, Zapsplat |
+| R06 | **Metallic Scrape Tension** (`riser_metal_scrape`) | 700 Hz – 8.0 kHz | 900 – 2,000 ms | -17 to -13 dBFS | -1,400 ms pre-cut | `"metallic tension riser" OR "bowed metal swell"`: Sonniss GDC, Freesound CC0 |
+| R07 | **Reverse Piano Chord** (`riser_rev_piano`) | 180 Hz – 3.8 kHz | 900 – 1,600 ms | -15 to -11 dBFS | -1,200 ms pre-title | `"reverse piano swell" OR "piano transition"`: Freesound CC0, Pixabay, Mixkit |
+| R08 | **Shepard / Synth Pitch Ramp** (`riser_synth_ramp`) | 120 Hz – 6.0 kHz | 800 – 1,800 ms | -15 to -11 dBFS | -1,200 ms pre-drop | `"synth pitch riser" OR "tech build up"`: Mixkit, Pixabay, Epidemic |
+| R09 | **Vacuum Cutout Dip** (`riser_vacuum_dip`) | 80 Hz – 3.0 kHz | 250 – 500 ms | -14 to -10 dBFS | -350 ms pre-drop (2-frame silence before hit) | `"suck back riser" OR "pre-drop vacuum"`: Sonniss GDC, Pixabay, Artlist |
+| R10 | **Accelerating Pulse Riser** (`riser_pulse_accel`) | 200 Hz – 4.0 kHz | 1,000 – 2,000 ms | -14 to -10 dBFS | -1,500 ms pre-launch | `"accelerating riser" OR "heartbeat tension build"`: Sonniss GDC, Pixabay |
 
 ---
 
@@ -438,16 +438,16 @@ ffmpeg -hide_banner -y \
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
-| I01 | **Clean 808 Sub-Drop** (`impact_sub_drop`) | 30 Hz – 110 Hz | 600 – 1,400 ms | -10 to -6 dBFS | 0 ms on hero arrival | `"sub bass drop" OR "808 sub drop"` — Mixkit, Pixabay, Wyzowl SFX Kit |
-| I02 | **Cinema Braam / Low Boom** (`impact_cinema_boom`) | 35 Hz – 600 Hz | 900 – 2,200 ms | -9 to -5 dBFS | 0 ms on title lock | `"cinematic boom" OR "trailer impact"` — Sonniss GDC, Pixabay, Mixkit |
-| I03 | **Tight Kick-Thud Hit** (`impact_kick_thud`) | 50 Hz – 350 Hz | 120 – 260 ms | -10 to -7 dBFS | 0 ms on beat cut | `"punchy thud" OR "tight bass hit"` — Wyzowl SFX Kit, Freesound CC0, Pixabay |
-| I04 | **Metallic Anvil / Clang Slam** (`impact_metal_slam`) | 120 Hz – 7.5 kHz | 400 – 1,100 ms | -11 to -7 dBFS | 0 ms on 3D metal lock | `"metallic impact" OR "heavy metal hit"` — Sonniss GDC, Freesound CC0, Pixabay |
-| I05 | **Organic Wood / Desk Thump** (`impact_wood_thump`) | 70 Hz – 900 Hz | 110 – 240 ms | -13 to -9 dBFS | 0 ms on card land | `"wooden thump" OR "table knock foley"` — Freesound CC0, Sonniss GDC, Zapsplat |
-| I06 | **Dry Snare / Whip Crack Hit** (`impact_whip_crack`) | 250 Hz – 9.0 kHz | 90 – 200 ms | -11 to -8 dBFS | 0 ms on sharp flash cut | `"sharp impact crack" OR "snappy hit"` — Sonniss GDC, Pixabay, Mixkit |
-| I07 | **Deep Taiko / War Drum** (`impact_taiko_hit`) | 45 Hz – 1.2 kHz | 450 – 1,100 ms | -10 to -6 dBFS | 0 ms on chapter change | `"taiko drum hit" OR "epic drum impact"` — Freesound CC0, Pixabay, Sonniss GDC |
-| I08 | **Soft Pillow / Matte Drop** (`impact_matte_drop`) | 60 Hz – 500 Hz | 140 – 280 ms | -14 to -10 dBFS | 0 ms on UI card settle | `"soft thud" OR "muted drop"` — Wyzowl SFX Kit, Freesound CC0, Mixkit |
-| I09 | **3-Layer Hero Impact Stack** (`impact_hero_stack`) | 35 Hz – 8.0 kHz | 700 – 1,600 ms | -8 to -5 dBFS | 0 ms (transient + body + sub) | `"layered trailer hit" OR "mega impact"` — Sonniss GDC, Pixabay, Epidemic |
-| I10 | **Damped Glass / Stone Settle** (`impact_stone_settle`) | 90 Hz – 2.5 kHz | 180 – 380 ms | -13 to -9 dBFS | 0 ms on monolith land | `"heavy stone thud" OR "monolith land"` — Sonniss GDC, Freesound CC0 |
+| I01 | **Clean 808 Sub-Drop** (`impact_sub_drop`) | 30 Hz – 110 Hz | 600 – 1,400 ms | -10 to -6 dBFS | 0 ms on hero arrival | `"sub bass drop" OR "808 sub drop"`: Mixkit, Pixabay, Wyzowl SFX Kit |
+| I02 | **Cinema Braam / Low Boom** (`impact_cinema_boom`) | 35 Hz – 600 Hz | 900 – 2,200 ms | -9 to -5 dBFS | 0 ms on title lock | `"cinematic boom" OR "trailer impact"`: Sonniss GDC, Pixabay, Mixkit |
+| I03 | **Tight Kick-Thud Hit** (`impact_kick_thud`) | 50 Hz – 350 Hz | 120 – 260 ms | -10 to -7 dBFS | 0 ms on beat cut | `"punchy thud" OR "tight bass hit"`: Wyzowl SFX Kit, Freesound CC0, Pixabay |
+| I04 | **Metallic Anvil / Clang Slam** (`impact_metal_slam`) | 120 Hz – 7.5 kHz | 400 – 1,100 ms | -11 to -7 dBFS | 0 ms on 3D metal lock | `"metallic impact" OR "heavy metal hit"`: Sonniss GDC, Freesound CC0, Pixabay |
+| I05 | **Organic Wood / Desk Thump** (`impact_wood_thump`) | 70 Hz – 900 Hz | 110 – 240 ms | -13 to -9 dBFS | 0 ms on card land | `"wooden thump" OR "table knock foley"`: Freesound CC0, Sonniss GDC, Zapsplat |
+| I06 | **Dry Snare / Whip Crack Hit** (`impact_whip_crack`) | 250 Hz – 9.0 kHz | 90 – 200 ms | -11 to -8 dBFS | 0 ms on sharp flash cut | `"sharp impact crack" OR "snappy hit"`: Sonniss GDC, Pixabay, Mixkit |
+| I07 | **Deep Taiko / War Drum** (`impact_taiko_hit`) | 45 Hz – 1.2 kHz | 450 – 1,100 ms | -10 to -6 dBFS | 0 ms on chapter change | `"taiko drum hit" OR "epic drum impact"`: Freesound CC0, Pixabay, Sonniss GDC |
+| I08 | **Soft Pillow / Matte Drop** (`impact_matte_drop`) | 60 Hz – 500 Hz | 140 – 280 ms | -14 to -10 dBFS | 0 ms on UI card settle | `"soft thud" OR "muted drop"`: Wyzowl SFX Kit, Freesound CC0, Mixkit |
+| I09 | **3-Layer Hero Impact Stack** (`impact_hero_stack`) | 35 Hz – 8.0 kHz | 700 – 1,600 ms | -8 to -5 dBFS | 0 ms (transient + body + sub) | `"layered trailer hit" OR "mega impact"`: Sonniss GDC, Pixabay, Epidemic |
+| I10 | **Damped Glass / Stone Settle** (`impact_stone_settle`) | 90 Hz – 2.5 kHz | 180 – 380 ms | -13 to -9 dBFS | 0 ms on monolith land | `"heavy stone thud" OR "monolith land"`: Sonniss GDC, Freesound CC0 |
 
 ---
 
@@ -455,18 +455,18 @@ ffmpeg -hide_banner -y \
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
-| U01 | **Apple-Style Taptic Tick** (`ui_taptic_tick`) | 800 Hz – 4.5 kHz | 15 – 45 ms | -16 to -12 dBFS | 0 ms on toggle/snap | `"haptic tick" OR "subtle ui tap"` — Wyzowl SFX Kit, Mixkit, Freesound CC0 |
-| U02 | **Crisp Mouse Click** (`ui_mouse_click`) | 1.2 kHz – 8.0 kHz | 25 – 60 ms | -15 to -11 dBFS | 0 ms on cursor press | `"mouse click clean" OR "single click"` — Freesound CC0, Mixkit, Pixabay |
-| U03 | **Soft Silicone Button Tap** (`ui_silicone_tap`) | 400 Hz – 3.2 kHz | 35 – 75 ms | -16 to -12 dBFS | 0 ms on button depress | `"soft button press" OR "ui tap muted"` — Wyzowl SFX Kit, Pixabay, Mixkit |
-| U04 | **Toggle Switch On/Off** (`ui_toggle_switch`) | 600 Hz – 5.5 kHz | 45 – 95 ms | -15 to -11 dBFS | 0 ms on state flip | `"ui toggle switch" OR "interface switch"` — Mixkit, Wyzowl SFX Kit, Zapsplat |
-| U05 | **Mechanical Keycap Thock** (`ui_keycap_thock`) | 220 Hz – 4.2 kHz | 40 – 85 ms | -16 to -12 dBFS | 0 ms per typed char | `"mechanical keyboard thock" OR "single key press"` — Freesound CC0, Pixabay |
-| U06 | **Hover Micro-Blop** (`ui_hover_blop`) | 500 Hz – 2.8 kHz | 30 – 65 ms | -20 to -16 dBFS | 0 ms on hover highlight | `"subtle hover sound" OR "minimal ui blip"` — Mixkit, Wyzowl SFX Kit |
-| U07 | **Modal Card Slide-In** (`ui_modal_slide`) | 350 Hz – 4.0 kHz | 90 – 160 ms | -17 to -13 dBFS | -40 ms pre-settle | `"ui slide transition" OR "soft card pop"` — Mixkit, Pixabay, Epidemic |
-| U08 | **Success Checkmark Ping** (`ui_success_ping`) | 900 Hz – 6.5 kHz | 160 – 340 ms | -14 to -10 dBFS | 0 ms on check stroke end | `"minimal success chime" OR "ui confirm ping"` — Mixkit, Pixabay, Zapsplat |
-| U09 | **Notification Bubble Pop** (`ui_notif_pop`) | 450 Hz – 4.5 kHz | 80 – 150 ms | -15 to -11 dBFS | 0 ms on toast appear | `"message notification pop" OR "bubble pop ui"` — Mixkit, Pixabay, Freesound CC0 |
-| U10 | **Scroll Wheel Ratchet** (`ui_scroll_ratchet`) | 700 Hz – 5.0 kHz | 20 – 45 ms | -19 to -15 dBFS | 0 ms per detent tick | `"scroll wheel click" OR "dial ratchet"` — Freesound CC0, Sonniss GDC, Wyzowl |
-| U11 | **Drag-and-Drop Snap** (`ui_drop_snap`) | 300 Hz – 3.8 kHz | 50 – 110 ms | -15 to -11 dBFS | 0 ms on magnetic lock | `"ui snap" OR "magnetic click lock"` — Wyzowl SFX Kit, Mixkit, Pixabay |
-| U12 | **Soft Error / Reject Buzz** (`ui_reject_double`) | 180 Hz – 1.6 kHz | 110 – 190 ms | -15 to -11 dBFS | 0 ms on shake frame 1 | `"subtle ui error" OR "muted double thud"` — Mixkit, Pixabay, Zapsplat |
+| U01 | **Apple-Style Taptic Tick** (`ui_taptic_tick`) | 800 Hz – 4.5 kHz | 15 – 45 ms | -16 to -12 dBFS | 0 ms on toggle/snap | `"haptic tick" OR "subtle ui tap"`: Wyzowl SFX Kit, Mixkit, Freesound CC0 |
+| U02 | **Crisp Mouse Click** (`ui_mouse_click`) | 1.2 kHz – 8.0 kHz | 25 – 60 ms | -15 to -11 dBFS | 0 ms on cursor press | `"mouse click clean" OR "single click"`: Freesound CC0, Mixkit, Pixabay |
+| U03 | **Soft Silicone Button Tap** (`ui_silicone_tap`) | 400 Hz – 3.2 kHz | 35 – 75 ms | -16 to -12 dBFS | 0 ms on button depress | `"soft button press" OR "ui tap muted"`: Wyzowl SFX Kit, Pixabay, Mixkit |
+| U04 | **Toggle Switch On/Off** (`ui_toggle_switch`) | 600 Hz – 5.5 kHz | 45 – 95 ms | -15 to -11 dBFS | 0 ms on state flip | `"ui toggle switch" OR "interface switch"`: Mixkit, Wyzowl SFX Kit, Zapsplat |
+| U05 | **Mechanical Keycap Thock** (`ui_keycap_thock`) | 220 Hz – 4.2 kHz | 40 – 85 ms | -16 to -12 dBFS | 0 ms per typed char | `"mechanical keyboard thock" OR "single key press"`: Freesound CC0, Pixabay |
+| U06 | **Hover Micro-Blop** (`ui_hover_blop`) | 500 Hz – 2.8 kHz | 30 – 65 ms | -20 to -16 dBFS | 0 ms on hover highlight | `"subtle hover sound" OR "minimal ui blip"`: Mixkit, Wyzowl SFX Kit |
+| U07 | **Modal Card Slide-In** (`ui_modal_slide`) | 350 Hz – 4.0 kHz | 90 – 160 ms | -17 to -13 dBFS | -40 ms pre-settle | `"ui slide transition" OR "soft card pop"`: Mixkit, Pixabay, Epidemic |
+| U08 | **Success Checkmark Ping** (`ui_success_ping`) | 900 Hz – 6.5 kHz | 160 – 340 ms | -14 to -10 dBFS | 0 ms on check stroke end | `"minimal success chime" OR "ui confirm ping"`: Mixkit, Pixabay, Zapsplat |
+| U09 | **Notification Bubble Pop** (`ui_notif_pop`) | 450 Hz – 4.5 kHz | 80 – 150 ms | -15 to -11 dBFS | 0 ms on toast appear | `"message notification pop" OR "bubble pop ui"`: Mixkit, Pixabay, Freesound CC0 |
+| U10 | **Scroll Wheel Ratchet** (`ui_scroll_ratchet`) | 700 Hz – 5.0 kHz | 20 – 45 ms | -19 to -15 dBFS | 0 ms per detent tick | `"scroll wheel click" OR "dial ratchet"`: Freesound CC0, Sonniss GDC, Wyzowl |
+| U11 | **Drag-and-Drop Snap** (`ui_drop_snap`) | 300 Hz – 3.8 kHz | 50 – 110 ms | -15 to -11 dBFS | 0 ms on magnetic lock | `"ui snap" OR "magnetic click lock"`: Wyzowl SFX Kit, Mixkit, Pixabay |
+| U12 | **Soft Error / Reject Buzz** (`ui_reject_double`) | 180 Hz – 1.6 kHz | 110 – 190 ms | -15 to -11 dBFS | 0 ms on shake frame 1 | `"subtle ui error" OR "muted double thud"`: Mixkit, Pixabay, Zapsplat |
 
 ---
 
@@ -474,16 +474,16 @@ ffmpeg -hide_banner -y \
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
-| M01 | **DSLR Mechanical Shutter** (`mech_camera_shutter`) | 400 Hz – 9.5 kHz | 90 – 180 ms | -13 to -9 dBFS | 0 ms on freeze-frame cut | `"camera shutter click" OR "dslr shutter"` — Freesound CC0, Mixkit, Pixabay |
-| M02 | **35mm Film Advance / Gate** (`mech_film_advance`) | 300 Hz – 6.5 kHz | 150 – 320 ms | -16 to -12 dBFS | -60 ms pre-cut | `"film camera wind" OR "35mm projector click"` — Freesound CC0, Sonniss GDC |
-| M03 | **Precision Lens Focus Whir** (`mech_lens_focus`) | 250 Hz – 3.8 kHz | 180 – 420 ms | -18 to -14 dBFS | 0 ms on DoF rack start | `"camera lens motor" OR "autofocus whir"` — Freesound CC0, Sonniss GDC |
-| M04 | **Micro 3D Servo Whir** (`mech_servo_micro`) | 300 Hz – 5.5 kHz | 160 – 380 ms | -16 to -12 dBFS | 0 ms on robotic hinge move | `"small servo motor" OR "robotic actuator"` — Sonniss GDC, Freesound CC0, Pixabay |
-| M05 | **Heavy Hydraulic Lock** (`mech_hydraulic_lock`) | 70 Hz – 3.5 kHz | 220 – 480 ms | -13 to -9 dBFS | 0 ms on 3D chassis seat | `"hydraulic latch" OR "heavy mechanical lock"` — Sonniss GDC, Pixabay |
-| M06 | **Watch Escapement Gear** (`mech_watch_gear`) | 1.5 kHz – 10.0 kHz | 80 – 220 ms | -18 to -14 dBFS | 0 ms on micro rotation | `"watch mechanism" OR "clockwork gears"` — Freesound CC0, Sonniss GDC |
-| M07 | **Aluminum Latch Snap** (`mech_metal_latch`) | 600 Hz – 8.5 kHz | 60 – 130 ms | -14 to -10 dBFS | 0 ms on lid/bezel close | `"metal latch click" OR "precision snap"` — Sonniss GDC, Freesound CC0 |
-| M08 | **Pneumatic Air Release** (`mech_air_hiss`) | 900 Hz – 11.0 kHz | 180 – 420 ms | -17 to -13 dBFS | +20 ms post-lock settle | `"pneumatic hiss" OR "air valve release"` — Sonniss GDC, Freesound CC0, Pixabay |
-| M09 | **Rotary Dial Detent Series** (`mech_rotary_dial`) | 500 Hz – 6.0 kHz | 150 – 400 ms | -16 to -12 dBFS | 0 ms synced to rotation | `"rotary switch" OR "metal dial turn"` — Freesound CC0, Sonniss GDC |
-| M10 | **Magnetic Chassis Clack** (`mech_magnet_clack`) | 350 Hz – 6.5 kHz | 55 – 115 ms | -13 to -9 dBFS | 0 ms on MagSafe/module snap | `"magnet snap" OR "magnetic click"` — Freesound CC0, Wyzowl SFX Kit |
+| M01 | **DSLR Mechanical Shutter** (`mech_camera_shutter`) | 400 Hz – 9.5 kHz | 90 – 180 ms | -13 to -9 dBFS | 0 ms on freeze-frame cut | `"camera shutter click" OR "dslr shutter"`: Freesound CC0, Mixkit, Pixabay |
+| M02 | **35mm Film Advance / Gate** (`mech_film_advance`) | 300 Hz – 6.5 kHz | 150 – 320 ms | -16 to -12 dBFS | -60 ms pre-cut | `"film camera wind" OR "35mm projector click"`: Freesound CC0, Sonniss GDC |
+| M03 | **Precision Lens Focus Whir** (`mech_lens_focus`) | 250 Hz – 3.8 kHz | 180 – 420 ms | -18 to -14 dBFS | 0 ms on DoF rack start | `"camera lens motor" OR "autofocus whir"`: Freesound CC0, Sonniss GDC |
+| M04 | **Micro 3D Servo Whir** (`mech_servo_micro`) | 300 Hz – 5.5 kHz | 160 – 380 ms | -16 to -12 dBFS | 0 ms on robotic hinge move | `"small servo motor" OR "robotic actuator"`: Sonniss GDC, Freesound CC0, Pixabay |
+| M05 | **Heavy Hydraulic Lock** (`mech_hydraulic_lock`) | 70 Hz – 3.5 kHz | 220 – 480 ms | -13 to -9 dBFS | 0 ms on 3D chassis seat | `"hydraulic latch" OR "heavy mechanical lock"`: Sonniss GDC, Pixabay |
+| M06 | **Watch Escapement Gear** (`mech_watch_gear`) | 1.5 kHz – 10.0 kHz | 80 – 220 ms | -18 to -14 dBFS | 0 ms on micro rotation | `"watch mechanism" OR "clockwork gears"`: Freesound CC0, Sonniss GDC |
+| M07 | **Aluminum Latch Snap** (`mech_metal_latch`) | 600 Hz – 8.5 kHz | 60 – 130 ms | -14 to -10 dBFS | 0 ms on lid/bezel close | `"metal latch click" OR "precision snap"`: Sonniss GDC, Freesound CC0 |
+| M08 | **Pneumatic Air Release** (`mech_air_hiss`) | 900 Hz – 11.0 kHz | 180 – 420 ms | -17 to -13 dBFS | +20 ms post-lock settle | `"pneumatic hiss" OR "air valve release"`: Sonniss GDC, Freesound CC0, Pixabay |
+| M09 | **Rotary Dial Detent Series** (`mech_rotary_dial`) | 500 Hz – 6.0 kHz | 150 – 400 ms | -16 to -12 dBFS | 0 ms synced to rotation | `"rotary switch" OR "metal dial turn"`: Freesound CC0, Sonniss GDC |
+| M10 | **Magnetic Chassis Clack** (`mech_magnet_clack`) | 350 Hz – 6.5 kHz | 55 – 115 ms | -13 to -9 dBFS | 0 ms on MagSafe/module snap | `"magnet snap" OR "magnetic click"`: Freesound CC0, Wyzowl SFX Kit |
 
 ---
 
@@ -491,16 +491,16 @@ ffmpeg -hide_banner -y \
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
-| F01 | **Graphite Pencil Sketch Stroke** (`foley_pencil_stroke`) | 1.0 kHz – 10.0 kHz | 180 – 520 ms | -17 to -13 dBFS | 0 ms on SVG draw-on start | `"pencil writing paper" OR "graphite sketch"` — Freesound CC0, Pixabay, Zapsplat |
-| F02 | **Fountain / Ink Nib Scratch** (`foley_ink_nib`) | 1.5 kHz – 11.5 kHz | 140 – 380 ms | -18 to -14 dBFS | 0 ms on ink line reveal | `"fountain pen scratch" OR "ink pen draw"` — Freesound CC0, Sonniss GDC |
-| F03 | **Sumi / Wet Brush Sweep** (`foley_brush_sweep`) | 450 Hz – 6.5 kHz | 200 – 460 ms | -16 to -12 dBFS | -40 ms pre-stroke crest | `"paint brush stroke" OR "calligraphy brush"` — Freesound CC0, Pixabay |
-| F04 | **Highlighter Marker Swipe** (`foley_marker_swipe`) | 600 Hz – 7.0 kHz | 220 – 420 ms | -15 to -11 dBFS | 0 ms on highlight wipe | `"marker on paper" OR "highlighter swipe"` — Freesound CC0, Mixkit, Pixabay |
-| F05 | **Heavy Stock Page Turn** (`foley_page_turn`) | 350 Hz – 8.0 kHz | 240 – 500 ms | -15 to -11 dBFS | -90 ms pre-scene flip | `"page turn paper" OR "book page flip"` — Freesound CC0, Mixkit, Pixabay |
-| F06 | **Paper Tear / Collage Rip** (`foley_paper_rip`) | 500 Hz – 9.5 kHz | 160 – 380 ms | -14 to -10 dBFS | 0 ms on cutout reveal | `"paper rip" OR "cardboard tear"` — Freesound CC0, Pixabay, Zapsplat |
-| F07 | **Paper Crumple / Texture** (`foley_paper_crumple`) | 600 Hz – 10.0 kHz | 200 – 450 ms | -17 to -13 dBFS | 0 ms on paper morph | `"paper crumple" OR "crinkle foley"` — Freesound CC0, Pixabay |
-| F08 | **Cardstock Desk Slide** (`foley_card_slide`) | 300 Hz – 5.5 kHz | 140 – 300 ms | -16 to -12 dBFS | -50 ms pre-card settle | `"card slide table" OR "paper slide"` — Freesound CC0, Wyzowl SFX Kit |
-| F09 | **Rubber Stamp Thump** (`foley_stamp_thump`) | 120 Hz – 2.8 kHz | 90 – 180 ms | -13 to -9 dBFS | 0 ms on badge/label stamp | `"rubber stamp" OR "ink stamp hit"` — Freesound CC0, Mixkit, Zapsplat |
-| F10 | **Chalk / Charcoal Shade** (`foley_chalk_shade`) | 900 Hz – 8.5 kHz | 200 – 480 ms | -18 to -14 dBFS | 0 ms on shading pass | `"chalk on board" OR "charcoal drawing"` — Freesound CC0, Pixabay |
+| F01 | **Graphite Pencil Sketch Stroke** (`foley_pencil_stroke`) | 1.0 kHz – 10.0 kHz | 180 – 520 ms | -17 to -13 dBFS | 0 ms on SVG draw-on start | `"pencil writing paper" OR "graphite sketch"`: Freesound CC0, Pixabay, Zapsplat |
+| F02 | **Fountain / Ink Nib Scratch** (`foley_ink_nib`) | 1.5 kHz – 11.5 kHz | 140 – 380 ms | -18 to -14 dBFS | 0 ms on ink line reveal | `"fountain pen scratch" OR "ink pen draw"`: Freesound CC0, Sonniss GDC |
+| F03 | **Sumi / Wet Brush Sweep** (`foley_brush_sweep`) | 450 Hz – 6.5 kHz | 200 – 460 ms | -16 to -12 dBFS | -40 ms pre-stroke crest | `"paint brush stroke" OR "calligraphy brush"`: Freesound CC0, Pixabay |
+| F04 | **Highlighter Marker Swipe** (`foley_marker_swipe`) | 600 Hz – 7.0 kHz | 220 – 420 ms | -15 to -11 dBFS | 0 ms on highlight wipe | `"marker on paper" OR "highlighter swipe"`: Freesound CC0, Mixkit, Pixabay |
+| F05 | **Heavy Stock Page Turn** (`foley_page_turn`) | 350 Hz – 8.0 kHz | 240 – 500 ms | -15 to -11 dBFS | -90 ms pre-scene flip | `"page turn paper" OR "book page flip"`: Freesound CC0, Mixkit, Pixabay |
+| F06 | **Paper Tear / Collage Rip** (`foley_paper_rip`) | 500 Hz – 9.5 kHz | 160 – 380 ms | -14 to -10 dBFS | 0 ms on cutout reveal | `"paper rip" OR "cardboard tear"`: Freesound CC0, Pixabay, Zapsplat |
+| F07 | **Paper Crumple / Texture** (`foley_paper_crumple`) | 600 Hz – 10.0 kHz | 200 – 450 ms | -17 to -13 dBFS | 0 ms on paper morph | `"paper crumple" OR "crinkle foley"`: Freesound CC0, Pixabay |
+| F08 | **Cardstock Desk Slide** (`foley_card_slide`) | 300 Hz – 5.5 kHz | 140 – 300 ms | -16 to -12 dBFS | -50 ms pre-card settle | `"card slide table" OR "paper slide"`: Freesound CC0, Wyzowl SFX Kit |
+| F09 | **Rubber Stamp Thump** (`foley_stamp_thump`) | 120 Hz – 2.8 kHz | 90 – 180 ms | -13 to -9 dBFS | 0 ms on badge/label stamp | `"rubber stamp" OR "ink stamp hit"`: Freesound CC0, Mixkit, Zapsplat |
+| F10 | **Chalk / Charcoal Shade** (`foley_chalk_shade`) | 900 Hz – 8.5 kHz | 200 – 480 ms | -18 to -14 dBFS | 0 ms on shading pass | `"chalk on board" OR "charcoal drawing"`: Freesound CC0, Pixabay |
 
 ---
 
@@ -508,16 +508,16 @@ ffmpeg -hide_banner -y \
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
-| G01 | **Crystal Glass Clink** (`glass_crystal_clink`) | 2.0 kHz – 12.0 kHz | 180 – 450 ms | -16 to -12 dBFS | 0 ms on specular flash | `"crystal glass clink" OR "delicate glass ping"` — Freesound CC0, Sonniss GDC |
-| G02 | **Frosted Glass Slide** (`glass_frosted_slide`) | 800 Hz – 7.0 kHz | 160 – 320 ms | -17 to -13 dBFS | -60 ms pre-panel settle | `"glass slide smooth" OR "frosted glass foley"` — Sonniss GDC, Freesound CC0 |
-| G03 | **Prism Refraction Shimmer** (`glass_prism_shimmer`) | 1.8 kHz – 14.0 kHz | 400 – 950 ms | -17 to -13 dBFS | -80 ms pre-caustic peak | `"glass shimmer" OR "crystal sparkle"` — Pixabay, Mixkit, Sonniss GDC |
-| G04 | **Ceramic Tile Tap** (`glass_ceramic_tap`) | 900 Hz – 7.5 kHz | 60 – 140 ms | -15 to -11 dBFS | 0 ms on 3D object tap | `"ceramic tap" OR "porcelain click"` — Freesound CC0, Sonniss GDC |
-| G05 | **Brushed Titanium Ring** (`glass_titanium_ring`) | 1.2 kHz – 10.5 kHz | 300 – 750 ms | -16 to -12 dBFS | 0 ms on bevel highlight | `"metallic resonance" OR "titanium ping"` — Sonniss GDC, Freesound CC0 |
-| G06 | **Singing Bowl Harmonic** (`glass_bowl_harmonic`) | 400 Hz – 6.0 kHz | 800 – 2,200 ms | -18 to -14 dBFS | 0 ms on calm reveal | `"glass harp" OR "singing bowl tone"` — Freesound CC0, Pixabay |
-| G07 | **Subtle Ice / Crystal Crack** (`glass_micro_crack`) | 1.5 kHz – 12.0 kHz | 90 – 220 ms | -15 to -11 dBFS | 0 ms on fracture frame | `"ice crack small" OR "glass stress crack"` — Sonniss GDC, Freesound CC0 |
-| G08 | **Metallic Sheen Sweep** (`glass_metal_sheen`) | 1.4 kHz – 11.0 kHz | 260 – 520 ms | -17 to -13 dBFS | -100 ms pre-glint peak | `"metallic shimmer sweep" OR "chrome glint"` — Sonniss GDC, Pixabay, Epidemic |
-| G09 | **Water Drop / Liquid Bead** (`glass_liquid_drop`) | 500 Hz – 4.5 kHz | 70 – 160 ms | -16 to -12 dBFS | 0 ms on liquid morph | `"single water drop" OR "clean droplet"` — Freesound CC0, Mixkit, Pixabay |
-| G10 | **Wind Chime / Air Sparkle** (`glass_air_sparkle`) | 2.5 kHz – 14.0 kHz | 350 – 800 ms | -19 to -15 dBFS | 0 ms on magic/AI reveal | `"subtle sparkle chime" OR "high shimmer"` — Mixkit, Pixabay, Freesound CC0 |
+| G01 | **Crystal Glass Clink** (`glass_crystal_clink`) | 2.0 kHz – 12.0 kHz | 180 – 450 ms | -16 to -12 dBFS | 0 ms on specular flash | `"crystal glass clink" OR "delicate glass ping"`: Freesound CC0, Sonniss GDC |
+| G02 | **Frosted Glass Slide** (`glass_frosted_slide`) | 800 Hz – 7.0 kHz | 160 – 320 ms | -17 to -13 dBFS | -60 ms pre-panel settle | `"glass slide smooth" OR "frosted glass foley"`: Sonniss GDC, Freesound CC0 |
+| G03 | **Prism Refraction Shimmer** (`glass_prism_shimmer`) | 1.8 kHz – 14.0 kHz | 400 – 950 ms | -17 to -13 dBFS | -80 ms pre-caustic peak | `"glass shimmer" OR "crystal sparkle"`: Pixabay, Mixkit, Sonniss GDC |
+| G04 | **Ceramic Tile Tap** (`glass_ceramic_tap`) | 900 Hz – 7.5 kHz | 60 – 140 ms | -15 to -11 dBFS | 0 ms on 3D object tap | `"ceramic tap" OR "porcelain click"`: Freesound CC0, Sonniss GDC |
+| G05 | **Brushed Titanium Ring** (`glass_titanium_ring`) | 1.2 kHz – 10.5 kHz | 300 – 750 ms | -16 to -12 dBFS | 0 ms on bevel highlight | `"metallic resonance" OR "titanium ping"`: Sonniss GDC, Freesound CC0 |
+| G06 | **Singing Bowl Harmonic** (`glass_bowl_harmonic`) | 400 Hz – 6.0 kHz | 800 – 2,200 ms | -18 to -14 dBFS | 0 ms on calm reveal | `"glass harp" OR "singing bowl tone"`: Freesound CC0, Pixabay |
+| G07 | **Subtle Ice / Crystal Crack** (`glass_micro_crack`) | 1.5 kHz – 12.0 kHz | 90 – 220 ms | -15 to -11 dBFS | 0 ms on fracture frame | `"ice crack small" OR "glass stress crack"`: Sonniss GDC, Freesound CC0 |
+| G08 | **Metallic Sheen Sweep** (`glass_metal_sheen`) | 1.4 kHz – 11.0 kHz | 260 – 520 ms | -17 to -13 dBFS | -100 ms pre-glint peak | `"metallic shimmer sweep" OR "chrome glint"`: Sonniss GDC, Pixabay, Epidemic |
+| G09 | **Water Drop / Liquid Bead** (`glass_liquid_drop`) | 500 Hz – 4.5 kHz | 70 – 160 ms | -16 to -12 dBFS | 0 ms on liquid morph | `"single water drop" OR "clean droplet"`: Freesound CC0, Mixkit, Pixabay |
+| G10 | **Wind Chime / Air Sparkle** (`glass_air_sparkle`) | 2.5 kHz – 14.0 kHz | 350 – 800 ms | -19 to -15 dBFS | 0 ms on magic/AI reveal | `"subtle sparkle chime" OR "high shimmer"`: Mixkit, Pixabay, Freesound CC0 |
 
 ---
 
@@ -525,16 +525,16 @@ ffmpeg -hide_banner -y \
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
-| D01 | **Digital Micro-Glitch Burst** (`data_micro_glitch`) | 600 Hz – 12.0 kHz | 50 – 140 ms | -15 to -11 dBFS | 0 ms on RGB split frame | `"short digital glitch" OR "micro glitch"` — Mixkit, Pixabay, Sonniss GDC |
-| D02 | **VHS / Tape Tracking Tear** (`data_tape_tear`) | 250 Hz – 8.5 kHz | 110 – 260 ms | -16 to -12 dBFS | -30 ms pre-cut | `"vhs glitch" OR "tape static burst"` — Freesound CC0, Pixabay, Mixkit |
-| D03 | **Data Stream Telemetry** (`data_telemetry_burst`) | 1.2 kHz – 9.0 kHz | 180 – 450 ms | -18 to -14 dBFS | 0 ms on number roll-up | `"data processing sound" OR "computer telemetry"` — Pixabay, Sonniss GDC |
-| D04 | **CRT Power-On Zap** (`data_crt_poweron`) | 150 Hz – 11.0 kHz | 140 – 320 ms | -15 to -11 dBFS | 0 ms on screen flash | `"crt tv turn on" OR "screen static zap"` — Freesound CC0, Pixabay |
-| D05 | **Bitcrush Frame Stutter** (`data_bitcrush_stutter`) | 400 Hz – 9.5 kHz | 80 – 200 ms | -15 to -11 dBFS | 0 ms on 2-frame stutter | `"bitcrush glitch" OR "digital stutter"` — Sonniss GDC, Pixabay, Mixkit |
-| D06 | **Radio Dial Static Flick** (`data_radio_flick`) | 700 Hz – 8.0 kHz | 60 – 150 ms | -17 to -13 dBFS | -20 ms pre-cut | `"radio static short" OR "white noise flick"` — Freesound CC0, Mixkit |
-| D07 | **Barcode / Laser Scan Beep** (`data_laser_scan`) | 1.5 kHz – 7.0 kHz | 90 – 220 ms | -17 to -13 dBFS | 0 ms on scanline sweep | `"scanner sweep" OR "sci-fi scan"` — Mixkit, Pixabay, Sonniss GDC |
-| D08 | **Electric Arc Micro-Spark** (`data_arc_spark`) | 1.0 kHz – 12.0 kHz | 70 – 180 ms | -15 to -11 dBFS | 0 ms on energy flash | `"electric spark short" OR "short zap"` — Sonniss GDC, Freesound CC0, Pixabay |
-| D09 | **Terminal / Code Cascade** (`data_code_cascade`) | 800 Hz – 6.5 kHz | 220 – 600 ms | -19 to -15 dBFS | 0 ms on text decode | `"matrix text decode" OR "rapid typing data"` — Pixabay, Freesound CC0 |
-| D10 | **Signal Drop / Power-Down** (`data_power_down`) | 90 Hz – 4.0 kHz | 250 – 550 ms | -15 to -11 dBFS | 0 ms on shutdown fade | `"power down synth" OR "machine shut off"` — Mixkit, Pixabay, Sonniss GDC |
+| D01 | **Digital Micro-Glitch Burst** (`data_micro_glitch`) | 600 Hz – 12.0 kHz | 50 – 140 ms | -15 to -11 dBFS | 0 ms on RGB split frame | `"short digital glitch" OR "micro glitch"`: Mixkit, Pixabay, Sonniss GDC |
+| D02 | **VHS / Tape Tracking Tear** (`data_tape_tear`) | 250 Hz – 8.5 kHz | 110 – 260 ms | -16 to -12 dBFS | -30 ms pre-cut | `"vhs glitch" OR "tape static burst"`: Freesound CC0, Pixabay, Mixkit |
+| D03 | **Data Stream Telemetry** (`data_telemetry_burst`) | 1.2 kHz – 9.0 kHz | 180 – 450 ms | -18 to -14 dBFS | 0 ms on number roll-up | `"data processing sound" OR "computer telemetry"`: Pixabay, Sonniss GDC |
+| D04 | **CRT Power-On Zap** (`data_crt_poweron`) | 150 Hz – 11.0 kHz | 140 – 320 ms | -15 to -11 dBFS | 0 ms on screen flash | `"crt tv turn on" OR "screen static zap"`: Freesound CC0, Pixabay |
+| D05 | **Bitcrush Frame Stutter** (`data_bitcrush_stutter`) | 400 Hz – 9.5 kHz | 80 – 200 ms | -15 to -11 dBFS | 0 ms on 2-frame stutter | `"bitcrush glitch" OR "digital stutter"`: Sonniss GDC, Pixabay, Mixkit |
+| D06 | **Radio Dial Static Flick** (`data_radio_flick`) | 700 Hz – 8.0 kHz | 60 – 150 ms | -17 to -13 dBFS | -20 ms pre-cut | `"radio static short" OR "white noise flick"`: Freesound CC0, Mixkit |
+| D07 | **Barcode / Laser Scan Beep** (`data_laser_scan`) | 1.5 kHz – 7.0 kHz | 90 – 220 ms | -17 to -13 dBFS | 0 ms on scanline sweep | `"scanner sweep" OR "sci-fi scan"`: Mixkit, Pixabay, Sonniss GDC |
+| D08 | **Electric Arc Micro-Spark** (`data_arc_spark`) | 1.0 kHz – 12.0 kHz | 70 – 180 ms | -15 to -11 dBFS | 0 ms on energy flash | `"electric spark short" OR "short zap"`: Sonniss GDC, Freesound CC0, Pixabay |
+| D09 | **Terminal / Code Cascade** (`data_code_cascade`) | 800 Hz – 6.5 kHz | 220 – 600 ms | -19 to -15 dBFS | 0 ms on text decode | `"matrix text decode" OR "rapid typing data"`: Pixabay, Freesound CC0 |
+| D10 | **Signal Drop / Power-Down** (`data_power_down`) | 90 Hz – 4.0 kHz | 250 – 550 ms | -15 to -11 dBFS | 0 ms on shutdown fade | `"power down synth" OR "machine shut off"`: Mixkit, Pixabay, Sonniss GDC |
 
 ---
 
@@ -542,16 +542,16 @@ ffmpeg -hide_banner -y \
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
-| C01 | **Clean Bubble Pop** (`pop_clean_bubble`) | 350 Hz – 3.5 kHz | 55 – 115 ms | -14 to -10 dBFS | 0 ms on scale-in peak | `"bubble pop" OR "clean pop sound"` — Mixkit, Pixabay, Wyzowl SFX Kit |
-| C02 | **Cork / Plop Pop** (`pop_cork_plop`) | 250 Hz – 2.8 kHz | 65 – 130 ms | -14 to -10 dBFS | 0 ms on icon overshoot | `"mouth pop" OR "cork plop"` — Freesound CC0, Zapsplat, Mixkit |
-| C03 | **Marimba / Woodblock Pluck** (`pop_marimba_pluck`) | 300 Hz – 4.0 kHz | 90 – 200 ms | -15 to -11 dBFS | 0 ms per staggered node | `"woodblock pop" OR "marimba note short"` — Freesound CC0, Pixabay, Mixkit |
-| C04 | **Pizzicato String Pluck** (`pop_pizzicato`) | 220 Hz – 3.8 kHz | 110 – 240 ms | -15 to -11 dBFS | 0 ms on infographic bullet | `"pizzicato pluck" OR "playful string pluck"` — Freesound CC0, Pixabay |
-| C05 | **Subtle Elastic Boing** (`pop_elastic_boing`) | 180 Hz – 2.5 kHz | 140 – 300 ms | -15 to -11 dBFS | 0 ms on squash-and-stretch | `"soft boing" OR "elastic bounce"` — Zapsplat, Mixkit, Pixabay |
-| C06 | **Ascending Pop Cascade** (`pop_cascade_up`) | 400 Hz – 4.8 kHz | 220 – 450 ms | -15 to -11 dBFS | 0 ms on 3-item stagger | `"rising pops" OR "ascending blips"` — Mixkit, Wyzowl SFX Kit, Pixabay |
-| C07 | **Descending Shrinking Blop** (`pop_shrink_down`) | 250 Hz – 3.0 kHz | 100 – 190 ms | -16 to -12 dBFS | 0 ms on scale-to-zero exit | `"downward pop" OR "disappear blop"` — Mixkit, Zapsplat, Pixabay |
-| C08 | **Cartoon Zip / Fast Slide** (`pop_zip_slide`) | 500 Hz – 6.0 kHz | 100 – 200 ms | -15 to -11 dBFS | -40 ms pre-move | `"cartoon zip" OR "fast slide whistle"` — Zapsplat, Pixabay, Freesound CC0 |
-| C09 | **Lightbulb / Idea Ding** (`pop_idea_ding`) | 1.2 kHz – 8.5 kHz | 220 – 500 ms | -14 to -10 dBFS | 0 ms on insight reveal | `"idea ding" OR "bright bell ping"` — Mixkit, Pixabay, Zapsplat |
-| C10 | **Playful Finger Snap** (`pop_finger_snap`) | 600 Hz – 8.0 kHz | 60 – 120 ms | -13 to -9 dBFS | 0 ms on instant swap | `"finger snap clean" OR "dry snap"` — Freesound CC0, Pixabay, Mixkit |
+| C01 | **Clean Bubble Pop** (`pop_clean_bubble`) | 350 Hz – 3.5 kHz | 55 – 115 ms | -14 to -10 dBFS | 0 ms on scale-in peak | `"bubble pop" OR "clean pop sound"`: Mixkit, Pixabay, Wyzowl SFX Kit |
+| C02 | **Cork / Plop Pop** (`pop_cork_plop`) | 250 Hz – 2.8 kHz | 65 – 130 ms | -14 to -10 dBFS | 0 ms on icon overshoot | `"mouth pop" OR "cork plop"`: Freesound CC0, Zapsplat, Mixkit |
+| C03 | **Marimba / Woodblock Pluck** (`pop_marimba_pluck`) | 300 Hz – 4.0 kHz | 90 – 200 ms | -15 to -11 dBFS | 0 ms per staggered node | `"woodblock pop" OR "marimba note short"`: Freesound CC0, Pixabay, Mixkit |
+| C04 | **Pizzicato String Pluck** (`pop_pizzicato`) | 220 Hz – 3.8 kHz | 110 – 240 ms | -15 to -11 dBFS | 0 ms on infographic bullet | `"pizzicato pluck" OR "playful string pluck"`: Freesound CC0, Pixabay |
+| C05 | **Subtle Elastic Boing** (`pop_elastic_boing`) | 180 Hz – 2.5 kHz | 140 – 300 ms | -15 to -11 dBFS | 0 ms on squash-and-stretch | `"soft boing" OR "elastic bounce"`: Zapsplat, Mixkit, Pixabay |
+| C06 | **Ascending Pop Cascade** (`pop_cascade_up`) | 400 Hz – 4.8 kHz | 220 – 450 ms | -15 to -11 dBFS | 0 ms on 3-item stagger | `"rising pops" OR "ascending blips"`: Mixkit, Wyzowl SFX Kit, Pixabay |
+| C07 | **Descending Shrinking Blop** (`pop_shrink_down`) | 250 Hz – 3.0 kHz | 100 – 190 ms | -16 to -12 dBFS | 0 ms on scale-to-zero exit | `"downward pop" OR "disappear blop"`: Mixkit, Zapsplat, Pixabay |
+| C08 | **Cartoon Zip / Fast Slide** (`pop_zip_slide`) | 500 Hz – 6.0 kHz | 100 – 200 ms | -15 to -11 dBFS | -40 ms pre-move | `"cartoon zip" OR "fast slide whistle"`: Zapsplat, Pixabay, Freesound CC0 |
+| C09 | **Lightbulb / Idea Ding** (`pop_idea_ding`) | 1.2 kHz – 8.5 kHz | 220 – 500 ms | -14 to -10 dBFS | 0 ms on insight reveal | `"idea ding" OR "bright bell ping"`: Mixkit, Pixabay, Zapsplat |
+| C10 | **Playful Finger Snap** (`pop_finger_snap`) | 600 Hz – 8.0 kHz | 60 – 120 ms | -13 to -9 dBFS | 0 ms on instant swap | `"finger snap clean" OR "dry snap"`: Freesound CC0, Pixabay, Mixkit |
 
 ---
 
@@ -559,14 +559,14 @@ ffmpeg -hide_banner -y \
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
-| A01 | **Warm Studio Room Tone** (`amb_studio_room`) | 40 Hz – 1.2 kHz | 10,000+ ms (loop) | -34 to -28 dBFS | Continuous bed (-inf fade 300ms) | `"studio room tone" OR "quiet indoor ambience"` — Freesound CC0, Sonniss GDC |
-| A02 | **Deep Obsidian Sub-Drone** (`amb_obsidian_drone`) | 35 Hz – 320 Hz | 10,000+ ms (loop) | -28 to -22 dBFS | Continuous under 3D intro | `"dark minimal drone" OR "low ambient pad"` — Pixabay, Sonniss GDC, Freesound CC0 |
-| A03 | **Airy High-Tech Hum** (`amb_clean_tech`) | 80 Hz – 2.2 kHz | 10,000+ ms (loop) | -30 to -24 dBFS | Continuous under UI demo | `"clean lab ambience" OR "subtle tech hum"` — Sonniss GDC, Freesound CC0 |
-| A04 | **Analog Vinyl / Film Crackle** (`amb_film_crackle`) | 800 Hz – 10.0 kHz | 10,000+ ms (loop) | -32 to -26 dBFS | Continuous under editorial 2D | `"subtle vinyl crackle" OR "35mm film grain audio"` — Freesound CC0, Pixabay |
-| A05 | **Soft Wind / Outdoor Air** (`amb_soft_wind`) | 100 Hz – 3.0 kHz | 10,000+ ms (loop) | -30 to -24 dBFS | Continuous under narrative world | `"gentle wind ambience" OR "soft breeze"` — Freesound CC0, Pixabay, BBC (non-comm) |
-| A06 | **Distant Rain / Quiet Cafe** (`amb_rain_window`) | 200 Hz – 6.0 kHz | 10,000+ ms (loop) | -30 to -24 dBFS | Continuous under storytelling | `"soft rain window" OR "quiet studio rain"` — Freesound CC0, Pixabay |
-| A07 | **3D Space / Void Atmosphere** (`amb_space_void`) | 45 Hz – 1.8 kHz | 10,000+ ms (loop) | -28 to -22 dBFS | Continuous under 3D camera flight | `"deep space ambience" OR "ethereal void"` — Sonniss GDC, Pixabay, Freesound CC0 |
-| A08 | **Tension Heartbeat Bed** (`amb_tension_pulse`) | 40 Hz – 240 Hz | 8,000+ ms (loop) | -26 to -20 dBFS | Synced to BPM under cold open | `"subtle pulse drone" OR "minimal tension bed"` — Pixabay, Sonniss GDC, Epidemic |
+| A01 | **Warm Studio Room Tone** (`amb_studio_room`) | 40 Hz – 1.2 kHz | 10,000+ ms (loop) | -34 to -28 dBFS | Continuous bed (-inf fade 300ms) | `"studio room tone" OR "quiet indoor ambience"`: Freesound CC0, Sonniss GDC |
+| A02 | **Deep Obsidian Sub-Drone** (`amb_obsidian_drone`) | 35 Hz – 320 Hz | 10,000+ ms (loop) | -28 to -22 dBFS | Continuous under 3D intro | `"dark minimal drone" OR "low ambient pad"`: Pixabay, Sonniss GDC, Freesound CC0 |
+| A03 | **Airy High-Tech Hum** (`amb_clean_tech`) | 80 Hz – 2.2 kHz | 10,000+ ms (loop) | -30 to -24 dBFS | Continuous under UI demo | `"clean lab ambience" OR "subtle tech hum"`: Sonniss GDC, Freesound CC0 |
+| A04 | **Analog Vinyl / Film Crackle** (`amb_film_crackle`) | 800 Hz – 10.0 kHz | 10,000+ ms (loop) | -32 to -26 dBFS | Continuous under editorial 2D | `"subtle vinyl crackle" OR "35mm film grain audio"`: Freesound CC0, Pixabay |
+| A05 | **Soft Wind / Outdoor Air** (`amb_soft_wind`) | 100 Hz – 3.0 kHz | 10,000+ ms (loop) | -30 to -24 dBFS | Continuous under narrative world | `"gentle wind ambience" OR "soft breeze"`: Freesound CC0, Pixabay, BBC (non-comm) |
+| A06 | **Distant Rain / Quiet Cafe** (`amb_rain_window`) | 200 Hz – 6.0 kHz | 10,000+ ms (loop) | -30 to -24 dBFS | Continuous under storytelling | `"soft rain window" OR "quiet studio rain"`: Freesound CC0, Pixabay |
+| A07 | **3D Space / Void Atmosphere** (`amb_space_void`) | 45 Hz – 1.8 kHz | 10,000+ ms (loop) | -28 to -22 dBFS | Continuous under 3D camera flight | `"deep space ambience" OR "ethereal void"`: Sonniss GDC, Pixabay, Freesound CC0 |
+| A08 | **Tension Heartbeat Bed** (`amb_tension_pulse`) | 40 Hz – 240 Hz | 8,000+ ms (loop) | -26 to -20 dBFS | Synced to BPM under cold open | `"subtle pulse drone" OR "minimal tension bed"`: Pixabay, Sonniss GDC, Epidemic |
 
 ---
 
@@ -574,15 +574,15 @@ ffmpeg -hide_banner -y \
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
-| S01 | **Warm Analog Synth Resolve** (`sting_warm_resolve`) | 120 Hz – 5.0 kHz | 1,200 – 2,600 ms | -12 to -8 dBFS | 0 ms on logo lockup | `"warm logo sting" OR "minimal brand resolve"` — Mixkit, Pixabay, Epidemic |
-| S02 | **Two-Note Piano Brand Mark** (`sting_piano_duo`) | 180 Hz – 4.5 kHz | 1,400 – 2,800 ms | -13 to -9 dBFS | 0 ms on wordmark settle | `"minimal piano logo" OR "two note piano sting"` — Pixabay, Mixkit, Artlist |
-| S03 | **Glass Chord Harmonic Tail** (`sting_glass_chord`) | 350 Hz – 8.0 kHz | 1,500 – 3,000 ms | -14 to -10 dBFS | 0 ms on Apple/Linear end card | `"glass chord logo" OR "ethereal chime resolve"` — Pixabay, Sonniss GDC |
-| S04 | **Low Sub-Chord Authority** (`sting_sub_authority`) | 40 Hz – 1.8 kHz | 1,200 – 2,400 ms | -11 to -7 dBFS | 0 ms on dark monolith ident | `"cinematic logo hit" OR "deep brand sting"` — Sonniss GDC, Pixabay, Mixkit |
-| S05 | **Crisp Bell / Mallet Ident** (`sting_mallet_ident`) | 500 Hz – 7.0 kHz | 900 – 1,800 ms | -13 to -9 dBFS | 0 ms on playful 2D logo | `"marimba logo sting" OR "clean chime ident"` — Mixkit, Pixabay, Zapsplat |
-| S06 | **Plucked Acoustic Chord** (`sting_acoustic_chord`) | 160 Hz – 5.5 kHz | 1,200 – 2,500 ms | -14 to -10 dBFS | 0 ms on warm editorial outro | `"acoustic guitar logo" OR "warm harp chord"` — Pixabay, Freesound CC0 |
-| S07 | **Futuristic Synth Shimmer** (`sting_tech_shimmer`) | 200 Hz – 9.0 kHz | 1,000 – 2,200 ms | -13 to -9 dBFS | 0 ms on AI/product lockup | `"modern tech logo" OR "clean synth ident"` — Mixkit, Pixabay, Epidemic |
-| S08 | **Percussive Snap + Tail** (`sting_snap_tail`) | 150 Hz – 8.0 kHz | 700 – 1,500 ms | -12 to -8 dBFS | 0 ms on fast social outro | `"short percussive logo" OR "snappy brand sting"` — Mixkit, Pixabay, Zapsplat |
-| S09 | **Silent-Drop Single Ping** (`sting_solo_ping`) | 900 Hz – 6.5 kHz | 800 – 1,800 ms | -14 to -10 dBFS | +60 ms after music cuts dry | `"single minimalist ping" OR "clean bell note"` — Freesound CC0, Mixkit |
+| S01 | **Warm Analog Synth Resolve** (`sting_warm_resolve`) | 120 Hz – 5.0 kHz | 1,200 – 2,600 ms | -12 to -8 dBFS | 0 ms on logo lockup | `"warm logo sting" OR "minimal brand resolve"`: Mixkit, Pixabay, Epidemic |
+| S02 | **Two-Note Piano Brand Mark** (`sting_piano_duo`) | 180 Hz – 4.5 kHz | 1,400 – 2,800 ms | -13 to -9 dBFS | 0 ms on wordmark settle | `"minimal piano logo" OR "two note piano sting"`: Pixabay, Mixkit, Artlist |
+| S03 | **Glass Chord Harmonic Tail** (`sting_glass_chord`) | 350 Hz – 8.0 kHz | 1,500 – 3,000 ms | -14 to -10 dBFS | 0 ms on Apple/Linear end card | `"glass chord logo" OR "ethereal chime resolve"`: Pixabay, Sonniss GDC |
+| S04 | **Low Sub-Chord Authority** (`sting_sub_authority`) | 40 Hz – 1.8 kHz | 1,200 – 2,400 ms | -11 to -7 dBFS | 0 ms on dark monolith ident | `"cinematic logo hit" OR "deep brand sting"`: Sonniss GDC, Pixabay, Mixkit |
+| S05 | **Crisp Bell / Mallet Ident** (`sting_mallet_ident`) | 500 Hz – 7.0 kHz | 900 – 1,800 ms | -13 to -9 dBFS | 0 ms on playful 2D logo | `"marimba logo sting" OR "clean chime ident"`: Mixkit, Pixabay, Zapsplat |
+| S06 | **Plucked Acoustic Chord** (`sting_acoustic_chord`) | 160 Hz – 5.5 kHz | 1,200 – 2,500 ms | -14 to -10 dBFS | 0 ms on warm editorial outro | `"acoustic guitar logo" OR "warm harp chord"`: Pixabay, Freesound CC0 |
+| S07 | **Futuristic Synth Shimmer** (`sting_tech_shimmer`) | 200 Hz – 9.0 kHz | 1,000 – 2,200 ms | -13 to -9 dBFS | 0 ms on AI/product lockup | `"modern tech logo" OR "clean synth ident"`: Mixkit, Pixabay, Epidemic |
+| S08 | **Percussive Snap + Tail** (`sting_snap_tail`) | 150 Hz – 8.0 kHz | 700 – 1,500 ms | -12 to -8 dBFS | 0 ms on fast social outro | `"short percussive logo" OR "snappy brand sting"`: Mixkit, Pixabay, Zapsplat |
+| S09 | **Silent-Drop Single Ping** (`sting_solo_ping`) | 900 Hz – 6.5 kHz | 800 – 1,800 ms | -14 to -10 dBFS | +60 ms after music cuts dry | `"single minimalist ping" OR "clean bell note"`: Freesound CC0, Mixkit |
 
 ---
 
@@ -590,15 +590,15 @@ ffmpeg -hide_banner -y \
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
-| P01 | **Analog Clock Second Tick** (`perc_clock_tick`) | 800 Hz – 7.5 kHz | 25 – 60 ms | -16 to -12 dBFS | 0 ms on beat / counter step | `"clock tick clean" OR "minimal metronome"` — Freesound CC0, Mixkit, Pixabay |
-| P02 | **Countdown Sonar Pulse** (`perc_countdown_pulse`) | 500 Hz – 3.5 kHz | 120 – 240 ms | -14 to -10 dBFS | 0 ms on 3-2-1 numerals | `"countdown beep minimal" OR "sonar pulse"` — Mixkit, Pixabay, Zapsplat |
-| P03 | **Dry Rimshot / Stick Click** (`perc_rimshot_dry`) | 400 Hz – 8.0 kHz | 45 – 95 ms | -13 to -9 dBFS | 0 ms on kinetic word pop | `"dry rimshot" OR "drumstick click"` — Freesound CC0, Pixabay, Sonniss GDC |
-| P04 | **Tight Closed Hi-Hat Tick** (`perc_hihat_tick`) | 3.0 kHz – 14.0 kHz | 30 – 75 ms | -17 to -13 dBFS | 0 ms on 16th-note motion | `"tight closed hihat" OR "crisp hat tick"` — Freesound CC0, Pixabay |
-| P05 | **Muted Wood Metronome** (`perc_wood_metro`) | 450 Hz – 3.8 kHz | 35 – 80 ms | -16 to -12 dBFS | 0 ms on KPI / timeline tick | `"wood metronome" OR "claves click"` — Freesound CC0, Mixkit |
-| P06 | **Sub-Kick Heartbeat Pulse** (`perc_heartbeat_sub`) | 40 Hz – 180 Hz | 180 – 340 ms | -12 to -8 dBFS | 0 ms on suspense cut | `"deep heartbeat" OR "low bass pulse"` — Pixabay, Mixkit, Sonniss GDC |
-| P07 | **Fast Typewriter / Counter Ratchet** (`perc_counter_ratchet`) | 900 Hz – 7.0 kHz | 250 – 800 ms | -17 to -13 dBFS | 0 ms across KPI roll-up | `"counter roll ticks" OR "odometer click"` — Freesound CC0, Wyzowl SFX Kit |
-| P08 | **Crisp Clap / Group Snap** (`perc_crisp_clap`) | 500 Hz – 9.0 kHz | 80 – 170 ms | -12 to -8 dBFS | 0 ms on beat-flip cut | `"tight hand clap" OR "dry clap"` — Freesound CC0, Pixabay, Mixkit |
-| P09 | **Brush Snare Swish Accent** (`perc_brush_accent`) | 1.0 kHz – 11.0 kHz | 120 – 260 ms | -16 to -12 dBFS | -30 ms pre-editorial cut | `"jazz brush snare" OR "soft snare swish"` — Freesound CC0, Pixabay |
+| P01 | **Analog Clock Second Tick** (`perc_clock_tick`) | 800 Hz – 7.5 kHz | 25 – 60 ms | -16 to -12 dBFS | 0 ms on beat / counter step | `"clock tick clean" OR "minimal metronome"`: Freesound CC0, Mixkit, Pixabay |
+| P02 | **Countdown Sonar Pulse** (`perc_countdown_pulse`) | 500 Hz – 3.5 kHz | 120 – 240 ms | -14 to -10 dBFS | 0 ms on 3-2-1 numerals | `"countdown beep minimal" OR "sonar pulse"`: Mixkit, Pixabay, Zapsplat |
+| P03 | **Dry Rimshot / Stick Click** (`perc_rimshot_dry`) | 400 Hz – 8.0 kHz | 45 – 95 ms | -13 to -9 dBFS | 0 ms on kinetic word pop | `"dry rimshot" OR "drumstick click"`: Freesound CC0, Pixabay, Sonniss GDC |
+| P04 | **Tight Closed Hi-Hat Tick** (`perc_hihat_tick`) | 3.0 kHz – 14.0 kHz | 30 – 75 ms | -17 to -13 dBFS | 0 ms on 16th-note motion | `"tight closed hihat" OR "crisp hat tick"`: Freesound CC0, Pixabay |
+| P05 | **Muted Wood Metronome** (`perc_wood_metro`) | 450 Hz – 3.8 kHz | 35 – 80 ms | -16 to -12 dBFS | 0 ms on KPI / timeline tick | `"wood metronome" OR "claves click"`: Freesound CC0, Mixkit |
+| P06 | **Sub-Kick Heartbeat Pulse** (`perc_heartbeat_sub`) | 40 Hz – 180 Hz | 180 – 340 ms | -12 to -8 dBFS | 0 ms on suspense cut | `"deep heartbeat" OR "low bass pulse"`: Pixabay, Mixkit, Sonniss GDC |
+| P07 | **Fast Typewriter / Counter Ratchet** (`perc_counter_ratchet`) | 900 Hz – 7.0 kHz | 250 – 800 ms | -17 to -13 dBFS | 0 ms across KPI roll-up | `"counter roll ticks" OR "odometer click"`: Freesound CC0, Wyzowl SFX Kit |
+| P08 | **Crisp Clap / Group Snap** (`perc_crisp_clap`) | 500 Hz – 9.0 kHz | 80 – 170 ms | -12 to -8 dBFS | 0 ms on beat-flip cut | `"tight hand clap" OR "dry clap"`: Freesound CC0, Pixabay, Mixkit |
+| P09 | **Brush Snare Swish Accent** (`perc_brush_accent`) | 1.0 kHz – 11.0 kHz | 120 – 260 ms | -16 to -12 dBFS | -30 ms pre-editorial cut | `"jazz brush snare" OR "soft snare swish"`: Freesound CC0, Pixabay |
 
 ---
 
@@ -612,6 +612,23 @@ ffmpeg -hide_banner -y \
 - **Dead-air gaps mid-promo:** Unintended silence (>150 ms) kills momentum unless it is a deliberate pre-drop breath (≤400 ms).
 - **Forgetting `normalize=0` in FFmpeg `amix`:** Silently crushes bed loudness whenever you add more SFX inputs.
 
+## 9A. Voiceover (TTS / Human VO) Integration, Sidechain Ducking & Word-Synced Pacing
+
+When a motion video includes narration (YouTube explainers, product walkthroughs, narrated launch films), treat voiceover as the **primary rhythm anchor** above the music bed:
+
+### 1. Voiceover Loudness & Clarity Targets
+- Normalize and EQ the dry voiceover stem first: gentle high-pass at `80 Hz`, subtle presence lift (`+1.5 to +2.5 dB` around `3 kHz`), and de-ess if sibilant.
+- Target **-16.0 LUFS** integrated for the isolated voiceover track, then sum with ducked music + Foley so the final mastered program hits **-14.0 LUFS (±0.5 LU)** and **<= -1.0 dBTP**.
+
+### 2. Music Ducking Under Speech (-6 to -10 dB)
+- Never leave a full-volume music bed fighting narration. Apply automatic sidechain compression (`ffmpeg sidechaincompress` with `threshold=0.04:ratio=4:attack=20:release=250`) or keyframed volume envelopes that duck the music bed **-6 to -10 dB** whenever voiceover is active, and swell back up cleanly during 1.0 to 1.5 s visual payoff holds and the end card.
+
+### 3. Local & Cloud TTS Engines With Word-Boundary Alignment
+- **Natural local English VO:** `kokoro-82m` or `kokoro-onnx` (fast, clean studio cadence, zero API latency).
+- **Fast multilingual VO with word timestamps:** `edge-tts==7.2.8` (request explicit word boundaries) or **ElevenLabs** with timestamps API.
+- **Forced alignment fallback:** When using human voiceover or raw audio, run Whisper (`@remotion/whisper-webgpu` or `faster-whisper`) to export word-level JSON timestamps and drive both kinetic caption highlights and cut timing from the same source of truth.
+- **Breath-pause rule:** Insert **10 frames** (0.33 s) between sentences inside a paragraph and **30 frames** (1.0 s) at paragraph/scene boundaries so visual transitions breathe naturally instead of colliding with spoken words.
+
 ## 10. Pre-Ship Audio QA Checklist
 
 - [ ] Integrated loudness verified via `ebur128`: **−14.0 LUFS (±0.5 LU)**.
@@ -622,3 +639,4 @@ ffmpeg -hide_banner -y \
 - [ ] Zero raw synthesized beeps; all SFX are real, varied, royalty-free 48 kHz WAV samples.
 - [ ] Music bed holds cleanly under the end card and fades smoothly over the final 0.5–1.0 s.
 - [ ] SFX are attached per-action (leading transition cuts by 3–6 frames) and the music stem is fitted to the film length, running cleanly under the end card.
+- [ ] When voiceover is present: VO normalized to -16 LUFS, music sidechain-ducked -6 to -10 dB under speech, and breath pauses (10f/30f) aligned to visual cuts.

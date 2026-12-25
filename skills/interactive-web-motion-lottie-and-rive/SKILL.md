@@ -1,6 +1,6 @@
 ---
 name: Interactive Web Motion, Lottie, and Rive
-description: Use when designing or implementing interactive 60fps web animations, scroll-linked storytelling, micro-interactions, Lottie/Rive embeds, or accessible reduced-motion states with CSS, GSAP, or Motion.
+description: Design and implement 60fps interactive web motion using dotLottie v2.0 (Rust/WASM with themes and state machines), Rive View Models and Data Binding, scroll-linked storytelling, and WCAG 2.2 AA reduced motion.
 ---
 
 # Interactive Web Motion, Lottie, and Rive
@@ -21,7 +21,7 @@ Measured gzipped JS footprint in production Vite builds (2026 benchmarks):
 
 **Hard performance budgets:**
 - Total animation JS (runtime + timeline code): **≤ 40 KB gzipped** on marketing landing pages.
-- Individual `.lottie` or `.riv` asset file: **≤ 80 KB** for hero pieces, **≤ 15 KB** for icons/loaders (always compress Lottie JSON to binary `.lottie` — typically 70–85% smaller).
+- Individual `.lottie` or `.riv` asset file: **≤ 80 KB** for hero pieces, **≤ 15 KB** for icons/loaders (always compress Lottie JSON to binary `.lottie`: typically 70–85% smaller).
 - Frame budget: **≤ 16.6 ms/frame** (60 fps) or **≤ 8.3 ms/frame** (120 fps ProMotion displays).
 
 ## 2. Micro-Interaction Timing & Easing Scale
@@ -43,7 +43,7 @@ Consistent timing scales make an interface feel engineered by one hand instead o
 
 Only animate properties that run on the browser's compositor thread without triggering Layout or Paint:
 - **SAFE (Compositor-only):** `transform` (`translate3d`, `scale`, `rotate`), `opacity`, `clip-path` (simple polygons/insets).
-- **DANGEROUS (Triggers Layout/Paint — never animate on scroll or hover):** `width`, `height`, `top`, `left`, `margin`, `padding`, `border-radius`, `box-shadow` (animate a pseudo-element's `opacity` instead), large `filter: blur()` (>8 px on mobile).
+- **DANGEROUS (Triggers Layout/Paint: never animate on scroll or hover):** `width`, `height`, `top`, `left`, `margin`, `padding`, `border-radius`, `box-shadow` (animate a pseudo-element's `opacity` instead), large `filter: blur()` (>8 px on mobile).
 - **Use `will-change: transform` sparingly:** Apply only during active interaction or on the 1–2 pinned hero layers; slapping `will-change` on 50 cards blows mobile GPU texture memory.
 
 ## 4. Scroll-Linked Storytelling Patterns
@@ -107,7 +107,7 @@ useEffect(() => {
 
 ## 6. Accessibility: `prefers-reduced-motion` & Keyboard Focus (WCAG 2.2 AA)
 
-Reduced motion does **not** mean "delete all feedback" — replace spatial translation, parallax, and zoom with calm **opacity cross-fades** (150–200 ms) and pause ambient loops.
+Reduced motion does **not** mean "delete all feedback": replace spatial translation, parallax, and zoom with calm **opacity cross-fades** (150–200 ms) and pause ambient loops.
 
 ```css
 @media (prefers-reduced-motion: reduce) {
@@ -188,6 +188,25 @@ export function InteractiveMascot({ active }: { active: boolean }) {
 - **Ignoring `prefers-reduced-motion`:** Triggers vestibular discomfort for sensitive users and fails WCAG 2.2 AA audits.
 - **Leaving off-screen canvas/Lottie/Rive loops running:** Drains laptop fans and phone batteries silently in background tabs.
 
+## 8A. 2026 Production Standards: dotLottie v2.0 & Rive Data Binding (View Models)
+
+Modern interactive product motion has moved past raw Lottie JSON blobs and fragile Rive state-machine input chains.
+
+### 1. dotLottie v2.0 Specification (`.lottie` Container + Rust/WASM Runtime)
+- Package multi-state Lottie assets into the **dotLottie v2.0** Deflate ZIP container (`application/zip+dotlottie`) instead of shipping separate JSON files:
+  - `manifest.json`: package metadata, active animation IDs, theme bindings
+  - `a/`: one or more Lottie animation JSON files
+  - `i/`: compressed WebP/PNG raster assets (only when vector is impossible)
+  - `s/`: declarative state machine JSON files (click, hover, scroll triggers)
+  - `t/`: theme JSON files (light/dark mode color swaps without duplicating animations)
+- Render with **`@lottiefiles/dotlottie-web`** (Rust + WASM player) for deterministic 60 fps playback, multi-animation switching, and low memory overhead.
+
+### 2. Rive View Models & Data Binding (Replaces Input Spaghetti)
+- In **Rive** (`@rive-app/webgl2` / `rive-wasm`), use **View Models and Data Binding** instead of wiring dozens of manual `stateMachine.inputs()` triggers:
+  - Store app state (progress values, KPI numbers, theme colors, status enums, avatar images) in a top-level **View Model** decoupled from the artboard layer hierarchy.
+  - Bind scene properties directly to View Model fields (one-way or two-way): designers can reorganize nested components or rename layers without breaking frontend runtime code.
+  - Swap nested artboards, localized strings, and images dynamically at runtime while preserving smooth spring transitions inside the Rive state machine.
+
 ## 9. Pre-Ship Web Motion QA Checklist
 
 - [ ] Chrome DevTools Performance trace (4× CPU throttle) holds **≥ 55–60 fps** with zero layout-thrash purple bars during scroll/hover.
@@ -195,3 +214,5 @@ export function InteractiveMascot({ active }: { active: boolean }) {
 - [ ] OS **Reduce Motion** enabled and tested: parallax, slides, and auto-loops gracefully downgrade to instant/opacity states.
 - [ ] Keyboard **Tab / `:focus-visible`** tested on every animated button, card, and magnetic CTA.
 - [ ] Off-screen Lottie/Rive/Canvas loops verified paused via `IntersectionObserver` / `document.visibilityState`.
+- [ ] Lottie deliverables packaged as dotLottie v2.0 (.lottie ZIP with manifest.json, themes, and state machines) on @lottiefiles/dotlottie-web.
+- [ ] Rive interactive scenes use View Models and Data Binding rather than brittle layer-coupled state-machine input chains.
