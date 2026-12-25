@@ -1,6 +1,6 @@
 ---
 name: Animated Data & Infographic Storytelling
-description: Use when animating charts, KPI roll-up counters, comparison bars, financial/SaaS/crypto metrics, timelines, or turning raw CSV/JSON datasets into clear visual stories.
+description: Use when animating charts, KPI roll-up counters, comparison bars, financial, SaaS, climate, or product metrics, timelines, or turning raw CSV/JSON datasets into clear visual stories.
 ---
 
 # Animated Data & Infographic Storytelling
@@ -14,7 +14,7 @@ Not every static BI chart translates to motion. Pick chart types with a **clear 
 | Data Story | Best Animated Chart | Motion Mechanic | Avoid in Video |
 | --- | --- | --- | --- |
 | **Rankings & Category Comparisons** | Horizontal Bar Chart (max 5–8 bars) | Bars grow left-to-right from 0 with staggered cascade (60–100 ms) | 3D extruded bars, cramped 20-bar walls |
-| **Trends Over Time (Finance / SaaS / Crypto)** | Progressive Line / Area Chart | Stroke draws left-to-right (`stroke-dashoffset`); camera follows leading dot | Dual-Y spaghetti charts with 6+ lines |
+| **Trends Over Time (Finance / SaaS / Climate / Product)** | Progressive Line / Area Chart | Stroke draws left-to-right (`stroke-dashoffset`); camera follows leading dot | Dual-Y spaghetti charts with 6+ lines |
 | **Single Hero Metric / Milestone** | KPI Roll-Up Card + Delta Badge | Odometer/numeric count-up decelerating into hero number + green/red delta pill | Tiny stat buried inside a crowded table |
 | **Chronology / Milestones** | Horizontal or Vertical Timeline | Playhead glides along year axis; milestone cards pop sequentially | Dense multi-column Gantt dumps |
 | **Part-to-Whole Share** | Stacked Horizontal Bar or Donut (≤ 4 slices) | Segments fill sequentially left-to-right or clockwise with callout labels | Exploding 10-slice pie charts |
@@ -50,7 +50,7 @@ Rolling KPI counters look cheap when they spin at linear speed or jitter horizon
 1. **Tabular Numerals Mandatory:** Always set `font-variant-numeric: tabular-nums` (monospaced digits) so numbers never wobble left/right as `1` changes to `8`.
 2. **Decelerating Easing Curve:** Drive count-ups with **ease-out quartic/quintic** (`1 - Math.pow(1 - t, 4)` or `cubic-bezier(0.16, 1, 0.3, 1)`). The counter races quickly through early digits and slows dramatically over the final 10% so the eye effortlessly reads the landing value.
 3. **Smart Formatting & Rounding:**
-   - Never animate `$0.00 → $1,428,913.47` with flickering cents. Round to clean display precision (`$1.43M`, `+248%`, `4.2x`) or keep decimal places fixed to 1–2 digits only when meaningful (e.g., interest rates, crypto token prices).
+   - Never animate `$0.00 → $1,428,913.47` with flickering cents. Round to clean display precision (`$1.43M`, `+248%`, `4.2x`) or keep decimal places fixed to 1–2 digits only when meaningful (e.g., interest rates, energy shares, unit economics).
    - Keep prefix/suffix symbols (`$`, `%`, `+`, `M`, `B`, `x`) **static** while only the digits roll, or pop the `+` / `%` badge on landing.
 4. **Milestone Audio Sync:** Pair the rapid roll-up with subtle, low-volume mechanical ticks (filtered high-passed wood/click at -18 dB, decelerating with the curve) and land a warm resonant chime or soft sub-thud on the final settled digit.
 
@@ -69,7 +69,7 @@ const formatted = new Intl.NumberFormat("en-US", {
 
 ## 4. Highlight, Annotation & Camera Choreography
 
-- **Follow-the-Line Camera:** On long time-series charts (e.g., 5-year stock, SaaS ARR, or crypto price history), gently pan/track the active drawing tip at 120%–140% zoom, then pull back smoothly to 100% at the climax to reveal the entire macro shape.
+- **Follow-the-Line Camera:** On long time-series charts (e.g., 5-year revenue, SaaS ARR, or energy-mix history), gently pan/track the active drawing tip at 120%–140% zoom, then pull back smoothly to 100% at the climax to reveal the entire macro shape.
 - **Inflection Point Callouts:** When a line spikes, crashes, or crosses a threshold:
   1. Briefly slow the draw speed (0.4x speed ramp) for 0.4s at the inflection point.
   2. Drop a vertical dashed reference line down to the X-axis date.
@@ -135,7 +135,7 @@ Tailor your animated chart grammar to the exact domain so specialists instantly 
 | --- | --- | --- | --- |
 | **SaaS & Growth** | ARR/MRR, NRR, CAC Payback, Churn, Latency | Progressive area chart with soft vertical gradient fill + milestone release pins | Animate YoY growth multiplier badge (`3.4x`) only *after* the curve reaches its peak |
 | **Finance & Macro** | Inflation, GDP, Yield Curves, Market Share | Dual-series baseline vs. outlier line chart + shaded recession/event vertical bands | Shade historical event windows first (12% opacity) before drawing the line through them |
-| **Crypto & Markets** | Token Price, TVL, Volume, Wallet Flows | Dark obsidian stage, glowing leading trace dot, exact percentage delta pill (`+412%`) | Never use misleading log/linear swaps mid-shot; clearly label `LOG` if using log scale |
+| **Capital Markets & Fintech** | Index Price, Volume, Liquidity, Cash Flows | Deep studio stage, crisp leading trace dot, exact percentage delta pill (`+41.2%`) | Never use misleading log/linear swaps mid-shot; clearly label `LOG` if using log scale |
 | **Benchmarks & Speed** | AI Inference tok/s, Build Times, FPS | Horizontal comparison bars racing simultaneously from `x = 0` | Let the fastest/hero bar finish first (or extend furthest) while competitor bars lag behind in muted gray |
 
 ---

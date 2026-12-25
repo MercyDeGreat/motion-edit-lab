@@ -169,7 +169,7 @@ const cursorPhysics = {
 | --- | --- | --- |
 | **Camera Angle** | 80% flat front-on macro, 20% gentle 6° hero tilt | Dynamic 3D sweeps (15°–28°), rapid zoom-through portals |
 | **Cursor Speed** | Deliberate 450–600 ms travel, 0.4s hover holds | Snappy 260–360 ms travel, instant click-morphs on beat |
-| **Transition Style** | Smooth dolly zooms and cross-dissolves | Whip-pans, directional card wipes, shared-element morphs |
+| **Transition Style** | Smooth dolly zooms, dip-to-canvas beats, and clean optical match-cuts | Whip-pans, directional card wipes, shared-element morphs |
 | **Shot Hold** | 4.5s–8.0s per workflow step (Linear / Raycast style) | 1.8s–3.2s per feature beat (Figma / Browser Co. style) |
 
 ---

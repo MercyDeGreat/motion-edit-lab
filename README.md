@@ -22,7 +22,7 @@ All 18 skills work with:
 
 - **2D & 3D craft:** Disney principles for modern motion, spring/bezier physics, 3D lighting and camera choreography, kinetic typography, seamless transitions, and cohesive brand visual systems.
 - **Format blueprints:** Flagship product launch videos, YouTube explainers, real-UI app showcases, 9:16 viral social ads with exact 2026 safe zones, and animated data/infographic storytelling.
-- **Sound, production & QA:** SFX-led cutting, -14 LUFS mastering, Remotion production architecture, AI-hybrid motion workflows, interactive web motion, reference video analysis, and a mandatory pre-ship visual QA gate.
+- **Sound, production & QA:** **108 verified real royalty-free sounds across 14 categories** with zero-repetition rotation, SFX-led cutting, -14 LUFS mastering, **78 reverse-engineered technique families** across **48 analyzed reference videos**, Remotion anti-CSS-slop architecture, `drei`/HDR 3D + scripted Blender hero plates, AI-hybrid motion workflows, interactive web motion, and a mandatory pre-ship visual QA gate.
 
 ## The 18 skills
 
@@ -50,7 +50,7 @@ All 18 skills work with:
 | 07 | [YouTube Explainer Motion Design](skills/youtube-explainer-motion-design/SKILL.md) | Use when planning, storyboarding, or animating high-retention YouTube explainer, documentary, or educational videos (3–20+ min) in Vox, Kurzgesagt, Johnny Harris, Cleo Abram, or Fireship styles. |
 | 08 | [UI and App Motion Showcase](skills/ui-and-app-motion-showcase/SKILL.md) | Use when turning real software, mobile apps, or web dashboards into cinematic motion graphics, product demos, 3D device showcases, or interactive UI walkthroughs. |
 | 09 | [Short-Form Vertical & Social Viral Motion Ads](skills/short-form-vertical-social-viral-motion-ads/SKILL.md) | Use when designing, pacing, captioning, or animating 9:16 vertical or feed-native short-form motion ads (10s–30s) for TikTok, Instagram Reels, YouTube Shorts, and X. |
-| 10 | [Animated Data & Infographic Storytelling](skills/animated-data-infographic-storytelling/SKILL.md) | Use when animating charts, KPI roll-up counters, comparison bars, financial/SaaS/crypto metrics, timelines, or turning raw CSV/JSON datasets into clear visual stories. |
+| 10 | [Animated Data & Infographic Storytelling](skills/animated-data-infographic-storytelling/SKILL.md) | Use when animating charts, KPI roll-up counters, comparison bars, financial, SaaS, climate, or product metrics, timelines, or turning raw CSV/JSON datasets into clear visual stories. |
 
 ### Sound, Production Pipelines & QA
 

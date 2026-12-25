@@ -62,16 +62,12 @@ Stop guessing durations shot-by-shot. Define a strict token scale up front and p
 - **9:16 Vertical (1080×1920):** 6-column grid, **8% side margins** (`86 px`), **14% top safe** (`268 px`), **24% bottom safe** (`460 px`). Stack hero visual in the middle 55% and headline in the upper-middle band.
 - **1:1 Square (1080×1080):** 8-column grid, **8% outer margins** (`86 px`). Favor centered symmetry or 60/40 top-bottom splits.
 
-### Glass & Card Elevation System
-Maintain consistent concentric geometry and surface depth across all scenes:
-- **Concentric Radius Law:** `innerRadius = outerRadius - padding` (e.g., `24 px` outer card with `12 px` padding → `12 px` inner button/image radius).
-- **Dark-Mode Glass Card Recipe:**
-  - Background: `rgba(22, 27, 38, 0.72)` + `backdrop-filter: blur(20px)`
-  - Rim highlight: `1px solid rgba(255, 255, 255, 0.10)` with top-edge inner highlight `inset 0 1px 0 rgba(255, 255, 255, 0.14)`
-  - Grounding shadow: `0 24px 60px rgba(0, 0, 0, 0.55)`
-- **Light-Mode Card Recipe:**
-  - Background: `#FFFFFF`, border `1px solid rgba(15, 23, 42, 0.08)`
-  - Layered soft shadow: `0 4px 12px rgba(15, 23, 42, 0.04), 0 20px 48px rgba(15, 23, 42, 0.08)`
+### Anti-Slop Surface & Elevation Architecture
+Default to **frameless full-bleed canvases** (warm archival paper `#F6F3EC`, clean studio white `#FAFAFA`, or lit obsidian `#0A0A0D` with radial studio falloff)—never build generic dark-mode CSS `backdrop-filter` glassmorphism SaaS buzzword cards.
+- **Concentric Radius Law (when framing real `2×` product captures):** `innerRadius = outerRadius - padding` (e.g., `24 px` outer window frame with `12 px` padding → `12 px` inner media radius).
+- **Real Product Window Shell (Dark or Light):**
+  - Present real `2×` software screenshots either frameless in subtle perspective with soft falloff light or inside a minimal `18–24 px` radius shell with a `1 px` hairline (`rgba(255,255,255,0.10)` on dark, `rgba(15,23,42,0.08)` on light) and a 2-layer grounding shadow (`0 4px 12px rgba(0,0,0,0.06), 0 24px 60px rgba(0,0,0,0.45)`).
+- **True Frosted Glass (3D Only):** When glass is part of the art direction, render real refractive WebGL/Three.js `MeshTransmissionMaterial` or Blender Principled BSDF glass—never flat CSS `backdrop-filter` rectangles.
 
 ## 4. Multi-Aspect-Ratio Adaptation (16:9 ↔ 9:16 ↔ 1:1)
 

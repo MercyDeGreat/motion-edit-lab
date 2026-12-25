@@ -216,6 +216,7 @@ For continuous single-take explainers and product world fly-throughs (0 hard cut
 ## Anti-patterns (Never Do)
 
 - **Plain Concatenated Slide Cuts:** Joining generated plates or scenes with flat `concat` and zero carried velocity or overlap breaks continuity and reads as a slideshow.
+- **Ghosted Character/Object Cross-Dissolves:** Using slow `0.4–1.0 s` opacity cross-dissolves (`xfade=transition=fade`) between two different character poses or distinct 3D hero objects creates double-exposure "AI slideshow" ghosting. Use motivated hard cuts on action, directional whip-pans/paper wipes, foreground occlusion wipes, or optical match-cuts instead.
 
 - **Preset Transition Soup:** Mixing glitch, star-wipe, spin-blur, and page-curl in one video destroys brand authority.
 - **Linear Scale Zoom-Throughs:** Linearly scaling `1 → 10` looks fast at first and painfully slow at the end. Always use exponential scale curves.
@@ -234,3 +235,4 @@ For continuous single-take explainers and product world fly-throughs (0 hard cut
 - [ ] Travel SFX lead cuts by ~150–220 ms; payoff reveals land cleanly on beat transients.
 - [ ] Major scene hand-offs overlap via `TransitionSeries` / negative offsets or match-cut velocity rather than flat concatenated joins.
 - [ ] Slow drifts use `smootherstep` (zero acceleration at endpoints) and hero arrivals hold settled for 1.5–2.5 s.
+- [ ] Zero ghosted double-exposure opacity cross-dissolves between mismatched character poses or 3D hero objects.

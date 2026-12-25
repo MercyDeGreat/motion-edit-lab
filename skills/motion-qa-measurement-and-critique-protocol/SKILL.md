@@ -177,6 +177,8 @@ Be specific and unsentimental. Inspect the 1 fps contact sheet, 0.25 s hero film
 
 - **Shipping Cropped Heroes or Banded Shadows:** Ignoring a hero object clipped by a frame edge or 8-bit banding in dark backgrounds because it looked okay in a tiny thumbnail.
 - **Passing CSS-Card Slop Through QA:** Scoring a dark-card buzzword slideshow above 70/100; flagship craft requires real art direction, 3D/illustrated/real visual plates, and carried-motion transitions.
+- **Shipping Blank Frame-0s or Ghosted Dissolves:** Opening on an empty white/black frame (`0.0–0.2 s`), leaving washed-out blank frames mid-transition, or using slow opacity cross-dissolves that double-expose two different character poses or 3D hero objects.
+- **Unreadable Micro-Labels at Mobile Scale:** Shipping subtitles, chart annotations, or lockup sub-lines below **24–28 px at 1080p** (or **< 32 px on 9:16 vertical**) that vanish on a phone screen.
 
 - **Trusting a single-pass AI video description without frame/audio measurement:** Automated video summaries routinely hallucinate dates, logo morphs, silences, and "tuned SFX." Always verify against stills and FFmpeg/librosa numbers.
 - **Shipping without inspecting a contact sheet:** Guarantees missed typos, clipped safe zones, or accidental blank frames.
@@ -197,3 +199,6 @@ Be specific and unsentimental. Inspect the 1 fps contact sheet, 0.25 s hero film
 - [ ] **Dark-Gradient Banding Check passed:** Smooth dark roll-off verified at 100% zoom (HalfFloat/AgX + subtle grain).
 - [ ] **Anti-CSS-Slop Audit passed:** Zero generic dark HTML/CSS buzzword cards or flat `template-three` defaults.
 - [ ] **1.5–2.5 s Settled Hold Check passed:** Every hero frame and end-card lockup holds cleanly for 1.5–2.5 s with music running underneath.
+- [ ] **Frame-0 Hook & Zero-Ghost-Dissolve Check passed:** Frame 0 (`0.0–0.2 s`) has an immediate visual anchor (zero blank opening/transition frames) and zero ghosted double-exposure character/object cross-dissolves.
+- [ ] **Mobile Micro-Label Floor passed:** All subtitles, lockup sub-lines, and chart annotations are ≥ 24–28 px (1080p) / ≥ 32 px (9:16) and crisp at 50% scale.
+- [ ] **Audio Rotation Write-Back passed:** Every music bed and SFX file used in the render is logged in `/workspace/motion-lab/audio-library/usage_log.json` with **0 overlap** across sibling videos.

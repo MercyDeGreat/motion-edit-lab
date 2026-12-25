@@ -369,9 +369,11 @@ ffmpeg -hide_banner -y \
 - **Presence & Clarity (1.5–5 kHz):** Voiceover and UI clicks live here; dip the music bed gently at 3 kHz when narration speaks.
 - **Air & Speed (6–14 kHz):** High-frequency whooshes, shimmer swells, and crisp hats — keep peaks controlled below −6 dBFS to prevent ear fatigue.
 
-## 8. Complete 120-Cue Motion Design Sound Effects Reference
+## 8. Complete 120-Cue Motion Design Sound Effects Taxonomy
 
-## Verified Royalty-Free & CC0 Source Libraries
+> **Live Local Library Alignment:** For production renders, always pull real audio files from the **108 verified royalty-free files across 14 categories** indexed in `/workspace/motion-lab/audio-library/manifest.json` (and log every stem in `usage_log.json` for zero-repetition rotation). Use the 120-cue taxonomy below as the acoustic reference for frequency bands, target dBFS ranges, and visual sync offsets.
+
+### Verified Royalty-Free & CC0 Source Libraries
 
 | Library | URL | License | Commercial Use | Attribution | Best Categories |
 |---|---|---|---|---|---|
@@ -388,7 +390,7 @@ ffmpeg -hide_banner -y \
 
 ---
 
-## Global Sync & Mixing Conventions
+### Global Sync & Mixing Conventions
 
 - **Visual Sync Offset:** Negative values (`-120 ms`) mean the audio cue **starts before** the visual cut or keyframe peak so the sound's transient crest lands *on* the cut. `0 ms` means the sound's attack locks directly to frame 0 of the visual contact/impact.
 - **SFX-Led Cutting (Duskbot / GitHub Unwrapped rule):** On high-velocity edits, use **70–210 ms micro-whooshes** to *carry* motion across the cut (travel on the whoosh, land on the kick/impact). Avoid cheesy 3-second EDM risers on short cuts.
@@ -396,7 +398,7 @@ ffmpeg -hide_banner -y \
 
 ---
 
-## 1. Whooshes & Air Sweeps (12 Cues)
+### 1. Whooshes & Air Sweeps (12 Cues)
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
@@ -415,7 +417,7 @@ ffmpeg -hide_banner -y \
 
 ---
 
-## 2. Risers, Swells & Tension Builders (10 Cues)
+### 2. Risers, Swells & Tension Builders (10 Cues)
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
@@ -432,7 +434,7 @@ ffmpeg -hide_banner -y \
 
 ---
 
-## 3. Sub-Drops, Hits & Cinema Impacts (10 Cues)
+### 3. Sub-Drops, Hits & Cinema Impacts (10 Cues)
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
@@ -449,7 +451,7 @@ ffmpeg -hide_banner -y \
 
 ---
 
-## 4. UI, Clicks, Taps & Haptics (12 Cues)
+### 4. UI, Clicks, Taps & Haptics (12 Cues)
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
@@ -468,7 +470,7 @@ ffmpeg -hide_banner -y \
 
 ---
 
-## 5. Mechanical, Camera Shutters, Gears & 3D Servos (10 Cues)
+### 5. Mechanical, Camera Shutters, Gears & 3D Servos (10 Cues)
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
@@ -485,7 +487,7 @@ ffmpeg -hide_banner -y \
 
 ---
 
-## 6. Paper, Pencil, Ink Brush & Editorial Foley (10 Cues)
+### 6. Paper, Pencil, Ink Brush & Editorial Foley (10 Cues)
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
@@ -502,7 +504,7 @@ ffmpeg -hide_banner -y \
 
 ---
 
-## 7. Glass, Crystal, Ceramic & Metal Shimmers (10 Cues)
+### 7. Glass, Crystal, Ceramic & Metal Shimmers (10 Cues)
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
@@ -519,7 +521,7 @@ ffmpeg -hide_banner -y \
 
 ---
 
-## 8. Glitch, Data, Static & Digital Micro-Bursts (10 Cues)
+### 8. Glitch, Data, Static & Digital Micro-Bursts (10 Cues)
 
 | ID | Cue Name | Frequency Band | Duration (ms) | Mix Level (dBFS) | Visual Sync Offset | Search Keywords & Verified Sources |
 |---|---|---|---:|---|---|---|
