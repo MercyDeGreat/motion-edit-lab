@@ -80,6 +80,39 @@ Speed ramps compress dead travel time while spotlighting hero moments.
 - Crisp UI / typography: **90°–120° shutter angle** (or 0° on resting/slow text so glyphs stay sharp).
 - Whip transitions: **270°–360° shutter angle** (or explicit directional blur `40–80 px` for 2–4 peak-velocity frames only).
 
+
+## 4A. Overlapping Scene Hand-Offs & Motion Curves (Unwrapped / Motion Canvas / Manim / Theatre.js)
+
+Plain concatenated hard cuts between unrelated plates turn a launch video into a slideshow. Carry velocity or a shared hero element across every major scene hand-off:
+
+### 1. Overlapping Scene Transitions (Remotion & Motion Canvas)
+- **Negative-Offset `Series.Sequence` / `TransitionSeries` (GitHub Unwrapped pattern):** Overlap outgoing and incoming scenes by **12–18 frames** using `<TransitionSeries>` with `springTiming({ config: { damping: 200 }, durationInFrames: 15 })` or negative `offset` values on `<Series.Sequence>` so the outgoing exit acceleration feeds directly into the incoming entrance.
+- **Incoming-Scene-Owned Transitions (Motion Canvas pattern):** Let the incoming scene drive `slideTransition`, `zoomInTransition`, or `zoomOutTransition` over the live outgoing scene so motion never pauses for a single dead frame.
+
+### 2. Speed-Ramped Camera Integration (Up to 7× Acceleration)
+Instead of easing position directly on long travel paths, **integrate a per-frame speed function** (`remapSpeed`, as in GitHub Unwrapped) so the camera or hero accelerates smoothly up to **7×** into a zoom-through portal:
+
+```ts
+// Integrate a per-frame speed multiplier (e.g., 1x -> 7x ramp into a portal cut)
+export function remapSpeed(frame: number, speedFn: (f: number) => number): number {
+  let acc = 0;
+  const steps = Math.max(0, Math.floor(frame));
+  for (let i = 0; i < steps; i++) {
+    acc += speedFn(i);
+  }
+  return acc;
+}
+
+// Zoom-through portal: distance 1 -> 0.000005, scale = 1 / distance
+// Pair with speedFn = (f) => interpolate(f, [0, 90], [1, 7], { extrapolateRight: 'clamp' })
+```
+
+### 3. Zero-Acceleration Drifts (Manim) & Per-Keyframe Curves (Theatre.js / AE)
+- **Manim `smootherstep` for slow luxury camera drifts (Linear / Apple style):** Use `smootherstep(t) = 6*t**5 - 15*t**4 + 10*t**3` (zero velocity *and* zero acceleration at both ends) or `smoothererstep` (zero jerk) whenever a camera glides slowly across a 3D product or UI plane. Combine with `lag_ratio` staggers for sub-elements.
+- **Per-Keyframe Cubic Bézier Handles (Theatre.js / After Effects model):** Never apply one global easing function to an entire multi-beat camera move. Author each keyframe pair `(k_i -> k_{i+1})` with its own outgoing/incoming `UnitBezier(x1, y1, x2, y2)` handles so anticipation, whip peak, and settle each have distinct physics. *(Note: `theatre-js/theatre` has been unmaintained since Aug 2024 — use it only as an optional authoring reference and encode the Bézier math directly in your deterministic timeline.)*
+- **2D Virtual Camera Rig (Motion Canvas pattern):** For 2D explainers, drive a single virtual camera container with `centerOn(target)`, `followCurve(path)`, `zoom`, and subtle `rotation` instead of moving 20 layers independently.
+- **Settled Hold Rule:** After every hero camera arrival or transition landing, hold the settled frame for **1.5–2.5 s** (with at most a 1–2% `smootherstep` micro-drift) so the viewer absorbs the visual before the next cut.
+
 ## 5. Audio-Visual Cut Timing (SFX-Led vs. Kick-Led)
 
 Top motion editors distinguish between **travel cuts** and **payoff hits**:
@@ -182,6 +215,8 @@ For continuous single-take explainers and product world fly-throughs (0 hard cut
 - **Eye-Lead Framing:** Always keep the next destination visible in the outer third of the frame 300–500 ms before the camera arrives so the viewer never feels lost.
 ## Anti-patterns (Never Do)
 
+- **Plain Concatenated Slide Cuts:** Joining generated plates or scenes with flat `concat` and zero carried velocity or overlap breaks continuity and reads as a slideshow.
+
 - **Preset Transition Soup:** Mixing glitch, star-wipe, spin-blur, and page-curl in one video destroys brand authority.
 - **Linear Scale Zoom-Throughs:** Linearly scaling `1 → 10` looks fast at first and painfully slow at the end. Always use exponential scale curves.
 - **Direction Reversal Mid-Cut:** Panning left out of Shot A and panning right into Shot B creates a jarring visual collision.
@@ -197,3 +232,5 @@ For continuous single-take explainers and product world fly-throughs (0 hard cut
 - [ ] Foreground, hero, and background planes show clear parallax separation during camera moves.
 - [ ] Motion blur peaks only during fast travel frames and drops to 0 px on resting text/UI.
 - [ ] Travel SFX lead cuts by ~150–220 ms; payoff reveals land cleanly on beat transients.
+- [ ] Major scene hand-offs overlap via `TransitionSeries` / negative offsets or match-cut velocity rather than flat concatenated joins.
+- [ ] Slow drifts use `smootherstep` (zero acceleration at endpoints) and hero arrivals hold settled for 1.5–2.5 s.

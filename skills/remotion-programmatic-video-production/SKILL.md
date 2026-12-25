@@ -36,6 +36,23 @@ Config.setOverwriteOutput(true);
 Config.setChromiumOpenGlRenderer("angle"); // Required for reliable headless WebGL
 ```
 
+
+## 1A. The Anti-CSS-Slop Rule & Pipeline-Choice Architecture
+
+Remotion is a **deterministic compositor and motion engine**, not a dark-mode HTML slide generator. Flagship launch films (Apple, Linear, GitHub Unwrapped) **never** consist of dark rounded `<div>` cards filled with buzzword labels or fake inline charts.
+
+### Mandatory Pipeline-Choice Rule
+Choose the visual plate source that matches the brief, then composite typography, overlaps, and frame-locked audio in Remotion:
+1. **Product & Hardware Hero Shots → Blender 4.5 LTS (Cycles `bpy`) or `pmndrs/drei` + HDR `postprocessing`:** Path-traced PNG sequences or R3F with `Lightformer` strip softboxes, `ContactShadows`, `MeshTransmissionMaterial`, `HalfFloatType` `EffectComposer`, highlight-only `Bloom` (`threshold >= 1.0`), and `AgX` tone mapping. **Never** ship `remotion-dev/template-three` defaults (`meshPhongMaterial`, lone ambient+point light, `<ThreeCanvas linear>`, constant spin).
+2. **2D Explainers & Brand Stories → Custom Illustrated Worlds (GitHub Unwrapped pattern):** Hand-drawn or bespoke SVG/PNG character & environment layers (optimized with SVGO), **pre-baked 2× gradient PNGs** (deterministic & fast), pre-rendered glow/highlight PNGs, and seeded `noise2D` speck textures — **never** generic dark UI boxes.
+3. **App & UI Showcases → Real User Screenshots on 3D Planes:** Ingest the user's real supplied screenshots, brand mark, and portraits via `staticFile()` onto perspective-lit planes or clean focal crops.
+4. **Organic / Cinematic Inserts → Generated Cinema Plates:** Use generated video plates only for organic/cinematic scenes, and audit every shot for hero edge-cropping and visual consistency before compositing.
+
+### Continuous Scene Hand-Offs & Per-Action Audio
+- **Overlap scenes, never flat-concat:** Use `<TransitionSeries>` with `springTiming({ config: { damping: 200 }, durationInFrames: 15 })` or negative `offset` on `<Series.Sequence>` so velocity carries across cuts.
+- **Attach `<Audio>` to each action's `<Sequence>`:** Lead transition cuts by **3–6 frames** with named micro-whooshes (70–210 ms) from the 120-cue sound library so audio stays locked when timing changes.
+- **Strict Determinism:** Never use `requestAnimationFrame`, `Math.random()`, or CSS `transition`/`@keyframes` inside Remotion compositions — use `useCurrentFrame()`, seeded `noise2D`, and pure frame math.
+
 ## 2. Deterministic Motion Physics (`spring` & `interpolate`)
 
 Every animation must be a **pure function of `frame`**. Never use `setInterval`, CSS `transition`, `requestAnimationFrame`, or `useFrame((_, delta))` accumulation — Remotion renders frames out of order across parallel Chromium workers.
@@ -190,6 +207,10 @@ ffmpeg -hide_banner -y \
 
 ## 7. Anti-Patterns (Never Do)
 
+- **Dark CSS-Card Slop:** Building flagship launches out of dark rounded `<div>` boxes, buzzword pills, or fake SVG charts instead of real 3D, custom illustration, real screenshots, or cinema plates.
+- **Shipping `template-three` Defaults or `<ThreeCanvas linear>`:** Disables tone mapping and produces flat, unlit plastic 3D.
+- **Non-Deterministic Animation (`requestAnimationFrame` / `Math.random()`):** Causes frame flicker across parallel headless renders.
+
 - **Using raw `<img>` or CSS `transition` / `@keyframes`:** Causes missing frames, race conditions, and timing drift across parallel render workers.
 - **Accumulating `delta` in R3F `useFrame`:** Produces stutter and frame mismatches between parallel chunks. Always derive state from `t = frame / fps`.
 - **Unclamped `interpolate()`:** Sends opacity negative or elements flying off-canvas outside their active window.
@@ -204,3 +225,5 @@ ffmpeg -hide_banner -y \
 - [ ] 1080p preview audited via contact sheet before running the 4K `--scale=2` master.
 - [ ] Output verified as `yuv420p` with `+faststart` (plays cleanly on iOS, X, Chrome, QuickTime).
 - [ ] Mastered 48 kHz AAC audio post-muxed with exact video/audio duration match (±0.05 s).
+- [ ] Zero dark CSS buzzword-card slides; visual plates match the Pipeline-Choice Rule (Blender/`drei` HDR 3D, custom illustration, real screenshots, or audited cinema plates).
+- [ ] Scenes overlap via `TransitionSeries` or negative `Series.Sequence` offsets, with per-action SFX attached inside each action `<Sequence>`.

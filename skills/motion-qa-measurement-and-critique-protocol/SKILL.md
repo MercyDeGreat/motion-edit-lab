@@ -65,6 +65,19 @@ ffmpeg -hide_banner -y -i qa/fullres_58.5s.png \
   qa/safezone_check.png
 ```
 
+
+## 3A. Mandatory Visual Craft Gates (Hero Edge-Crop, Banding, Anti-CSS-Slop & Settled Hold)
+
+Run these four non-negotiable gates on your 1 fps contact sheet and 5–8 full-resolution key stills **before** scoring or shipping:
+
+1. **Hero Edge-Crop Audit:** Inspect every shot where a hero product, character, or portrait appears. Flag and fix any frame where the hero object **awkwardly clips or touches the frame boundary** (top, bottom, left, or right) unless the shot is an intentional, art-directed macro close-up. Verify breathing margin around hero silhouettes and centered captions.
+2. **Dark-Gradient Banding Check:** Zoom to 100% on full-resolution stills in dark obsidian/slate shadow gradients (`#05060A`–`#1A1E28`). If concentric 8-bit quantization rings or macro-blocking appear, fix at the source: switch WebGL `EffectComposer` to `THREE.HalfFloatType`, use `AgX`/`ACES` tone mapping, pre-bake 16-bit/2× gradients, and add **1–2% monochrome film grain / dithering** before H.264 encode (CRF ≤ 16–18).
+3. **Anti-CSS-Slop Audit (Automatic Reject):** Immediately reject and rebuild if a flagship launch, 3D reveal, or brand promo relies on:
+   - Generic dark rounded HTML/CSS cards with buzzword feature labels or fake inline charts.
+   - Flat `remotion-dev/template-three` 3D defaults (`meshPhongMaterial`, no strip softboxes, linear spin, `<ThreeCanvas linear>`).
+   - Plain concatenated slide cuts with zero carried motion or overlapping transitions.
+4. **1.5–2.5 s Settled Hold Check:** Measure the exact duration from when the final easing/spring reaches rest (`>= 99%` settled) until the cut or fade-out on every hero reveal, key data insight, and final brand lockup. Hero moments and end cards **must hold settled for 1.5–2.5 s** (with optional 1–2% `smootherstep` micro-drift), and music must carry cleanly under the end card without an abrupt early cutoff.
+
 ## 4. Automated Technical, Loudness & Beat-Sync Verification
 
 Run this single verification pass on every final MP4 before handoff:
@@ -162,6 +175,9 @@ Be specific and unsentimental. Inspect the 1 fps contact sheet, 0.25 s hero film
 
 ## 8. Anti-Patterns (Never Do)
 
+- **Shipping Cropped Heroes or Banded Shadows:** Ignoring a hero object clipped by a frame edge or 8-bit banding in dark backgrounds because it looked okay in a tiny thumbnail.
+- **Passing CSS-Card Slop Through QA:** Scoring a dark-card buzzword slideshow above 70/100; flagship craft requires real art direction, 3D/illustrated/real visual plates, and carried-motion transitions.
+
 - **Trusting a single-pass AI video description without frame/audio measurement:** Automated video summaries routinely hallucinate dates, logo morphs, silences, and "tuned SFX." Always verify against stills and FFmpeg/librosa numbers.
 - **Shipping without inspecting a contact sheet:** Guarantees missed typos, clipped safe zones, or accidental blank frames.
 - **Grading your own first render 9/10:** Inflated self-critique hides template-level easing and rushed text holds. Run an adversarial critique pass.
@@ -177,3 +193,7 @@ Be specific and unsentimental. Inspect the 1 fps contact sheet, 0.25 s hero film
 - [ ] `ebur128` on final MP4 confirms **−14.0 LUFS (±0.5 LU)** and **≤ −1.0 dBTP**; zero unintended silences.
 - [ ] Cut-to-beat / cut-to-onset offsets measured and confirmed aligned to the cue sheet.
 - [ ] 100% real supplied assets and verbatim approved script verified; **Scorecard ≥ 85/100**.
+- [ ] **Hero Edge-Crop Audit passed:** Zero unintended hero clipping/edge touches on contact sheet and full-res stills.
+- [ ] **Dark-Gradient Banding Check passed:** Smooth dark roll-off verified at 100% zoom (HalfFloat/AgX + subtle grain).
+- [ ] **Anti-CSS-Slop Audit passed:** Zero generic dark HTML/CSS buzzword cards or flat `template-three` defaults.
+- [ ] **1.5–2.5 s Settled Hold Check passed:** Every hero frame and end-card lockup holds cleanly for 1.5–2.5 s with music running underneath.

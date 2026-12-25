@@ -123,6 +123,81 @@ export const StudioHeroScene: React.FC = () => {
 };
 ```
 
+
+## 5A. Pipeline Choice & Anti-Template-Default Rules
+
+Never start a flagship 3D reveal from naive WebGL defaults. Reverse-engineering `remotion-dev/template-three` and generic Three.js starters reveals why default scenes look like plastic demos:
+- **Never use `meshPhongMaterial` or `MeshNormalMaterial`** on lit product shots (non-PBR, no real specular reflections).
+- **Never light with a lone `ambientLight` + `pointLight`** and no environment map or shadows.
+- **Never pass `<ThreeCanvas linear>`** on a lit product scene (it disables ACES/AgX tone mapping and outputs raw LinearSRGB, crushing highlights).
+- **Never animate a constant linear spin** (e.g., `interpolate(frame, [0, duration], [0, Math.PI * 6])`) with zero easing or settled hold.
+
+**Pipeline-Choice Rule:**
+- **Blender 4.5 LTS (Cycles via `bpy`)** → First choice for Apple/Nothing-grade hero product reveals where path-traced strip highlights, real glass refraction, and multi-shot asset consistency matter.
+- **React Three Fiber + `pmndrs/drei` + `pmndrs/postprocessing`** → First choice for real-time/interactive 3D UI stages, kinetic typography in Z-space, and fast programmatic camera rigs inside Remotion.
+
+## 5B. `pmndrs/drei` Studio Rig + `pmndrs/postprocessing` HDR Chain
+
+Replace default lights and raw canvases with the calibrated `drei` + half-float `postprocessing` stack:
+
+```tsx
+import * as THREE from 'three';
+import {
+  Environment, Lightformer, ContactShadows,
+  MeshTransmissionMaterial, MeshReflectorMaterial,
+} from '@react-three/drei';
+import {
+  EffectComposer, Bloom, ToneMapping, DepthOfField, Noise,
+} from '@react-three/postprocessing';
+import { ToneMappingMode, BlendFunction } from 'postprocessing';
+
+// 1. Studio reflection probe with emissive Lightformer strip softboxes (toneMapped={false})
+<Environment resolution={512} environmentIntensity={0.85}>
+  {/* Key strip softbox — paints long specular highlight across metal & glass bevels */}
+  <Lightformer form="rect" intensity={3.5} position={[-4, 3, 4]} scale={[1.2, 6, 1]} target={[0, 0, 0]} toneMapped={false} />
+  {/* Rim strip — carves silhouette off dark obsidian backdrop */}
+  <Lightformer form="rect" intensity={4.5} position={[3, 2.5, -5]} scale={[0.6, 7, 1]} color="#D8E6FF" target={[0, 0, 0]} toneMapped={false} />
+  {/* Overhead gradient diffuser */}
+  <Lightformer form="rect" intensity={1.6} position={[0, 6, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[8, 2, 1]} toneMapped={false} />
+</Environment>
+
+// 2. Real refractive frosted glass (never CSS backdrop-filter)
+<MeshTransmissionMaterial
+  samples={6} thickness={0.8} roughness={0.18}
+  ior={1.5} chromaticAberration={0.04} backside
+/>
+
+// 3. Soft grounded shadow + blurred studio floor reflections
+<ContactShadows position={[0, -1.01, 0]} opacity={0.55} scale={10} blur={2.0} far={4} />
+<mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.02, 0]}>
+  <planeGeometry args={[24, 24]} />
+  <MeshReflectorMaterial blur={[300, 100]} resolution={512} mixBlur={1} mixStrength={1.2} roughness={0.65} color="#0A0C12" mirror={0.35} />
+</mesh>
+
+// 4. Half-float HDR post-processing chain (prevents 8-bit dark-gradient banding & clips bloom to HDR highlights only)
+<EffectComposer frameBufferType={THREE.HalfFloatType} multisampling={4}>
+  <Bloom luminanceThreshold={1.0} mipmapBlur intensity={0.45} radius={0.85} />
+  <DepthOfField focusDistance={0.02} focalLength={0.04} bokehScale={1.8} />
+  <Noise opacity={0.02} blendFunction={BlendFunction.SCREEN} />
+  <ToneMapping mode={ToneMappingMode.AGX} />
+</EffectComposer>
+```
+
+**Key engineering rules:**
+- **Always use `THREE.HalfFloatType`** on `EffectComposer` — default `UnsignedByteType` (8-bit) causes visible banding in dark studio gradients and breaks selective bloom.
+- **Keep `luminanceThreshold={1.0}` on `Bloom`** with `mipmapBlur` so only true HDR emissives and strip reflections glow (zero hazy halo over the whole frame).
+- **Default to `ToneMappingMode.AGX`** (with ACES Filmic as fallback) so bright specular hits roll off smoothly without hue-shifting or hard-clipping to white.
+
+## 5C. Scripted Blender 4.5 LTS (`bpy` Cycles) Hero-Shot Pipeline
+
+When a product hero shot needs true path-traced caustics, physical glass transmission, and rock-solid geometry consistency across cuts, render headless PNG sequences with Blender Cycles and composite crisp 2D typography on top in Remotion/FFmpeg:
+
+1. **Geometry & Bevels:** Import glTF/OBJ or script procedural meshes via `bpy`; apply a `BEVEL` modifier (2–4 segments, width `0.015–0.04`) to every hard edge so strip lights wrap cleanly.
+2. **Strip Area Lights:** Build 3–4 rectangular `AREA` lights matching the studio ratios — Key strip (`0.6 × 4.0 m`), Rim strip (`0.25 × 4.5 m`), Overhead diffuser, and weak Fill. Control floor hotspot glare by raising floor roughness (`0.35–0.55`) or angling the key light away from the camera reflection vector.
+3. **Physical Glass & Metal:** On `Principled BSDF`, set `Transmission Weight = 1.0`, `IOR = 1.5`, `Roughness = 0.04–0.12` (confirm transmission bounces ≥ 8 in Cycles light paths so glass never renders opaque grey).
+4. **Color Management & Denoising:** Set `view_transform = 'AgX'`, `look = 'AgX - Medium High Contrast'`, camera DoF `f/2.8` focused on an empty target null, `64–128 samples` with OpenImageDenoise enabled.
+5. **Render & Composite:** Export 16-bit PNG frames (`RGBA` or opaque studio plates) and layer typography, grain, and beat-locked SFX in Remotion or FFmpeg.
+
 ## 6. Step-by-Step 3D Execution Workflow
 
 1. **Block Scale & Silhouette:** Model or import at real-world scale (meters/cm) and add chamfers/bevels to every hard edge before shading.
@@ -159,6 +234,9 @@ When combining 3D renders with 2D vector motion graphics (After Effects / Remoti
 5. **Subtle Post Polish:** Add `1%–2%` fine monochrome film grain and `≤ 0.5 px` chromatic aberration only at outer frame edges—never across readable text.
 ## Anti-patterns (Never Do)
 
+- **Shipping `remotion-dev/template-three` Defaults:** Using `meshPhongMaterial`, a lone ambient + point light, `<ThreeCanvas linear>`, or a constant linear spin produces flat plastic demos.
+- **8-Bit Post-Processing Buffers:** Leaving `EffectComposer` on `UnsignedByteType` creates dark-gradient banding and broken bloom; always use `THREE.HalfFloatType`.
+
 - **Sharp 90° Unbeveled Edges:** Instantly betrays low-effort CG; always bevel so light wraps around edges.
 - **Wide-Angle Distortion on Product Heroes:** Using 18–24 mm (`fov > 60°`) close to a phone or card warps its corners unattractively.
 - **Noisy Multi-Axis Camera Wobble:** Animating X, Y, Z, pitch, yaw, and roll simultaneously makes viewers motion-sick. Lock camera to 1–2 deliberate axes per shot.
@@ -174,3 +252,5 @@ When combining 3D renders with 2D vector motion graphics (After Effects / Remoti
 - [ ] PBR values are physically plausible (no `metalness: 0.5`, no `roughness: 0.0`, realistic glass IOR `~1.5`).
 - [ ] Tone mapping (AgX / ACES Filmic) prevents blown-out white clipping and dark gradients show zero banding.
 - [ ] Any 2D UI or text inside/over the 3D scene remains razor-sharp and legible for its full hold.
+- [ ] WebGL scenes use `drei` strip `Lightformer`s, `ContactShadows`, `HalfFloatType` HDR `EffectComposer`, highlight-only `Bloom` (`threshold >= 1.0`), and `AgX` tone mapping (never `<ThreeCanvas linear>` or `meshPhongMaterial`).
+- [ ] Hero object stays cleanly framed inside margins without accidental edge cropping (unless intentional macro).

@@ -49,6 +49,21 @@ Use springs when motion should feel physically weighted or respond to momentum. 
 | **Heavy Physical Object** | `1.6` | `180` | `24` | ~2–3% | Large 3D/2D product cards, heavy doors, hero slabs |
 | **Whip Settle** | `0.6` | `420` | `28` | ~1–2% | Fast kinetic text hits, rapid feature swaps |
 
+
+### Impulse Springs with Initial Velocity (Motion Canvas Pattern)
+Standard zero-velocity springs feel polite; adding an **initial velocity (`v0`)** gives 2D objects a physical "hit", "throw", or "plop" impulse that reads immediately as weight:
+
+| Preset (Motion Canvas) | Mass | Stiffness | Damping | Initial Velocity (`v0`) | Best For |
+| --- | ---: | ---: | ---: | ---: | --- |
+| **BeatSpring** | `0.13` | `5.7` | `1.2` | `10.0` | Beat-locked visual punch / mascot bounce |
+| **JumpSpring** | `0.18` | `6.0` | `1.3` | `8.0` | Character hop, playful icon leap |
+| **StrikeSpring** | `0.16` | `7.5` | `1.5` | `4.8` | Tactile stamp, kinetic word hit |
+| **PlopSpring** | `0.20` | `5.2` | `1.4` | `2.5` | Organic bubble/badge pop-in |
+| **BounceSpring** | `0.25` | `4.5` | `0.9` | `0.0` | Playful elastic settle |
+| **SmoothSpring** | `0.30` | `4.0` | `2.2` | `0.0` | Clean editorial slide with zero overshoot |
+
+*Tip:* Pair with Manim's `smootherstep(t) = 6t⁵ − 15t⁴ + 10t³` for slow, zero-acceleration editorial drifts.
+
 ## 3. The 12 Principles Adapted for Digital 2D Motion
 
 1. **Squash & Stretch (Volume Preservation):** Keep area constant: `scaleX * scaleY ≈ 1.0`. For UI/icons, stay subtle (**5%–12%**: e.g., `scaleX: 0.92, scaleY: 1.08` on launch, `scaleX: 1.08, scaleY: 0.92` on landing for 2–3 frames, then settle to `1.0`). For mascots, push to 20%–30%.
@@ -79,6 +94,28 @@ Items appearing simultaneously look broken. Stagger them with tight, capped offs
 - **Logo-Safe Morph Rule:** Never let a brand mark pass through an unrecognizable mushy blob for more than **150 ms (4–5 frames)**. Anchor one recognizable geometric primitive (circle, chevron, crossbar) throughout the morph.
 - **Trim-Path Line Drawing:** Animate `stroke-dashoffset` from `pathLength` to `0` with `cubic-bezier(0.65, 0, 0.35, 1)` over 350–600 ms. Pair the leading tip with a tiny 4–6 px dot or arrowhead for extra precision.
 - **Smear Frames & Fake Motion Blur (2D Vector):** On ultra-fast 3–5 frame whips where raster motion blur looks muddy, stretch the vector shape 130%–180% along its travel axis for 1–2 mid-flight frames, then snap back to 100% on impact.
+
+
+## 5A. 2D Narrative & Hand-Drawn Ink / Illustration Storytelling Craft
+
+Great 2D motion design (GitHub Unwrapped, Duskbot, Vox/Kurzgesagt explainers) tells a **visual story inside a cohesive illustrated world** — never a stack of floating dark UI cards.
+
+### 1. The 3-Act Visual Storytelling Arc (12–45 s)
+- **Act I — Cold Open & World Hook (0–25%):** Establish one recognizable character, ink-drawn protagonist, or visual metaphor on a tactile canvas (textured off-white paper, monochrome ink wash, or custom illustrated sky). Open with sparse, physical Foley (pencil stroke, paper turn, soft pop) before the main rhythm enters.
+- **Act II — Escalation & Transformation (25–75%):** Carry the character or hero prop continuously through 2–3 evolving environments using overlapping scene hand-offs, stroke draw-ons, and scale-through camera moves. Maintain **character & world continuity** (consistent line weight, palette, lighting direction, and paper/grain texture across every scene).
+- **Act III — Resolution & Withheld Ident (75–100%):** Resolve chaotic threads or narrative tension into one iconic composition, then reveal the brand mark / portrait cleanly with a **1.5–2.5 s settled hold** while music resolves underneath.
+
+### 2. Hand-Drawn Ink & Illustrated World Texture Stack
+- **Variable-weight SVG ink strokes:** Animate linework using `stroke-dasharray` / `stroke-dashoffset` draw-on synchronized with real pencil/nib Foley (`foley_pencil_stroke`, `foley_ink_nib`).
+- **Tactile paper & grain layer:** Composite a subtle textured paper backdrop (off-white `#F4F1EA` or warm charcoal) with **pre-baked 2× gradient PNGs**, pre-rendered glow overlays, and **seeded `noise2D` speck textures** (GitHub Unwrapped pattern) — never raw flat digital fills.
+- **Subtle boil / hand-crafted life:** For hand-drawn ink sequences, optionally cycle 2–3 subtly displaced SVG filter seeds at **8–12 fps** ("on twos/threes") while camera moves stay smooth at 30/60 fps.
+
+### 3. GSAP Morph, DrawSVG, Flip & SplitText Principles (Deterministic Frame Sampling)
+When building complex 2D vector choreography, apply GSAP's core structural patterns — and in Remotion, **sample easing/morph progress deterministically as a function of `frame`** rather than running wall-clock timers:
+- **`MorphSVG` (`shapeIndex` point mapping):** Match anchor-point winding and `shapeIndex` when morphing one silhouette into another so paths glide cleanly without inside-out twisting.
+- **`DrawSVG`:** Animate stroke start/end percentages independently (e.g., `0%→100%` lead with `0%→80%` chase) for lively ink accents and underline sweeps.
+- **`Flip` (First-Last-Invert-Play):** Measure start and end bounding boxes of a shared element across two layouts and interpolate `translate` + `scale` so one element seamlessly becomes the next scene's hero.
+- **`SplitText` + `MotionPath`:** Split copy into masked lines/words/chars for baseline-clipped reveals, and move illustrated props along cubic Bézier `MotionPath` arcs with auto-rotation rather than rigid straight lines.
 
 ## 6. Tool-Specific Implementation Notes
 
@@ -194,6 +231,8 @@ export const TrimPathStroke: React.FC<{ d: string; length: number; start?: numbe
 - Framer Motion crisp spring: `transition={{ type: "spring", mass: 1, stiffness: 260, damping: 32 }}`
 ## Anti-patterns (Never Do)
 
+- **Dark UI-Card Slideshows in Place of 2D Storytelling:** Replacing illustrated characters, ink linework, and 3-act visual continuity with generic dark rounded boxes and buzzword text.
+
 - **Linear Motion on UI/Objects:** Linear easing is reserved strictly for continuous progress bars, constant camera pans, and infinite marquees—never for entrances or stops.
 - **Bouncy Springs Everywhere:** Putting `damping: 10` on enterprise cards or text makes the product feel like a toy. Match damping to brand authority.
 - **Simultaneous Flat Entrances:** Fading in 6 cards on the exact same frame with identical curves looks amateur and kills visual hierarchy.
@@ -209,3 +248,5 @@ export const TrimPathStroke: React.FC<{ d: string; length: number; start?: numbe
 - [ ] Any squash & stretch preserves approximate volume (`scaleX * scaleY ≈ 1`) and stays ≤ 12% for UI.
 - [ ] Only one primary focal point commands attention per beat.
 - [ ] Resting elements snap cleanly to crisp pixels with zero micro-oscillation tail.
+- [ ] Narrative 2D pieces follow a 3-act visual arc with consistent character/world continuity, tactile texture (paper/grain/pre-baked gradients), and zero generic dark CSS-card slop.
+- [ ] High-energy 2D hits use impulse springs (`v0 > 0`) or matched `MorphSVG`/`DrawSVG`/`Flip` choreography sampled deterministically by frame.
