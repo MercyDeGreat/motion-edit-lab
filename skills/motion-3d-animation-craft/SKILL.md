@@ -198,6 +198,31 @@ When a product hero shot needs true path-traced caustics, physical glass transmi
 4. **Color Management & Denoising:** Set `view_transform = 'AgX'`, `look = 'AgX - Medium High Contrast'`, camera DoF `f/2.8` focused on an empty target null, `64–128 samples` with OpenImageDenoise enabled.
 5. **Render & Composite:** Export 16-bit PNG frames (`RGBA` or opaque studio plates) and layer typography, grain, and beat-locked SFX in Remotion or FFmpeg.
 
+## 5D. First-Person Low-Poly POV Narrative Rig (Roblox / VRChat Viral 3D Format)
+
+For viral vertical 3D storytelling (first-person POV comedy, brand skits, gamified day-in-the-life shorts), switch from luxury product studio craft to a stylized, expressive low-poly POV rig:
+
+- **Camera Rig (28-35 mm Wide POV):** Set camera at standing eye height (`1.62 m`) or seated eye height (`1.15 m`). Add continuous subtle idle breathing (`±0.012 m` Z at 0.35 Hz) when stationary, rhythmic walking head-bob (`±0.045 m` Z + `±1.2°` roll at 2.0 Hz) when moving, and fast expo-out snap-look rotations (`180-280 ms`) whenever the protagonist reacts to an NPC, looks down at hands, or spots an item.
+- **Floating Spherical POV Hands:** Parent two detached spherical/pill hands (`radius 0.065-0.08 m`) to the camera rig in the lower foreground (`y = 0.38-0.52 m` forward, `x = ±0.22 m`). Animate them independently for typing, gesturing, catching falling items, or raising a 3D smartphone directly into the center of frame.
+- **Stylized Low-Poly Characters:** Build expressive NPCs with smooth spherical heads, oversized googly-style eyes (white sclera + dark pupils that track the POV camera), and clean blocky/cylindrical torsos and limbs. Keep roughness matte-satin (`0.45-0.65`) so silhouettes pop cleanly under stylized lighting.
+- **Stylized Night Neon Palette:** Pair deep purple/navy ambient sky (`#14102A` to `#1E1B3A`) with warm tungsten/amber practicals (desk lamps, streetlamps `#FFB86B`) and saturated cyan/magenta emissive accents (monitors, signs, glowing pickup props).
+- **Diegetic 3D Smartphone:** Model a beveled phone mesh held by the floating POV hands with an emissive image-sequence/canvas screen texture so animated chat bubbles, "blocked" alerts, or low-battery shutdowns read clearly inside the 3D world before compositing 2D HUD overlays on top.
+
+## 5F. Real-Time WebGL / GLSL Shader & Particle Showcase Effects
+
+For high-contrast dark-canvas hero loops, SaaS launch reels, and Remotion `<ThreeCanvas>` scenes that kill flat CSS card slop, use these six signature GLSL / Three.js shader patterns:
+
+| Effect Archetype | Core Implementation | Visual Payoff |
+| --- | --- | --- |
+| **ParticleGalaxy / ParticleSphere** | `THREE.Points` or `InstancedMesh` (8k-25k points) distributed along logarithmic spiral arms or Fibonacci sphere lat/lon rings, rotated on a tilted 28° axis with additive soft-disc sprite alpha | Crisp volumetric 3D depth with zero heavy mesh geometry |
+| **ChromaticOrb (Liquid Metal)** | High-subdivision icosahedron displaced in vertex shader by 3D curl/simplex noise (`uTime`), shaded with iridescent thin-film Fresnel spectrum (cosine palette across view-normal dot product) | Organic mercury/rainbow fluid centerpiece for AI and creative brand reveals |
+| **PixelDrift (Particle Text Dissolve)** | Sample crisp 2D canvas text pixels into a `BufferGeometry` point cloud; drive a sweeping directional wave (`uProgress`) that adds curl-noise velocity, upward drift, and size decay to trailing pixels | Iconic headline reveal or exit that blows away into glowing sand particles |
+| **BlackHole (Accretion Ring)** | Raymarched or layered dual-ring GLSL shader with gravitational lensing distortion around a pitch-black event horizon and HDR orange/gold plasma noise (`intensity > 1.8` feeding selective Bloom) | Instant cinematic gravity focal point on pitch-black backgrounds |
+| **LumenRise (Volumetric Underglow)** | Soft radial emissive gradient emitter positioned below a beveled `MeshTransmissionMaterial` frosted-glass card, creating natural light bleed across the glass edge | Replaces flat CSS `box-shadow` glow with physically plausible frosted refraction |
+| **EntranceBloom / AxleBloom** | Radial array of 3D rounded cards or folded planes fanned around a central pivot with staggered spring `rotationY` + depth-sorted subtle rim highlights | Kinetic gallery/card reveal that feels spatial rather than a flat carousel |
+
+**Deterministic Remotion Rule:** Drive every shader `uTime` uniform strictly from `frame / fps` (never `performance.now()` or `useFrame` delta) so multi-threaded headless Remotion renders stay 100% frame-accurate with zero flicker.
+
 ## 6. Step-by-Step 3D Execution Workflow
 
 1. **Block Scale & Silhouette:** Model or import at real-world scale (meters/cm) and add chamfers/bevels to every hard edge before shading.

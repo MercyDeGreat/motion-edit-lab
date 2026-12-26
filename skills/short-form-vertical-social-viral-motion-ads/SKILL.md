@@ -199,3 +199,20 @@ short_form_ad_brief:
   ending_mode: "clean_2s_cta | sentence_bridge_loop | camera_match_loop"
   audio_master: "-12.5 LUFS, <= -1.0 dBTP, 120–130 BPM, >=75% onset-locked cuts"
 ```
+
+---
+
+## 14. First-Person POV Low-Poly Narrative & Gamified HUD Format (30s-95s Viral Story)
+
+A breakout vertical narrative format (Roblox / VRChat / hyper-casual game POV aesthetic) that drives massive comments and Part 2 retention for creators and brands:
+
+### Core Story & Pacing Arc
+1. **In-Media-Res Hook (0:00-0:08):** Open mid-crisis in first-person POV (caught doing something embarrassing, deadline disaster, urgent conflict). Hard cut or snappy 0.3s fade-to-black comedic punctuation after the first escalation.
+2. **Gamified Inventory Escalation (0:08-0:20):** Turn real-life stakes into absurd video-game item pickups sliding in from the left safe margin (`+1 ITEM (funny parenthetical)`) with crisp pop-in spring animations and classic game pickup dings.
+3. **Diegetic 3D Phone Betrayal / Twist (0:20-0:30):** Floating spherical POV hands raise a 3D smartphone showing a short animated chat exchange, a sudden block/rejection, or a `1% Low Battery - Shutting down...` blackout.
+4. **Freeze-Frame A/B Cliffhanger (Final 4-6s):** Cut to a high-tension dilemma, freeze the 3D frame with a subtle vignette pulse, and pop in two large rounded mobile-game choice buttons (`[A] OPTION 1` / `[B] OPTION 2`) with `"WHAT WOULD YOU DO? Comment A or B for Part 2"`.
+
+### Gamified HUD & Caption Spec
+- **Caption Styling:** Heavy geometric sans-serif (white fill, thick 5-6 px black stroke, soft drop shadow), with punchline numbers/keywords highlighted in bright yellow (`#FFD83D`).
+- **Speaker Pill Tags:** Place a compact colored pill tag (`[MOM]`, `[BOSS]`, `[COP]`) directly above the caption whenever an NPC speaks; omit the tag for the protagonist's deadpan inner monologue.
+- **Audio Mix:** Multi-voice character acting (deadpan narrator vs. exaggerated NPCs) takes center stage, supported by punchy real SFX (item pickup dings, UI pops, typing, footsteps, sirens) and a quiet lo-fi background bed ducked -22 to -26 dB underneath dialogue.

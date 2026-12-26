@@ -207,6 +207,23 @@ Modern interactive product motion has moved past raw Lottie JSON blobs and fragi
   - Bind scene properties directly to View Model fields (one-way or two-way): designers can reorganize nested components or rename layers without breaking frontend runtime code.
   - Swap nested artboards, localized strings, and images dynamically at runtime while preserving smooth spring transitions inside the Rive state machine.
 
+## 8B. Anti-Slop React, Shader & Interactive UI Component Libraries
+
+When replacing generic AI-slop dark cards with tactile, shader-backed, or physics-driven interactive components in React, Next.js, or Remotion web stages, pull from these vetted specialist libraries instead of hand-rolling flat CSS boxes:
+
+| Library | URL | Strength & Best Use Case |
+| --- | --- | --- |
+| **HorizonX** | `https://horizonx.so/` | Real-time WebGL shader backgrounds, particle systems (`ParticleGalaxy`, `PixelDrift` text dissolve), liquid-metal orbs (`ChromaticOrb`), volumetric glass (`LumenRise`), and tactile React mockups |
+| **Libraries.dev** | `https://libraries.dev/` | Agent-ready UI effect libraries: liquid metal, animated borders, voice visualizers, thinking indicators, and magnet tracking for React, SwiftUI, and React Native |
+| **beUI** | `https://beui.dev/` | Free open-source animated components for React, Next.js, and React Native built with Framer Motion, Tailwind CSS, and Reanimated (installable via shadcn CLI) |
+| **Bencho** | `https://bencho.dev/` | Live-tweakable interactive React micro-interaction blocks where you tune spring/timing parameters before copying clean source code |
+| **affectUI** | `https://www.affectui.com/` | Single-file, zero-dependency React components and screens engineered specifically for AI products and SaaS flows |
+| **BoardUI** | `https://www.boardui.com/` | React design system for data-rich agentic dashboards (105 editable Tailwind components and 19 chart cards) |
+
+**Integration Guardrails:**
+- Never drop raw WebGL shader cards onto a page without an `IntersectionObserver` pause hook and a `prefers-reduced-motion` static fallback frame.
+- Keep bento showcase grids strictly restrained: solid dark canvas + borderless charcoal cells + high-contrast WebGL focal point inside each cell so the motion itself carries the visual interest.
+
 ## 9. Pre-Ship Web Motion QA Checklist
 
 - [ ] Chrome DevTools Performance trace (4× CPU throttle) holds **≥ 55–60 fps** with zero layout-thrash purple bars during scroll/hover.
